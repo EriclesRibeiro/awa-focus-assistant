@@ -1,5 +1,7 @@
 import { app, BrowserWindow, ipcMain, Menu, screen } from 'electron';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runSecretSmoke } from './diagnostics/secret-smoke';
 import { registerIpcHandlers } from './ipc/register';
 
 const APP_ID = 'com.ericles.awa';
@@ -131,11 +133,14 @@ function focusBar(): void {
   barWindow.focus();
 }
 
-const hasSingleInstanceLock = app.requestSingleInstanceLock();
+function startApp(): void {
+  const hasSingleInstanceLock = app.requestSingleInstanceLock();
 
-if (!hasSingleInstanceLock) {
-  app.quit();
-} else {
+  if (!hasSingleInstanceLock) {
+    app.quit();
+    return;
+  }
+
   app.on('second-instance', () => {
     focusBar();
   });
@@ -157,4 +162,28 @@ if (!hasSingleInstanceLock) {
   app.on('window-all-closed', () => {
     app.quit();
   });
+}
+
+async function runPackagedSecretSmoke(outputPath: string): Promise<void> {
+  try {
+    const result = await runSecretSmoke();
+    writeFileSync(outputPath, JSON.stringify(result, null, 2), 'utf8');
+    app.exit(result.ok ? 0 : 1);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    try {
+      writeFileSync(outputPath, JSON.stringify({ ok: false, error: message }, null, 2), 'utf8');
+    } catch {
+      // Sem arquivo de resultado, o exit code ainda sinaliza a falha.
+    }
+    app.exit(1);
+  }
+}
+
+const secretSmokeArg = process.argv.find((arg) => arg.startsWith('--secret-smoke='));
+
+if (secretSmokeArg) {
+  void runPackagedSecretSmoke(secretSmokeArg.slice('--secret-smoke='.length));
+} else {
+  startApp();
 }

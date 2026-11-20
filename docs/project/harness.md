@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — etapas 1–2 concluídas localmente; primeiro CI remoto pendente
+> **Status:** em execução — etapas 1–3 concluídas localmente
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -116,9 +116,11 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 | `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Fase 1 |
 | `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) | Fase 1 |
 | `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
-| `pnpm package` | build + electron-builder NSIS x64 | Manual/tag | Implementado |
+| `pnpm package` | build + electron-builder NSIS x64 + `verify:package` | Manual/tag | Implementado |
+| `pnpm verify:package` | Confere asar, keyring nativo, ícones, HTML e instalador | Manual | Implementado |
 | `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD | Implementado |
-| `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Etapa 3 |
+| `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Implementado |
+| `pnpm secret:smoke:packaged` | Executa o smoke do keyring dentro do app empacotado | Gate manual de release | Implementado |
 | `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local | Implementado |
 
 `pnpm verify` é o comando único que um agente ou humano roda antes de considerar uma tarefa pronta.
@@ -148,8 +150,8 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 - `appId` estável (ex.: `com.ericles.awa`).
 - `productName: AWA`.
 - `files`: `out/**`, `package.json`; `asar: true`.
-- `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring` (etapa 3).
-- Ícones `resources/app.ico` e `resources/tray.ico` entram na etapa 3; o pacote atual usa o ícone padrão do Electron.
+- `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring`; o binário `win32-x64` fica em `app.asar.unpacked` e é validado por `verify:package`.
+- `win.icon: resources/app.ico` e `nsis.installerIcon`/`uninstallerIcon`; `extraResources` copia `app.ico` e `tray.ico` para `resources/`.
 - `win.target: nsis`, x64, `perMachine: false`, instalação por usuário.
 - Sem assinatura, sem auto-update e sem publish.
 - `artifactName` com versão e arquitetura.
@@ -220,7 +222,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 - Nenhum segredo, nenhum acesso de rede e nenhum `nodeIntegration` no renderer.
 - `AGENTS.md` e este documento estão atualizados.
 
-**Status em 2026-11-20:** os quatro comandos passaram; o smoke via CDP abriu a barra, leu `0.1.0 · win32` e abriu Settings. O workflow de CI foi criado na etapa 2; o primeiro run remoto e o smoke do keyring ficam pendentes.
+**Status em 2026-11-20:** os quatro comandos passaram; o smoke via CDP abriu a barra, leu `0.1.0 · win32` e abriu Settings. O keyring passou no Node e no app empacotado; o CI cobre `verify`/`package`, e o smoke do keyring continua manual.
 
 ## 7. Test harness
 
@@ -281,13 +283,15 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 ## 9. Release harness
 
-- `electron-builder.yml` com NSIS x64 por usuário, `asarUnpack` para `.node`, `extraResources` para ícones.
-- `pnpm package` gera o instalador e o artefato com versão.
+- `electron-builder.yml` com NSIS x64 por usuário, `asarUnpack` para `.node`, `win.icon` e `extraResources` para `app.ico`/`tray.ico`.
+- `pnpm package` gera o instalador e roda `verify:package` no fim.
 - `scripts/verify-package.mjs`:
   - confirma `app.asar.unpacked` com o binário do keyring;
   - confirma `tray.ico`/`app.ico` nos recursos;
-  - confirma que `out/renderer/bar.html` e `settings.html` existem.
-- Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring, desinstalar.
+  - confirma que `out/renderer/bar.html` e `settings.html` existem;
+  - confirma o executável e o instalador NSIS.
+- `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.
+- Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring empacotado, desinstalar.
 - Versão em `package.json`; tags `vX.Y.Z` quando houver release.
 
 ## 10. Agent harness
@@ -302,8 +306,8 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 | Verificação | `pnpm verify` (typecheck + lint + test) |
 | Cobertura | `pnpm test:coverage` (80% linhas / 70% branches nesta etapa) |
 | Build | `pnpm build` |
-| Package | `pnpm package` + smoke manual do instalador |
-| Segredo | `pnpm secret:smoke` no Windows/empacotado |
+| Package | `pnpm package` + `pnpm verify:package` + smoke manual do instalador |
+| Segredo | `pnpm secret:smoke` e `pnpm secret:smoke:packaged` no Windows |
 | CI | Workflow `CI` verde no `windows-latest` |
 
 A definição de pronto de tarefas, o fluxo de commits e o release estão em [`workflow.md`](./workflow.md).
@@ -320,16 +324,16 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–2 concluídas; a etapa 3 (packaging, keyring e ícones) é a próxima.
+**Status em 2026-11-20:** etapas 0–3 concluídas; a fase 1 do LLD (Focus + Persistence) é a próxima.
 
 ## 13. Riscos e pendências
 
 - **pnpm:** 12.21.0 habilitado via Corepack; `allowBuilds` fica em `pnpm-workspace.yaml`.
-- **Electron + `@napi-rs/keyring`:** validar o binário pré-compilado e o `asarUnpack` no app empacotado antes de investir na fase 1.
+- **Keyring:** validado no Node e no app empacotado. O electron-builder avisa sobre binários opcionais de outras plataformas; o `win32-x64` está em `app.asar.unpacked` e é verificado por `verify:package`.
 - **Electron/Chromium:** versões fixadas exatas em `package.json`; não usar `^`.
 - **CI Windows:** build e package podem ser lentos; separar o job de package e rodar só em tag/manual.
 - **Figma:** a documentação de design é um snapshot; a leitura REST está limitada até ~23/11/2026 21:19. O plugin local cobre edições; a página `AWA — New Concept` é a fonte.
-- **CI remoto:** o workflow existe, mas o primeiro run no GitHub ainda precisa ser validado após o push.
+- **CI remoto:** o job `Verify` roda em push/PR; o job `Package (tag/manual)` roda em tag ou `workflow_dispatch`.
 
 ## 14. Rastreabilidade
 

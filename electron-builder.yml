@@ -10,13 +10,21 @@ asar: true
 asarUnpack:
   - '**/*.node'
 npmRebuild: false
+extraResources:
+  - from: resources/app.ico
+    to: app.ico
+  - from: resources/tray.ico
+    to: tray.ico
 win:
+  icon: resources/app.ico
   target:
     - target: nsis
       arch:
         - x64
   artifactName: '${productName}-${version}-${arch}.${ext}'
 nsis:
+  installerIcon: resources/app.ico
+  uninstallerIcon: resources/app.ico
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

@@ -16,8 +16,8 @@ Guia de entrada para agentes de código. Leia antes de editar.
 
 ## Estado atual
 
-- O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–2 (walking skeleton + test harness/CI). As features do produto ainda não começaram.
-- O próximo passo é a etapa 3 do harness: packaging, keyring e ícones, descrita em `docs/project/harness.md`.
+- O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–3 (walking skeleton, test harness/CI e packaging/keyring). As features do produto ainda não começaram.
+- O próximo passo é a fase 1 do LLD: Focus + Persistence, começando pelo contrato em `docs/project/lld/`.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 
 ## Comandos
@@ -34,11 +34,14 @@ pnpm test:contract
 pnpm test:security
 pnpm build
 pnpm package
+pnpm verify:package
+pnpm secret:smoke
+pnpm secret:smoke:packaged
 pnpm format:check
 pnpm clean
 ```
 
-`pnpm secret:smoke` e os testes de crash/performance entram na etapa 3/fase 1. Não invente scripts que ainda não estão no `package.json`.
+`secret:smoke` cria e remove uma credencial temporária no Windows Credential Manager. Os testes de crash/performance entram com Focus/Persistence (fase 1). Não invente scripts que ainda não estão no `package.json`.
 
 ## Invariantes
 

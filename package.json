@@ -10,19 +10,25 @@
   "engines": {
     "node": ">=24"
   },
+  "dependencies": {
+    "@napi-rs/keyring": "2.1.2"
+  },
   "scripts": {
     "dev": "electron-vite dev",
     "typecheck": "tsc -p tsconfig.node.json --pretty false && tsc -p tsconfig.web.json --pretty false",
-    "lint": "eslint src tests --max-warnings 0",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.{ts,tsx}\" \"*.{json,yml,yaml,mjs,mts}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.{ts,tsx}\" \"*.{json,yml,yaml,mjs,mts}\"",
+    "lint": "eslint src tests scripts --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.{ts,tsx}\" \"scripts/**/*.mjs\" \"*.{json,yml,yaml,mjs,mts}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,html}\" \"tests/**/*.{ts,tsx}\" \"scripts/**/*.mjs\" \"*.{json,yml,yaml,mjs,mts}\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:contract": "vitest run tests/contract",
     "test:security": "vitest run tests/security",
     "build": "electron-vite build",
-    "package": "pnpm build && electron-builder --win nsis --x64",
+    "package": "pnpm build && electron-builder --win nsis --x64 && node scripts/verify-package.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "secret:smoke": "node scripts/secret-smoke.mjs",
+    "secret:smoke:packaged": "node scripts/secret-smoke-packaged.mjs",
     "verify": "pnpm typecheck && pnpm lint && pnpm test",
     "clean": "rimraf out release coverage"
   },

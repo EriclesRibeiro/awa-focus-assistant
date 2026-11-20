@@ -1,3 +1,6 @@
 # Resources
 
-Ícones e recursos nativos do app. `app.ico` e `tray.ico` entram na etapa 3 (packaging e bandeja); até lá, o electron-builder usa o ícone padrão do Electron.
+- `app.ico` — ícone do executável e do instalador; fundo dark `#0F141A`, “A” em ice blue `#7CC7FF`.
+- `tray.ico` — variante para a bandeja, sem borda; será usada quando a bandeja entrar na fase 3.
+
+Os arquivos são multi-resolução (16–256 px), no formato PNG dentro de ICO.

@@ -19,5 +19,5 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 ## Estado
 
 - LLD das fases 1–3 concluído; design V1 aprovado.
-- Harness etapas 1–2 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS) e test harness com CI.
-- Próximo passo: etapa 3 do harness (packaging, keyring e ícones); depois, implementação módulo a módulo, usando o LLD como contrato.
+- Harness etapas 1–3 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS), test harness com CI e packaging com keyring/ícones.
+- Próximo passo: fase 1 do LLD (Focus + Persistence), implementando módulo a módulo com o LLD como contrato.
