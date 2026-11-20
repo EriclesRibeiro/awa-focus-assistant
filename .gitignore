@@ -1,0 +1,21 @@
+# Obsidian — configuração pessoal do vault
+.obsidian/
+
+# Node / build
+node_modules/
+dist/
+out/
+release/
+*.tsbuildinfo
+
+# Ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs e arquivos temporários
+*.log
+tmp/
+temp/
+.DS_Store
+Thumbs.db
