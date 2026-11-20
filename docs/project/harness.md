@@ -171,7 +171,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
 - `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
 - `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**`, `src/main/persistence/**`, `src/main/logging/**` e `src/main/secrets/**` exigem 90/85.
-- Timeouts curtos; testes de performance com `performance.now()` e p95.
+- Timeouts curtos; testes de performance com `performance.now()` e p95. Os alvos do LLD (150/100/20 ms p95 em `persistence.md` §9.4) valem localmente; o CI usa 25% de tolerância para o runner Windows compartilhado.
 
 ### 5.5 ESLint/Prettier
 

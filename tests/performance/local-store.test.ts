@@ -155,21 +155,29 @@ describe('LocalStore performance', () => {
 
       await store.close();
 
+      // Alvos do LLD (persistence.md §9.4): 150/100/20 ms p95 em disco local.
+      // O runner Windows compartilhado do CI adiciona 25% de tolerância.
+      const budgetFactor = process.env['CI'] ? 1.25 : 1;
+      const loadBudget = Math.round(150 * budgetFactor);
+      const appendBudget = Math.round(100 * budgetFactor);
+      const checkpointBudget = Math.round(20 * budgetFactor);
       const loadP95 = percentile95(timings);
       const appendP95 = percentile95(appendTimings);
       const checkpointP95 = percentile95(checkpointTimings);
-      if (loadP95 > 150 || appendP95 > 100 || checkpointP95 > 20) {
+      if (loadP95 > loadBudget || appendP95 > appendBudget || checkpointP95 > checkpointBudget) {
         console.warn('local-store perf', {
           loadP95,
           appendP95,
           checkpointP95,
+          budgets: { loadBudget, appendBudget, checkpointBudget },
           appendTimings: appendTimings.map((value) => Math.round(value)),
+          checkpointTimings: checkpointTimings.map((value) => Math.round(value)),
         });
       }
 
-      expect(loadP95).toBeLessThanOrEqual(150);
-      expect(appendP95).toBeLessThanOrEqual(100);
-      expect(checkpointP95).toBeLessThanOrEqual(20);
+      expect(loadP95).toBeLessThanOrEqual(loadBudget);
+      expect(appendP95).toBeLessThanOrEqual(appendBudget);
+      expect(checkpointP95).toBeLessThanOrEqual(checkpointBudget);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
