@@ -101,7 +101,7 @@ describe('LocalStore performance', () => {
       await store.load();
 
       const appendTimings: number[] = [];
-      for (let index = 0; index < 10; index += 1) {
+      for (let index = 0; index < 30; index += 1) {
         const workItemId = index + 1;
         const sessionId = randomUUID();
         const startedAt = performance.now();
@@ -134,7 +134,7 @@ describe('LocalStore performance', () => {
       }
 
       const checkpointTimings: number[] = [];
-      for (let index = 0; index < 20; index += 1) {
+      for (let index = 0; index < 50; index += 1) {
         const startedAt = performance.now();
         await store.commitFocus({
           focus: {
@@ -155,9 +155,21 @@ describe('LocalStore performance', () => {
 
       await store.close();
 
-      expect(percentile95(timings)).toBeLessThanOrEqual(150);
-      expect(percentile95(appendTimings)).toBeLessThanOrEqual(100);
-      expect(percentile95(checkpointTimings)).toBeLessThanOrEqual(20);
+      const loadP95 = percentile95(timings);
+      const appendP95 = percentile95(appendTimings);
+      const checkpointP95 = percentile95(checkpointTimings);
+      if (loadP95 > 150 || appendP95 > 100 || checkpointP95 > 20) {
+        console.warn('local-store perf', {
+          loadP95,
+          appendP95,
+          checkpointP95,
+          appendTimings: appendTimings.map((value) => Math.round(value)),
+        });
+      }
+
+      expect(loadP95).toBeLessThanOrEqual(150);
+      expect(appendP95).toBeLessThanOrEqual(100);
+      expect(checkpointP95).toBeLessThanOrEqual(20);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
