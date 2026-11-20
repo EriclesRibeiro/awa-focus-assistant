@@ -310,6 +310,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 - `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.
 - `pnpm smoke:app` abre o `release/win-unpacked/AWA.exe`, valida barra, painel, Settings, segunda instância e shutdown coordenado via CDP; requer `pnpm package` antes.
 - Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring empacotado, desinstalar.
+- A matriz completa de monitores/DPI, energia, acessibilidade e soak de 24 h está em [`release-checklist.md`](./release-checklist.md).
 - Versão em `package.json`; tags `vX.Y.Z` quando houver release.
 
 ## 10. Agent harness

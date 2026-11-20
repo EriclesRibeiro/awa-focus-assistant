@@ -84,6 +84,7 @@ Se a decisão ainda não está no HLD/ADR, **pare e resolva antes** de implement
   7. Desinstalar e confirmar que os dados do usuário permanecem/foram removidos conforme esperado.
 - Rollback: reinstalar o instalador anterior; não há atualização automática.
 - O release é manual; não publique artefatos sem aprovação explícita.
+- O checklist detalhado, com a matriz de monitores/DPI/Acessibilidade e o gate automatizado, fica em [`release-checklist.md`](./release-checklist.md).
 
 ## 7. Figma e design
 
