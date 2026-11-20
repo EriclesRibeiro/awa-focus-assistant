@@ -15,6 +15,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: [
+        'src/main/focus/**/*.ts',
         'src/main/ipc/**/*.ts',
         'src/preload/api.ts',
         'src/shared/security/**/*.ts',
@@ -32,6 +33,12 @@ export default defineConfig({
         branches: 70,
         functions: 80,
         statements: 80,
+        'src/main/focus/**': {
+          lines: 90,
+          branches: 85,
+          functions: 90,
+          statements: 90,
+        },
       },
     },
     projects: [

@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — etapas 1–3 concluídas localmente
+> **Status:** em execução — harness etapas 1–3 concluídas; fase 1: Focus implementado, Persistence pendente
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -161,8 +161,8 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 - Projeto `node`: ambiente `node`, inclui `src/main/**/*.test.ts`, `src/preload/**/*.test.ts`, `src/shared/**/*.test.ts` e `tests/**/*.test.ts`.
 - Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
-- `FakeAwa` em `tests/helpers/fake-awa.ts`; fixtures em `tests/fixtures` (fase 1/2).
-- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline atual 80% linhas / 70% branches. A meta sobe para 90/85 em `src/main/focus` e `src/main/persistence` na fase 1.
+- `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
+- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**` já exige 90/85; `src/main/persistence/**` receberá o mesmo na sequência.
 - Timeouts curtos; testes de performance com `performance.now()` e p95.
 
 ### 5.5 ESLint/Prettier
@@ -228,7 +228,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.1 Helpers e fakes
 
-Na etapa 2, `FakeAwa` está implementado; os demais fakes entram com as fases 1–2.
+`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` estão implementados; os demais fakes entram com as fases 1–2.
 
 | Fake/helper | Uso |
 |---|---|
@@ -254,15 +254,15 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 ### 7.3 Contratos e crash
 
-- `FocusStorePort`: mesma suíte contra fake e `LocalStore` real em diretório temporário.
+- `FocusStorePort`: `InMemoryFocusStore` cobre o motor; a mesma suíte contra `LocalStore` real entra com Persistence.
 - `SecretStore`: fake; smoke real no Windows.
 - `HttpClient`/Gateway: fixtures e fake; nenhuma chamada de rede no CI.
 - Crash do store: falha injetada em cada etapa da escrita; recarga e invariantes.
-- Performance: 10 mil sessões (load ≤ 150 ms p95; append ≤ 100 ms p95; checkpoint ≤ 20 ms p95).
+- Performance: Focus restore com 10 mil sessões já coberto (`tests/performance/focus-restore.test.ts`); append/checkpoint com Persistence.
 
 ### 7.4 Privacidade e segurança
 
-- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic (fase 1).
+- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic (fase 1); os logs de Focus já têm teste de privacidade.
 - Superfície `window.awa` e CSP de produção já cobertas em `tests/security`.
 - Papéis IPC entram na fase 2: Bar não chama Settings e vice-versa.
 - Nenhum `console.log` de payload em produção.
@@ -324,7 +324,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–3 concluídas; a fase 1 do LLD (Focus + Persistence) é a próxima.
+**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 em andamento — Focus & Timer implementado e testado; Persistence é o próximo.
 
 ## 13. Riscos e pendências
 
