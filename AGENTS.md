@@ -18,7 +18,7 @@ Guia de entrada para agentes de código. Leia antes de editar.
 
 - O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–3 (walking skeleton, test harness/CI e packaging/keyring).
 - A fase 1 do LLD (**Focus & Timer + Persistence**) está implementada, testada e ligada ao bootstrap.
-- A fase 2 está em andamento: **Secret Store e Logger** implementados e ligados ao bootstrap; o próximo passo é o Gateway e o IPC Bridge.
+- A fase 2 está em andamento: **Secret Store, Logger e Gateway** implementados e ligados ao bootstrap; o próximo passo é o IPC Bridge.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 
 ## Comandos
@@ -43,7 +43,7 @@ pnpm format:check
 pnpm clean
 ```
 
-`secret:smoke` cria e remove uma credencial temporária no Windows Credential Manager. Os testes de performance de Focus, Persistence e Logger rodam com `pnpm test:perf`. Não invente scripts que ainda não estão no `package.json`.
+`secret:smoke` cria e remove uma credencial temporária no Windows Credential Manager. Os testes de performance de Focus, Persistence, Logger e Gateway rodam com `pnpm test:perf`. Não invente scripts que ainda não estão no `package.json`.
 
 ## Invariantes
 

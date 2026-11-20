@@ -386,6 +386,58 @@ describe('LocalStore', () => {
     }
     expect(serialized).not.toContain('title');
   });
+
+  it('exposes defensive snapshots of cache, pending, config and scope', async () => {
+    const harness = await setup();
+    await harness.store.load();
+
+    expect(harness.store.getScope()).toBeNull();
+    expect(harness.store.getCache()).toEqual({ fetchedAtUtc: null, items: [] });
+    expect(harness.store.getPendingTransition()).toBeNull();
+    expect(harness.store.getConfig()).toEqual(CONFIG);
+
+    await harness.store.initialize(SCOPE, CONFIG);
+    await harness.store.saveCache({ fetchedAtUtc: NOW, items: [makeCachedItem(1)] });
+    await harness.store.savePendingTransition({
+      workItemId: 1,
+      fromState: 'New',
+      toState: 'Active',
+      lastErrorCode: 'ADO_SERVER',
+      attempts: 1,
+      createdAtUtc: NOW,
+      updatedAtUtc: NOW,
+    });
+    await harness.store.saveConfig({ automationEnabled: false, globalShortcut: null });
+
+    expect(harness.store.getScope()).toMatchObject({ project: 'Portal' });
+    expect(harness.store.getCache().items).toHaveLength(1);
+    expect(harness.store.getPendingTransition()).toMatchObject({ attempts: 1 });
+    expect(harness.store.getConfig()).toEqual({
+      automationEnabled: false,
+      globalShortcut: null,
+    });
+
+    const cache = harness.store.getCache();
+    const firstCached = cache.items[0];
+    if (firstCached) {
+      firstCached.title = 'Changed';
+    }
+    const pending = harness.store.getPendingTransition();
+    if (pending) {
+      pending.attempts = 99;
+    }
+    const config = harness.store.getConfig();
+    config.automationEnabled = true;
+    const scope = harness.store.getScope();
+    if (scope) {
+      scope.project = 'Changed';
+    }
+
+    expect(harness.store.getCache().items[0]?.title).toBe('Task 1');
+    expect(harness.store.getPendingTransition()?.attempts).toBe(1);
+    expect(harness.store.getConfig().automationEnabled).toBe(false);
+    expect(harness.store.getScope()?.project).toBe('Portal');
+  });
 });
 
 function makeCachedItem(workItemId: number): CachedWorkItem {

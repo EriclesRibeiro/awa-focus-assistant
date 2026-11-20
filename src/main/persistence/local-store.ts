@@ -603,6 +603,27 @@ export class LocalStore implements FocusStorePort {
     return { ...this.statusValue };
   }
 
+  getCache(): PersistedCacheData {
+    return {
+      fetchedAtUtc: this.cacheDoc.fetchedAtUtc,
+      items: structuredClone(this.cacheDoc.items),
+    };
+  }
+
+  getPendingTransition(): PendingTransition | null {
+    return this.stateDoc.pendingTransition
+      ? structuredClone(this.stateDoc.pendingTransition)
+      : null;
+  }
+
+  getConfig(): PersistedConfig {
+    return structuredClone(this.stateDoc.config);
+  }
+
+  getScope(): PersistedScope | null {
+    return this.stateDoc.scope ? structuredClone(this.stateDoc.scope) : null;
+  }
+
   onStatusChange(listener: (status: StoreStatus) => void): Disposable {
     this.statusListeners.add(listener);
     return {

@@ -1,7 +1,10 @@
 import { app, BrowserWindow, ipcMain, Menu, powerMonitor, screen } from 'electron';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Disposable } from '@shared/domain/focus';
+import type { AzureDevOpsGateway } from './azure/gateway';
 import { createAppLogger } from './bootstrap/create-logger';
+import { createAzureGateway } from './bootstrap/create-gateway';
 import { createSecretStore } from './bootstrap/create-secret-store';
 import { NodeTimerPort } from './bootstrap/node-timer-port';
 import { SystemClock } from './bootstrap/system-clock';
@@ -28,6 +31,8 @@ interface AppServices {
   store: LocalStore;
   engine: FocusEngine;
   secretStore: SecretStore;
+  gateway: AzureDevOpsGateway;
+  focusSubscription: Disposable;
 }
 
 let barWindow: BrowserWindow | null = null;
@@ -188,6 +193,25 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     logger.error('store.outbox.flush.failed', { error: errorMessage(error) });
   });
 
+  const secretStore = createSecretStore({ logger, clock, env: process.env });
+  const gateway = createAzureGateway({
+    store,
+    focus: engine,
+    secretStore,
+    logger,
+    clock,
+    env: process.env,
+    appVersion: app.getVersion(),
+  });
+  const focusSubscription = engine.on('sessionStarted', (event) => {
+    gateway.onFocusStarted(event);
+  });
+
+  const scope = store.getScope();
+  if (scope) {
+    await gateway.activate(scope);
+  }
+
   powerMonitor.on('suspend', () => {
     void engine.suspend().catch((error: unknown) => {
       logger.error('focus.suspend.failed', { error: errorMessage(error) });
@@ -199,9 +223,15 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     });
   });
 
-  const secretStore = createSecretStore({ logger, clock, env: process.env });
-
-  return { logger, clock, store, engine, secretStore };
+  return {
+    logger,
+    clock,
+    store,
+    engine,
+    secretStore,
+    gateway,
+    focusSubscription,
+  };
 }
 
 async function shutdownAndQuit(): Promise<void> {
@@ -210,6 +240,18 @@ async function shutdownAndQuit(): Promise<void> {
   }
   shuttingDown = true;
   const current = services;
+
+  try {
+    current?.focusSubscription.dispose();
+  } catch (error) {
+    appLogger?.error('focus.subscription.dispose.failed', { error: errorMessage(error) });
+  }
+
+  try {
+    await current?.gateway.shutdown();
+  } catch (error) {
+    appLogger?.error('ado.shutdown.failed', { error: errorMessage(error) });
+  }
 
   try {
     await current?.engine.shutdown();
