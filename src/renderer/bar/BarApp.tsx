@@ -1,54 +1,275 @@
-import { useEffect, useState } from 'react';
-import type { AppInfo } from '@shared/contracts/app';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { WarningView } from '@shared/contracts/bar';
+import type { IpcResult } from '@shared/contracts/ipc';
+import type { WorkItemSummary } from '@shared/domain/ado';
+import { Button } from '../shared/components/button';
+import { InlineError } from '../shared/components/inline-error';
+import { Spinner } from '../shared/components/spinner';
+import { messageFor } from '../shared/format/errors';
+import { stateTone } from '../shared/format/state';
+import { useExpandedViewport } from '../shared/hooks/use-expanded-viewport';
+import { useBarStore } from '../shared/hooks/use-stores';
+import { BarStore } from '../shared/stores/bar-store';
+import { CompactBar } from './components/compact-bar';
+import { ExpandedPanel, type PanelTab } from './components/expanded-panel';
+import styles from './styles/bar.module.css';
 
-export function BarApp() {
-  const [info, setInfo] = useState<AppInfo | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const PAGE_SIZE = 100;
+const MAX_TOTALS_IDS = 1000;
+
+let defaultStore: BarStore | null = null;
+
+function getDefaultStore(): BarStore {
+  defaultStore ??= new BarStore(window.awa.bar);
+  return defaultStore;
+}
+
+export function BarApp({ store }: { store?: BarStore }) {
+  const bar = useMemo(() => store ?? getDefaultStore(), [store]);
+  const snapshot = useBarStore(bar);
+  const expanded = useExpandedViewport();
+  const [tab, setTab] = useState<PanelTab>('tasks');
+  const state = snapshot.state;
+  const focus = snapshot.focus?.focus ?? null;
+  const cache = state?.cache ?? null;
+  const [page, setPage] = useState<{
+    key: string | null;
+    count: number;
+  }>({ key: cache?.fetchedAtUtc ?? null, count: PAGE_SIZE });
+  const [busyId, setBusyId] = useState<number | null>(null);
+  const [warningBusyId, setWarningBusyId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const focusedTask = focus
+    ? cache?.items.find((task) => task.workItemId === focus.workItemId)
+    : undefined;
+  const hasScope = state?.scope !== null && state?.scope !== undefined;
+  const connection = state?.connection.status ?? 'disconnected';
+  const hasWarnings = (state?.warnings.length ?? 0) > 0;
+  const tasks = useMemo(
+    () => orderTasks(cache?.items ?? [], focus?.workItemId),
+    [cache?.items, focus?.workItemId],
+  );
+  const cacheKey = cache?.fetchedAtUtc ?? null;
+  const visibleCount = page.key === cacheKey ? page.count : PAGE_SIZE;
 
   useEffect(() => {
-    let cancelled = false;
-
-    void window.awa.app
-      .getInfo()
-      .then((result) => {
-        if (cancelled) {
-          return;
-        }
-        if (result.ok) {
-          setInfo(result.value);
-        } else {
-          setError(result.error.message);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setError('Falha ao carregar informações do app.');
-        }
-      });
-
+    void bar.start();
     return () => {
-      cancelled = true;
+      bar.dispose();
     };
-  }, []);
+  }, [bar]);
+
+  useEffect(() => {
+    if (expanded) {
+      void bar.refresh('expand');
+    }
+  }, [expanded, bar]);
+
+  useEffect(() => {
+    if (!expanded || !cache) {
+      return;
+    }
+    void bar.loadTotals(cache.items.slice(0, MAX_TOTALS_IDS).map((task) => task.workItemId));
+  }, [expanded, cache, bar]);
+
+  useEffect(() => {
+    if (expanded && focus) {
+      void bar.loadDetails(focus.workItemId);
+    }
+  }, [expanded, focus, bar]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === 'Escape' && expanded) {
+        event.preventDefault();
+        void bar.setExpanded(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expanded, bar]);
+
+  const toggleExpanded = useCallback(() => {
+    void bar.setExpanded(!expanded);
+  }, [bar, expanded]);
+
+  const openSettings = useCallback(() => {
+    void bar.openSettings();
+  }, [bar]);
+
+  const selectTask = useCallback(
+    async (workItemId: number) => {
+      if (focus?.workItemId === workItemId) {
+        return;
+      }
+      setBusyId(workItemId);
+      setActionError(null);
+      const result = await bar.selectTask(workItemId);
+      if (result.ok) {
+        setTab('details');
+        void bar.loadDetails(workItemId);
+      } else {
+        setActionError(messageFor(result.error));
+      }
+      setBusyId(null);
+    },
+    [bar, focus?.workItemId],
+  );
+
+  const refresh = useCallback(() => {
+    setActionError(null);
+    void bar.refresh('manual').then((result) => {
+      if (!result.ok) {
+        setActionError(messageFor(result.error));
+      }
+      return undefined;
+    });
+  }, [bar]);
+
+  const onWarningAction = useCallback(
+    async (warning: WarningView) => {
+      if (warning.action === 'none') {
+        return;
+      }
+      setWarningBusyId(warning.id);
+      setActionError(null);
+
+      let result: IpcResult<unknown>;
+      if (warning.action === 'retry') {
+        result =
+          warning.code === 'ADO_TRANSITION_PENDING'
+            ? await bar.retryTransition()
+            : await bar.refresh('manual');
+      } else {
+        result = await bar.openSettings();
+      }
+
+      if (!result.ok) {
+        setActionError(messageFor(result.error));
+      }
+      setWarningBusyId(null);
+    },
+    [bar],
+  );
+
+  const openWorkItem = useCallback(
+    async (workItemId: number): Promise<IpcResult<unknown>> => {
+      const result = await bar.openWorkItem(workItemId);
+      if (result.ok) {
+        await bar.setExpanded(false);
+      }
+      return result;
+    },
+    [bar],
+  );
+
+  const retryDetails = useCallback(
+    (workItemId: number) => {
+      void bar.loadDetails(workItemId);
+    },
+    [bar],
+  );
+
+  if (snapshot.status === 'error' && snapshot.error) {
+    return (
+      <main className={styles.shell}>
+        <div className={styles.failure}>
+          <h1 className={styles.failureTitle}>Não foi possível carregar a barra</h1>
+          <InlineError message={messageFor(snapshot.error)} />
+          <Button variant="primary" onClick={() => window.location.reload()}>
+            Recarregar
+          </Button>
+        </div>
+      </main>
+    );
+  }
+
+  const title = focus ? (focusedTask?.title ?? `#${focus.workItemId}`) : 'Nenhuma task em foco';
+  const meta = focus
+    ? `#${focus.workItemId} · ${focusedTask?.state ?? 'Em foco'}`
+    : hasScope
+      ? 'Escolha uma task na lista'
+      : 'Conecte-se para começar';
+  const tone = focusedTask ? stateTone(focusedTask.category) : hasScope ? 'muted' : 'neutral';
 
   return (
-    <main className="bar" aria-label="AWA">
-      <div className="bar__brand">
-        <span className="bar__dot" aria-hidden="true" />
-        <span className="bar__title">AWA — Harness</span>
-      </div>
-      <span className={error ? 'bar__meta bar__meta--error' : 'bar__meta'}>
-        {error ?? (info ? `v${info.version} · ${info.platform}` : 'Carregando…')}
-      </span>
-      <button
-        type="button"
-        className="bar__button"
-        onClick={() => {
-          void window.awa.bar.openSettings();
-        }}
-      >
-        Abrir Settings
-      </button>
+    <main className={styles.shell} data-expanded={expanded ? 'true' : undefined}>
+      <CompactBar
+        title={title}
+        meta={meta}
+        tone={tone}
+        focus={focus}
+        ticks={bar.ticks}
+        connection={connection}
+        hasWarnings={hasWarnings}
+        expanded={expanded}
+        loading={snapshot.status === 'loading'}
+        onToggleExpanded={toggleExpanded}
+        onOpenSettings={openSettings}
+      />
+
+      {expanded ? (
+        state ? (
+          <ExpandedPanel
+            state={state}
+            focus={snapshot.focus}
+            tasks={tasks}
+            details={snapshot.details}
+            totals={snapshot.totals}
+            ticks={bar.ticks}
+            tab={tab}
+            visibleCount={visibleCount}
+            busyId={busyId}
+            warningBusyId={warningBusyId}
+            actionError={actionError}
+            onTab={(next) => {
+              setTab(next);
+              if (next === 'details' && focus) {
+                void bar.loadDetails(focus.workItemId);
+              }
+            }}
+            onShowMore={() => setPage({ key: cacheKey, count: visibleCount + PAGE_SIZE })}
+            onSelect={(workItemId) => {
+              void selectTask(workItemId);
+            }}
+            onRefresh={refresh}
+            onOpenSettings={openSettings}
+            onOpenWorkItem={openWorkItem}
+            onRetryDetails={retryDetails}
+            onWarningAction={(warning) => {
+              void onWarningAction(warning);
+            }}
+          />
+        ) : (
+          <section className={styles.panel} aria-label="Carregando painel">
+            <div className={styles.panelLoading}>
+              <Spinner label="Carregando painel" />
+              <span>Carregando…</span>
+            </div>
+          </section>
+        )
+      ) : null}
     </main>
   );
+}
+
+export function orderTasks(
+  items: readonly WorkItemSummary[],
+  focusedId: number | undefined,
+): WorkItemSummary[] {
+  if (focusedId === undefined) {
+    return [...items];
+  }
+  const index = items.findIndex((item) => item.workItemId === focusedId);
+  if (index <= 0) {
+    return [...items];
+  }
+  const focused = items[index];
+  if (!focused) {
+    return [...items];
+  }
+  return [focused, ...items.slice(0, index), ...items.slice(index + 1)];
 }

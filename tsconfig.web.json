@@ -8,6 +8,8 @@
     "src/renderer/**/*.ts",
     "src/renderer/**/*.tsx",
     "src/shared/**/*.ts",
-    "tests/helpers/**/*.ts"
+    "tests/helpers/**/*.ts",
+    "tests/renderer/**/*.ts",
+    "tests/renderer/**/*.tsx"
   ]
 }

@@ -18,7 +18,8 @@ Guia de entrada para agentes de código. Leia antes de editar.
 
 - O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–3 (walking skeleton, test harness/CI e packaging/keyring).
 - A fase 1 do LLD (**Focus & Timer + Persistence**) está implementada, testada e ligada ao bootstrap.
-- A fase 2 está concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap. A fase 3 está em andamento: o **Window & Shortcut Manager** está concluído; a Bar UI/Settings UI é o próximo passo.
+- A fase 2 está concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.
+- A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. A matriz manual de DPI/monitores permanece como gate de release.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 
 ## Comandos

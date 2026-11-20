@@ -1,46 +1,364 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AppInfo } from '@shared/contracts/app';
-import type { IpcResult } from '@shared/contracts/ipc';
-import { createFakeAwa } from '../../../tests/helpers/fake-awa';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { BarState } from '@shared/contracts/bar';
+import type { FocusSnapshot, FocusTick } from '@shared/domain/focus';
+import {
+  createBarState,
+  createBootstrap,
+  createDetails,
+  createFakeAwa,
+  createFocusSnapshot,
+  FAKE_TASKS,
+  type FakeAwa,
+} from '../../../tests/helpers/fake-awa';
+import { BarStore } from '../shared/stores/bar-store';
 import { BarApp } from './BarApp';
+
+const originalHeight = window.innerHeight;
+
+function setHeight(height: number): void {
+  Object.defineProperty(window, 'innerHeight', {
+    configurable: true,
+    value: height,
+  });
+}
+
+function renderBar(fake: FakeAwa, height = 56) {
+  setHeight(height);
+  const store = new BarStore(fake.api.bar);
+  const view = render(<BarApp store={store} />);
+  return { ...view, store };
+}
+
+beforeEach(() => {
+  setHeight(56);
+});
 
 afterEach(() => {
   cleanup();
-  vi.restoreAllMocks();
+  setHeight(originalHeight);
 });
 
 describe('BarApp', () => {
-  it('renders the harness title and app info', async () => {
+  it('renders the focused task, state and accumulated time from bootstrap', async () => {
     const fake = createFakeAwa();
-    window.awa = fake.api;
-    render(<BarApp />);
+    renderBar(fake);
 
-    expect(screen.getByText('AWA — Harness')).toBeTruthy();
+    expect(await screen.findByText(FAKE_TASKS[0]!.title)).toBeTruthy();
+    expect(screen.getByText('#4821 · Em andamento')).toBeTruthy();
+    expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
+    expect(screen.getByLabelText('Conexão: Conectado')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Expandir painel' })).toBeTruthy();
+  });
+
+  it('shows the empty state when nothing is focused', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        focus: createFocusSnapshot({ revision: 2, focus: null }),
+      }),
+    });
+    renderBar(fake);
+
+    expect(await screen.findByText('Nenhuma task em foco')).toBeTruthy();
+    expect(screen.getByText('Escolha uma task na lista')).toBeTruthy();
+    expect(screen.getByLabelText('Tempo acumulado 0:00')).toBeTruthy();
+  });
+
+  it('asks the main process to expand and renders the panel after the resize', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake);
+    await screen.findByText(FAKE_TASKS[0]!.title);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Expandir painel' }));
+    expect(fake.setExpanded).toHaveBeenCalledWith(true);
+
+    setHeight(584);
+    fireEvent(window, new Event('resize'));
+
+    expect(await screen.findByRole('tab', { name: 'Tasks' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Detalhes' })).toBeTruthy();
+    expect(await screen.findByText(FAKE_TASKS[1]!.title)).toBeTruthy();
+    expect(fake.refresh).toHaveBeenCalledWith('expand');
+  });
+
+  it('collapses with Escape', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake, 584);
+    await screen.findByRole('tab', { name: 'Tasks' });
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+
+    expect(fake.setExpanded).toHaveBeenCalledWith(false);
+  });
+
+  it('selects a task and opens its details', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake, 584);
+    await screen.findByRole('tab', { name: 'Tasks' });
+
+    fireEvent.click(screen.getByRole('button', { name: /Corrigir timeout de sessão/ }));
+
     await waitFor(() => {
-      expect(screen.getByText(/v0\.1\.0/)).toBeTruthy();
+      expect(fake.selectTask).toHaveBeenCalledWith(4822, expect.stringMatching(/^ui-/));
+    });
+    expect(await screen.findByText('Descrição da task.')).toBeTruthy();
+    expect(screen.getByText(/Critério 1\s+Critério 2/)).toBeTruthy();
+  });
+
+  it('retries a pending transition from the warning action', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          warnings: [
+            {
+              id: 'ADO_TRANSITION_PENDING:4821',
+              code: 'ADO_TRANSITION_PENDING',
+              severity: 'warn',
+              message: 'Transição de estado pendente.',
+              action: 'retry',
+              workItemId: 4821,
+            },
+          ],
+        }),
+      }),
+    });
+    renderBar(fake, 584);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Tentar novamente' }));
+
+    await waitFor(() => {
+      expect(fake.retryTransition).toHaveBeenCalledOnce();
     });
   });
 
-  it('opens Settings through the preload API', () => {
-    const fake = createFakeAwa();
-    window.awa = fake.api;
-    render(<BarApp />);
+  it('opens Settings from a PAT warning', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          connection: {
+            status: 'expired',
+            lastRefreshAtUtc: null,
+            nextRefreshAllowedAtUtc: null,
+          },
+          warnings: [
+            {
+              id: 'ADO_UNAUTHORIZED',
+              code: 'ADO_UNAUTHORIZED',
+              severity: 'warn',
+              message: 'PAT expirado. Renove para atualizar.',
+              action: 'renew-pat',
+            },
+          ],
+        }),
+      }),
+    });
+    renderBar(fake, 584);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir Settings' }));
-
-    expect(fake.openSettings).toHaveBeenCalledOnce();
-  });
-
-  it('shows an error when app info fails', async () => {
-    const fake = createFakeAwa(
-      vi.fn<() => Promise<IpcResult<AppInfo>>>().mockRejectedValue(new Error('boom')),
-    );
-    window.awa = fake.api;
-    render(<BarApp />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Renovar PAT' }));
 
     await waitFor(() => {
-      expect(screen.getByText('Falha ao carregar informações do app.')).toBeTruthy();
+      expect(fake.openSettings).toHaveBeenCalledOnce();
+    });
+  });
+
+  it('keeps the cached list visible when offline', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          connection: {
+            status: 'offline',
+            lastRefreshAtUtc: null,
+            nextRefreshAllowedAtUtc: null,
+          },
+          cache: { fetchedAtUtc: null, stale: true, items: FAKE_TASKS },
+          warnings: [
+            {
+              id: 'ADO_OFFLINE',
+              code: 'ADO_OFFLINE',
+              severity: 'warn',
+              message: 'Sem conexão. Exibindo a última lista carregada.',
+              action: 'retry',
+            },
+          ],
+        }),
+      }),
+    });
+    renderBar(fake, 584);
+
+    expect(
+      await screen.findByRole('button', { name: /Refatorar fluxo de autenticação/ }),
+    ).toBeTruthy();
+    expect(screen.getByText('Sem conexão. Exibindo a última lista carregada.')).toBeTruthy();
+    expect(screen.getByLabelText('Conexão: Offline')).toBeTruthy();
+  });
+
+  it('renders hostile work item content as text, never as HTML', async () => {
+    const hostileTitle = '<script>window.__awa=1</script>';
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          cache: {
+            fetchedAtUtc: null,
+            stale: false,
+            items: [
+              {
+                ...FAKE_TASKS[0]!,
+                title: hostileTitle,
+              },
+            ],
+          },
+        }),
+      }),
+    });
+    fake.getDetails.mockResolvedValueOnce({
+      ok: true,
+      value: createDetails({
+        details: {
+          workItemId: 4821,
+          descriptionText: '<img src=x onerror="window.__awa=2">',
+          acceptanceCriteriaText: '<iframe src="https://evil.example"></iframe>',
+          fetchedAtUtc: '2026-11-20T12:00:00.000Z',
+        },
+      }),
+    });
+    const { container } = renderBar(fake, 584);
+
+    expect((await screen.findAllByText(hostileTitle)).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('tab', { name: 'Detalhes' }));
+
+    expect(await screen.findByText('<img src=x onerror="window.__awa=2">')).toBeTruthy();
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.querySelector('iframe')).toBeNull();
+  });
+
+  it('shows the bootstrap fallback with a reload action', async () => {
+    const fake = createFakeAwa();
+    fake.getState.mockResolvedValueOnce({
+      ok: false,
+      error: {
+        code: 'IPC_INTERNAL',
+        message: 'Falha interna na IPC.',
+        retryable: false,
+      },
+    });
+    renderBar(fake);
+
+    expect(await screen.findByText('Não foi possível carregar a barra')).toBeTruthy();
+    expect(screen.getByText('Falha interna na IPC.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Recarregar' })).toBeTruthy();
+  });
+
+  it('ignores older bar and focus revisions and ticks from other sessions', async () => {
+    const fake = createFakeAwa();
+    const { store } = renderBar(fake, 584);
+    await screen.findByRole('tab', { name: 'Tasks' });
+
+    const olderState: BarState = createBarState({
+      revision: 0,
+      warnings: [
+        {
+          id: 'OLD',
+          code: 'OLD',
+          severity: 'warn',
+          message: 'Aviso antigo',
+          action: 'none',
+        },
+      ],
+    });
+    act(() => {
+      fake.emitBarState(olderState);
+    });
+    expect(screen.queryByText('Aviso antigo')).toBeNull();
+
+    const otherSession: FocusTick = {
+      sessionId: 'other-session',
+      workItemId: 4821,
+      elapsedMs: 1,
+      totalMs: 1,
+      atUtc: '2026-11-20T12:00:00.000Z',
+    };
+    act(() => {
+      fake.emitTick(otherSession);
+    });
+    expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
+
+    const newerFocus: FocusSnapshot = createFocusSnapshot({
+      revision: 5,
+      focus: {
+        workItemId: 4822,
+        sessionId: 'session-4822',
+        startedAtUtc: '2026-11-20T12:00:00.000Z',
+        elapsedMs: 0,
+        totalMs: 0,
+        suspended: false,
+      },
+    });
+    act(() => {
+      fake.emitSnapshot(newerFocus);
+    });
+    expect(await screen.findByRole('button', { name: /Corrigir timeout de sessão/ })).toBeTruthy();
+    expect(store.getSnapshot().focus?.revision).toBe(5);
+  });
+
+  it('updates only the timer text on a tick', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake);
+    await screen.findByText(FAKE_TASKS[0]!.title);
+
+    act(() => {
+      fake.emitTick({
+        sessionId: 'session-1',
+        workItemId: 4821,
+        elapsedMs: 126_000,
+        totalMs: 1_921_000,
+        atUtc: '2026-11-20T12:00:01.000Z',
+      });
+    });
+
+    expect(screen.getByLabelText('Tempo acumulado 32:01')).toBeTruthy();
+  });
+
+  it('paginates the list at 100 tasks and shows more', async () => {
+    const items = Array.from({ length: 150 }, (_, index) => ({
+      ...FAKE_TASKS[0]!,
+      workItemId: index + 1,
+      title: `Task ${index + 1}`,
+    }));
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          cache: { fetchedAtUtc: '2026-11-20T12:00:00.000Z', stale: false, items },
+        }),
+        focus: createFocusSnapshot({ revision: 2, focus: null }),
+      }),
+    });
+    renderBar(fake, 584);
+
+    await screen.findByText('Mostrar mais (50)');
+    const rowCount = (): number =>
+      screen.getAllByRole('button').filter((button) => /^Task \d+/.test(button.textContent ?? ''))
+        .length;
+    expect(rowCount()).toBe(100);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mostrar mais (50)' }));
+
+    await waitFor(() => {
+      expect(rowCount()).toBe(150);
+    });
+  });
+
+  it('opens the work item in the browser and collapses the panel', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake, 584);
+    await screen.findByRole('tab', { name: 'Detalhes' });
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Detalhes' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Abrir no Azure DevOps' }));
+
+    await waitFor(() => {
+      expect(fake.openWorkItem).toHaveBeenCalledWith(4821);
+      expect(fake.setExpanded).toHaveBeenLastCalledWith(false);
     });
   });
 });

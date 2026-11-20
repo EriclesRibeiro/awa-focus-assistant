@@ -7,6 +7,14 @@
   --color-control: #1b2430;
   --color-border: #222d39;
   --color-border-strong: #334251;
+  --color-selected: #10222f;
+  --color-selected-border: #2f5f7f;
+  --color-input: #0b1016;
+  --color-row: #10161d;
+  --color-warning-bg: #1e1a12;
+  --color-warning-border: #5a4520;
+  --color-danger-bg: #2a1517;
+  --color-danger-border: #6b2a2e;
   --color-accent: #7cc7ff;
   --color-success: #6fd3a2;
   --color-warning: #f2c36b;

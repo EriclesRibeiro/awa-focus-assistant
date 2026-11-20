@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução - harness etapas 1-3 concluídas; fase 1 concluída; fase 2 concluída (Secret Store, Logger, Gateway e IPC Bridge); fase 3 em andamento (Window & Shortcut Manager concluído)
+> **Status:** implementação concluída - harness etapas 1–3, fases 1–3 do LLD (Focus/Persistence, Secret Store/Logger/Gateway/IPC e Window/Shortcut + Bar/Settings UI) implementadas; matriz manual de DPI/monitores pendente como gate de release
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -17,7 +17,7 @@ O harness cobre cinco camadas:
 4. **CI e release** — GitHub Actions no Windows, build, empacotamento NSIS e smoke checks.
 5. **Agent harness** — `AGENTS.md` com comandos, mapa da arquitetura, invariantes e definição de pronto para humanos e agentes.
 
-**Não é escopo do harness:** implementar a UI final, as janelas, o atalho global, a bandeja e os testes manuais de DPI/monitores. Os módulos das fases 1–2 usam o LLD como contrato.
+**Não é escopo do harness:** substituir os LLDs das fases 1–3. O harness fornece toolchain, fakes, contract tests e gates; a UI, as janelas, o atalho e a bandeja são implementados e testados com esses recursos.
 
 ## 2. Decisões de toolchain
 
@@ -104,7 +104,7 @@ O harness cobre cinco camadas:
 └── .gitignore
 ```
 
-A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap` e `src/shared/domain`; a fase 2 adiciona `src/main/secrets`, `src/main/logging`, `src/main/azure`, `src/main/ipc`, a API tipada do preload e os contratos compartilhados; a fase 3 adiciona `src/main/windows` e `src/shared/domain/window.ts`. `src/main/index.ts` compõe o store, o motor, o Logger, o cofre, o Gateway, o IPC e o Window Manager.
+A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap` e `src/shared/domain`; a fase 2 adiciona `src/main/secrets`, `src/main/logging`, `src/main/azure`, `src/main/ipc`, a API tipada do preload e os contratos compartilhados; a fase 3 adiciona `src/main/windows`, `src/shared/domain/window.ts` e os dois renderers completos (`bar/` e `settings/`) com stores, hooks, componentes e CSS Modules. `src/main/index.ts` compõe o store, o motor, o Logger, o cofre, o Gateway, o IPC e o Window Manager.
 
 `.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
@@ -167,7 +167,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 ### 5.4 Vitest
 
 - Projeto `node`: ambiente `node`, inclui `src/main/**/*.test.ts`, `src/preload/**/*.test.ts`, `src/shared/**/*.test.ts` e `tests/**/*.test.ts`.
-- Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
+- O projeto `renderer` usa `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}` e roda com cleanup do Testing Library. Os testes de formatadores, stores, hooks, barra e Settings usam `createFakeAwa` com emissores de eventos.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
 - `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
 - `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**`, `src/main/persistence/**`, `src/main/logging/**`, `src/main/secrets/**` e `src/main/azure/**` exigem 90/85; `src/main/ipc/**` e `src/preload/api.ts` exigem 90/80.
@@ -236,7 +236,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.1 Helpers e fakes
 
-`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem`, `InMemoryKeyring`, `FaultyKeyring`, `MemoryLogSink`, `FaultyLogFileSystem`, `FakeHttpClient`, os fakes de portas do Gateway, o harness de IPC (fake `ipcMain` e `WebContentsPort`), o harness do Window Manager (`FakeWindowFactory`, `FakeScreen`, `FakeShortcut`, `FakeTray`, `FakeWindowRegistry`) e o harness de diretório temporário estão implementados; os demais fakes entram com a UI.
+`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem`, `InMemoryKeyring`, `FaultyKeyring`, `MemoryLogSink`, `FaultyLogFileSystem`, `FakeHttpClient`, os fakes de portas do Gateway, o harness de IPC (fake `ipcMain` e `WebContentsPort`), o harness do Window Manager (`FakeWindowFactory`, `FakeScreen`, `FakeShortcut`, `FakeTray`, `FakeWindowRegistry`) e o harness de diretório temporário estão implementados. `createFakeAwa` cobre a API do preload, fixtures e emissores de `focus:snapshot`, `focus:tick`, `bar:state`, `focus:warning` e `settings:state`.
 
 | Fake/helper | Uso |
 |---|---|
@@ -342,7 +342,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0-3 concluídas; fase 1 concluída; fase 2 concluída - Secret Store, Logger, Gateway e IPC Bridge implementados, testados e ligados ao bootstrap; fase 3 em andamento - Window & Shortcut Manager implementado e integrado ao bootstrap; a Bar UI/Settings UI é a próxima.
+**Status em 2026-11-20:** etapas 0–3 e fases 1–3 implementadas. Focus/Persistence, Secret Store, Logger, Gateway, IPC Bridge, Window & Shortcut Manager e Bar/Settings UI estão implementados, testados e ligados ao bootstrap; o app empacotado abre a barra, expande o painel, abre Settings e encerra de forma coordenada. A matriz manual de DPI/monitores continua pendente.
 
 ## 13. Riscos e pendências
 

@@ -106,7 +106,7 @@ export default defineConfig({
             'src/shared/**/*.test.ts',
             'tests/**/*.test.ts',
           ],
-          exclude: ['tests/performance/**'],
+          exclude: ['tests/performance/**', 'tests/renderer/**'],
         },
       },
       {

@@ -1,67 +1,79 @@
-import { useEffect, useState } from 'react';
-import type { AppInfo } from '@shared/contracts/app';
+import { useEffect, useMemo, useState } from 'react';
+import { Button } from '../shared/components/button';
+import { InlineError } from '../shared/components/inline-error';
+import { Spinner } from '../shared/components/spinner';
+import { messageFor } from '../shared/format/errors';
+import { useSettingsStore } from '../shared/hooks/use-stores';
+import { SettingsStore } from '../shared/stores/settings-store';
+import { AboutCard } from './components/about-card';
+import { ConnectionCard, type ConnectionViewMode } from './components/connection-card';
+import { PreferencesCard } from './components/preferences-card';
+import { WarningsList } from './components/warnings-list';
+import styles from './styles/settings.module.css';
 
-export function SettingsApp() {
-  const [info, setInfo] = useState<AppInfo | null>(null);
-  const [error, setError] = useState<string | null>(null);
+let defaultStore: SettingsStore | null = null;
+
+function getDefaultStore(): SettingsStore {
+  defaultStore ??= new SettingsStore(window.awa.settings);
+  return defaultStore;
+}
+
+export function SettingsApp({ store }: { store?: SettingsStore }) {
+  const settings = useMemo(() => store ?? getDefaultStore(), [store]);
+  const snapshot = useSettingsStore(settings);
+  const [connectionMode, setConnectionMode] = useState<ConnectionViewMode | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
-
-    void window.awa.app
-      .getInfo()
-      .then((result) => {
-        if (cancelled) {
-          return;
-        }
-        if (result.ok) {
-          setInfo(result.value);
-        } else {
-          setError(result.error.message);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setError('Não foi possível carregar as informações do app.');
-        }
-      });
-
+    void settings.start();
     return () => {
-      cancelled = true;
+      settings.dispose();
     };
-  }, []);
+  }, [settings]);
+
+  if (snapshot.status === 'error' && snapshot.error) {
+    return (
+      <main className={styles.settings}>
+        <div className={styles.failure}>
+          <h1 className={styles.title}>Não foi possível carregar Settings</h1>
+          <InlineError message={messageFor(snapshot.error)} />
+          <Button variant="primary" onClick={() => window.location.reload()}>
+            Recarregar
+          </Button>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main className="settings">
-      <header className="settings__header">
-        <div>
-          <p className="settings__eyebrow">AWA</p>
-          <h1 className="settings__title">Settings — Harness</h1>
-          <p className="settings__subtitle">Walking skeleton do segundo renderer.</p>
-        </div>
-        <button type="button" className="settings__button" onClick={() => window.close()}>
-          Fechar
-        </button>
+    <main className={styles.settings}>
+      <header className={styles.header}>
+        <p className={styles.brand}>AWA</p>
+        <h1 className={styles.title}>Configurações</h1>
+        <p className={styles.subtitle}>Conexão com o Azure DevOps, automação e atalho global.</p>
       </header>
 
-      <section className="settings__card" aria-labelledby="skeleton-title">
-        <h2 id="skeleton-title">Walking skeleton</h2>
-        <p>
-          Esta janela prova que Settings é um bundle separado da barra e recebe a versão pelo IPC de
-          saúde.
-        </p>
-        <dl className="settings__facts">
-          <div className="settings__fact">
-            <dt>Versão</dt>
-            <dd>{info?.version ?? (error ? '—' : 'Carregando…')}</dd>
-          </div>
-          <div className="settings__fact">
-            <dt>Plataforma</dt>
-            <dd>{info?.platform ?? (error ? '—' : 'Carregando…')}</dd>
-          </div>
-        </dl>
-        {error ? <p role="alert">{error}</p> : null}
-      </section>
+      {snapshot.state ? (
+        <div className={styles.cards}>
+          <ConnectionCard
+            state={snapshot.state}
+            store={settings}
+            mode={connectionMode ?? (snapshot.state.scope ? 'idle' : 'connect')}
+            onMode={setConnectionMode}
+          />
+          <PreferencesCard state={snapshot.state} store={settings} />
+          <WarningsList
+            warnings={snapshot.state.warnings}
+            onRenew={() => setConnectionMode('renew')}
+            onReconnect={() => setConnectionMode('connect')}
+          />
+          <AboutCard />
+        </div>
+      ) : (
+        <div className={styles.loading}>
+          <Spinner label="Carregando configurações" />
+          <span>Carregando configurações…</span>
+        </div>
+      )}
     </main>
   );
 }
