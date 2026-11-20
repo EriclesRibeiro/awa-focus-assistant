@@ -25,7 +25,7 @@
     "test:contract": "vitest run tests/contract",
     "test:security": "vitest run tests/security",
     "build": "electron-vite build",
-    "package": "pnpm build && electron-builder --win nsis --x64 && node scripts/verify-package.mjs",
+    "package": "pnpm build && electron-builder --win nsis --x64 --publish never && node scripts/verify-package.mjs",
     "verify:package": "node scripts/verify-package.mjs",
     "secret:smoke": "node scripts/secret-smoke.mjs",
     "secret:smoke:packaged": "node scripts/secret-smoke-packaged.mjs",

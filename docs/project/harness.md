@@ -153,7 +153,7 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 - `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring`; o binário `win32-x64` fica em `app.asar.unpacked` e é validado por `verify:package`.
 - `win.icon: resources/app.ico` e `nsis.installerIcon`/`uninstallerIcon`; `extraResources` copia `app.ico` e `tray.ico` para `resources/`.
 - `win.target: nsis`, x64, `perMachine: false`, instalação por usuário.
-- Sem assinatura, sem auto-update e sem publish.
+- Sem assinatura, sem auto-update e sem publish; `electron-builder` roda com `--publish never`.
 - `artifactName` com versão e arquitetura.
 
 ### 5.4 Vitest
