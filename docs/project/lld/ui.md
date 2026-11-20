@@ -1,6 +1,6 @@
 # LOW-LEVEL DESIGN (LLD): Bar UI e Settings UI
 
-> **Status:** em revisão
+> **Status:** final
 > **Versão:** 1.0
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro

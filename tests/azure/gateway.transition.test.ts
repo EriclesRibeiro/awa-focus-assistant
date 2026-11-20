@@ -301,7 +301,7 @@ describe('AzureDevOpsGateway transition', () => {
 
     select(harness, 3);
     await waitFor(() =>
-      harness.logger.records.some((entry) => entry.event === 'ado.transition.pendingSaveFailed'),
+      harness.logger.records.some((entry) => entry.event === 'ado.transition.pending_save_failed'),
     );
 
     expect(harness.pending.pending).toBeNull();
@@ -319,7 +319,7 @@ describe('AzureDevOpsGateway transition', () => {
         harness.gateway.getCache().items.find((item) => item.workItemId === 3)?.state === 'Active',
     );
 
-    expect(harness.logger.records.some((entry) => entry.event === 'ado.cache.saveFailed')).toBe(
+    expect(harness.logger.records.some((entry) => entry.event === 'ado.cache.save_failed')).toBe(
       true,
     );
   });

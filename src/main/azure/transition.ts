@@ -351,13 +351,13 @@ export class TransitionService {
       try {
         const outcome = await this.options.pending.save(pending);
         if (!outcome.persisted) {
-          this.options.logger.warn('ado.transition.pendingSaveFailed', {
+          this.options.logger.warn('ado.transition.pending_save_failed', {
             workItemId: job.workItemId,
             code: outcome.warning?.code ?? 'STORE_WRITE_FAILED',
           });
         }
       } catch {
-        this.options.logger.warn('ado.transition.pendingSaveFailed', {
+        this.options.logger.warn('ado.transition.pending_save_failed', {
           workItemId: job.workItemId,
           code: 'STORE_WRITE_FAILED',
         });
@@ -432,12 +432,12 @@ export class TransitionService {
         items: this.options.workItems.items(),
       });
       if (!outcome.persisted) {
-        this.options.logger.warn('ado.cache.saveFailed', {
+        this.options.logger.warn('ado.cache.save_failed', {
           code: outcome.warning?.code ?? 'STORE_WRITE_FAILED',
         });
       }
     } catch {
-      this.options.logger.warn('ado.cache.saveFailed', {
+      this.options.logger.warn('ado.cache.save_failed', {
         code: 'STORE_WRITE_FAILED',
       });
     }
@@ -453,14 +453,14 @@ export class TransitionService {
       const outcome = await this.options.pending.save(null);
       if (!outcome.persisted) {
         this.pending = previous;
-        this.options.logger.warn('ado.transition.pendingSaveFailed', {
+        this.options.logger.warn('ado.transition.pending_save_failed', {
           workItemId: previous.workItemId,
           code: outcome.warning?.code ?? 'STORE_WRITE_FAILED',
         });
       }
     } catch {
       this.pending = previous;
-      this.options.logger.warn('ado.transition.pendingSaveFailed', {
+      this.options.logger.warn('ado.transition.pending_save_failed', {
         workItemId: previous.workItemId,
         code: 'STORE_WRITE_FAILED',
       });

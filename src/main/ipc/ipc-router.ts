@@ -141,7 +141,7 @@ export class IpcRouter {
     } catch (error) {
       const ipcError = toIpcError(error);
       if (ipcError.code === 'IPC_INTERNAL') {
-        this.options.logger.error('ipc.command.internalError', {
+        this.options.logger.error('ipc.command.internal_error', {
           channel,
           role: context.role,
           errorName: error instanceof Error ? error.name : 'Unknown',

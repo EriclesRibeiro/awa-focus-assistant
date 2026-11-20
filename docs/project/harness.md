@@ -329,6 +329,8 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 A definição de pronto de tarefas, o fluxo de commits e o release estão em [`workflow.md`](./workflow.md).
 
+**Gate da fase 3 (2026-11-20):** automatizado e verde — CSP/XSS com conteúdo hostil, foco/teclado/aria, PAT transitório, revisões, atalho com conflito/rollback, instância única, shutdown coordenado, smoke do keyring empacotado e smoke CDP da barra/painel/Settings. Pendente de verificação manual: matriz de 1–3 monitores e DPI 100–200%, hot-plug, clique/menu da bandeja e soak de 24 h de CPU/memória.
+
 ## 12. Ordem de execução
 
 | Etapa | Entrega | Commit sugerido |

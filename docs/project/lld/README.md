@@ -1,7 +1,7 @@
 # LOW-LEVEL DESIGN (LLD) — AWA
 
-> **Status:** em revisão
-> **Versão:** 1.3
+> **Status:** final
+> **Versão:** 1.4
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **HLD de referência:** [HLD](../hld.md)
@@ -23,8 +23,8 @@ O README é o contrato compartilhado: convenções, layout, erros, tempo, persis
 | 2 | [logging.md](./logging.md) | Logger | Este README | final |
 | 2 | [azure-devops-gateway.md](./azure-devops-gateway.md) | Azure DevOps Gateway | Fase 1, Secret Store, Logger | final |
 | 2 | [ipc-bridge.md](./ipc-bridge.md) | IPC Bridge (main + preload) | Fase 1, Gateway, Secret Store, Logger | final |
-| 3 | [window-shortcut-manager.md](./window-shortcut-manager.md) | Window & Shortcut Manager, bandeja, instância única | Fase 1, IPC | em revisão |
-| 3 | [ui.md](./ui.md) | Bar UI e Settings UI | Fase 2 | em revisão |
+| 3 | [window-shortcut-manager.md](./window-shortcut-manager.md) | Window & Shortcut Manager, bandeja, instância única | Fase 1, IPC | final |
+| 3 | [ui.md](./ui.md) | Bar UI e Settings UI | Fase 2 | final |
 
 **Ajuste ao plano inicial.** O plano original previa Focus & Timer + Persistence, depois Gateway + IPC e, por fim, Window & Shortcut + UI. Foram incluídos dois componentes do HLD que não podem ficar sem contrato, e a UI foi consolidada:
 
@@ -61,7 +61,7 @@ A ordem de leitura da fase 2 segue as dependências: [Secret Store](./secret-sto
 
 ### 1.4 Decisões da fase 3 para revisão
 
-1. **Uma barra por display, ancorada na workArea.** 32 DIP compacta, 320 DIP expandida (clamp), `showInactive`, no máximo uma expandida; o resize da janela é a fonte de verdade do estado expandido. Detalhe em [window-shortcut-manager.md §4.1](./window-shortcut-manager.md#41-decisões-de-janela).
+1. **Uma barra por display, ancorada na workArea.** 56 DIP compacta, 584 DIP expandida (clamp), `showInactive`, no máximo uma expandida; o resize da janela é a fonte de verdade do estado expandido. Detalhe em [window-shortcut-manager.md §4.1](./window-shortcut-manager.md#41-decisões-de-janela).
 2. **Atalho padrão `Ctrl+Alt+A`, com conflito explícito e rollback.** O usuário troca em Settings; a bandeja e o menu de contexto da barra cobrem o fallback. Detalhe em [window-shortcut-manager.md §5.3](./window-shortcut-manager.md#53-shortcutmanager-atalho-global).
 3. **Instância única antes do store; shutdown com orçamento de 2 s.** O app vive na bandeja; fechar não encerra; “Sair” e o desligamento do Windows passam pelo mesmo fluxo. Detalhe em [window-shortcut-manager.md §5.6](./window-shortcut-manager.md#56-startup-e-shutdown).
 4. **Dois entry points de renderer.** `bar.html` e `settings.html` separados; a barra não carrega o bundle de Settings e vice-versa. Detalhe em [ui.md §3](./ui.md#3-estrutura-de-módulos).
@@ -70,7 +70,7 @@ A ordem de leitura da fase 2 segue as dependências: [Secret Store](./secret-sto
 7. **PAT transitório no formulário.** O campo nunca é pré-preenchido, não vai para storage e é limpo após sucesso; Settings só conhece `hasPat`. Detalhe em [ui.md §8.6](./ui.md#86-settings-conexão).
 8. **`bar:openSettings` é uma adição aditiva à IPC v1.1.** A barra abre Settings a partir de um aviso; nenhum contrato existente muda. Detalhe em [ipc-bridge.md §5.10.1](./ipc-bridge.md#5101-baropensettings-abrir-configurações).
 
-A fase 3 depende da matriz manual de monitores/DPI e do smoke test do Credential Manager no app empacotado; ambos são gates de release.
+A fase 3 depende da matriz manual de monitores/DPI como gate de release. O smoke do Credential Manager no app empacotado, o shutdown coordenado, a instância única e os testes automatizados de CSP/XSS já passaram.
 
 ## 2. Baseline compartilhado
 

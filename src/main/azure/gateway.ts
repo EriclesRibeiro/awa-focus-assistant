@@ -274,7 +274,7 @@ export class AzureDevOpsGateway {
       pat = await this.options.secret.readPat(toSecretScope(scope));
     } catch {
       this.connection.mark('missing-secret', 'ADO_MISSING_SECRET');
-      this.options.logger.warn('ado.auth.missingSecret', { scopeKey: scope.scopeKey });
+      this.options.logger.warn('ado.auth.missing_secret', { scopeKey: scope.scopeKey });
       this.loadCache();
       this.notifyState();
       return;
@@ -282,7 +282,7 @@ export class AzureDevOpsGateway {
 
     if (!pat) {
       this.connection.mark('missing-secret', 'ADO_MISSING_SECRET');
-      this.options.logger.warn('ado.auth.missingSecret', { scopeKey: scope.scopeKey });
+      this.options.logger.warn('ado.auth.missing_secret', { scopeKey: scope.scopeKey });
       this.loadCache();
       this.notifyState();
       return;
@@ -582,7 +582,7 @@ export class AzureDevOpsGateway {
     try {
       await this.options.pending.save(null);
     } catch {
-      this.options.logger.warn('ado.transition.pendingSaveFailed', {
+      this.options.logger.warn('ado.transition.pending_save_failed', {
         code: 'STORE_WRITE_FAILED',
       });
     }

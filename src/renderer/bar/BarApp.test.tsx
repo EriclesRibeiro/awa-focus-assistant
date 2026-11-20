@@ -77,6 +77,10 @@ describe('BarApp', () => {
 
     expect(await screen.findByRole('tab', { name: 'Tasks' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Detalhes' })).toBeTruthy();
+    expect(
+      screen.getByRole('button', { name: 'Recolher painel' }).getAttribute('aria-expanded'),
+    ).toBe('true');
+    expect(screen.getByRole('tab', { name: 'Tasks' }).getAttribute('aria-selected')).toBe('true');
     expect(await screen.findByText(FAKE_TASKS[1]!.title)).toBeTruthy();
     expect(fake.refresh).toHaveBeenCalledWith('expand');
   });
@@ -103,6 +107,9 @@ describe('BarApp', () => {
     });
     expect(await screen.findByText('Descrição da task.')).toBeTruthy();
     expect(screen.getByText(/Critério 1\s+Critério 2/)).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Detalhes' }).getAttribute('aria-selected')).toBe(
+      'true',
+    );
   });
 
   it('retries a pending transition from the warning action', async () => {

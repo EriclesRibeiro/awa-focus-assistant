@@ -1044,7 +1044,7 @@ Nenhuma é segredo. O PAT nunca é configuração de IPC.
 |---|---|---|---|
 | `ipc.command.completed` | `info` | `channel`, `role`, `commandId`, `durationMs`, `ok`, `code` | Fim de um invoke |
 | `ipc.command.failed` | `warn` | `channel`, `role`, `code`, `durationMs` | Erro de domínio |
-| `ipc.command.internalError` | `error` | `channel`, `role`, `errorName` | Erro desconhecido |
+| `ipc.command.internal_error` | `error` | `channel`, `role`, `errorName` | Erro desconhecido |
 | `ipc.sender.rejected` | `warn` | `channel`, `senderId`, `reason` | Remetente inválido |
 | `ipc.rate_limited` | `warn` | `channel`, `role`, `retryAfterMs` | Taxa excedida |
 | `ipc.busy` | `debug` | `channel`, `role` | Operação longa em voo |

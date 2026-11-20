@@ -142,7 +142,7 @@ describe('AzureDevOpsGateway lifecycle', () => {
     expect(harness.gateway.getConnection().status).toBe('missing-secret');
     expect(harness.gateway.hasPat()).toBe(false);
     expect(harness.gateway.getCache().items).toHaveLength(1);
-    expect(harness.logger.records.some((entry) => entry.event === 'ado.auth.missingSecret')).toBe(
+    expect(harness.logger.records.some((entry) => entry.event === 'ado.auth.missing_secret')).toBe(
       true,
     );
   });

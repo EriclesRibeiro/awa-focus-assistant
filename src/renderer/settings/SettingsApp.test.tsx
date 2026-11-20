@@ -308,9 +308,15 @@ describe('SettingsApp', () => {
     await screen.findByText('Salvo no Credential Manager');
 
     fireEvent.click(screen.getByRole('button', { name: 'Alterar' }));
+    expect(screen.getByRole('button', { name: 'Atalho global' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
     fireEvent.keyDown(window, { key: 'Escape' });
 
     expect(fake.settingsSave).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Atalho global' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    );
     expect(screen.getByRole('button', { name: 'Atalho global' }).textContent).toBe(
       'Ctrl + Alt + A',
     );

@@ -1,6 +1,6 @@
 # LOW-LEVEL DESIGN (LLD): Window & Shortcut Manager
 
-> **Status:** em revisão
+> **Status:** final
 > **Versão:** 1.0
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
@@ -866,7 +866,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 | `window.settings.opened` | `info` | `windowId` | Abrir/focar |
 | `window.settings.closed` | `debug` | `windowId` | Fechar |
 | `window.tray.failed` | `error` | `code` | Bandeja indisponível |
-| `window.secondInstance` | `info` | — | Segunda instância |
+| `window.second_instance` | `info` | — | Segunda instância |
 | `window.shutdown.completed` | `info` | `durationMs`, `persisted`, `timedOut` | Fim do shutdown |
 | `window.renderer.gone` | `error` | `displayId`, `reason` | Crash de renderer |
 

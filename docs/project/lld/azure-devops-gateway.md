@@ -1215,7 +1215,7 @@ Nenhuma é segredo. O PAT nunca é configuração.
 | `ado.details.fetched` | `debug` | `workItemId`, `durationMs`, `chars` | Detalhes convertidos |
 | `ado.details.stale` | `warn` | `workItemId`, `code` | Falha com cache |
 | `ado.auth.expired` | `warn` | `scopeKey` | 401 |
-| `ado.auth.missingSecret` | `warn` | `scopeKey` | Ativação sem PAT no cofre |
+| `ado.auth.missing_secret` | `warn` | `scopeKey` | Ativação sem PAT no cofre |
 | `ado.auth.forbidden` | `warn` | `scopeKey` | 403 |
 | `ado.ratelimit` | `warn` | `route`, `retryAfterMs` | 429 |
 

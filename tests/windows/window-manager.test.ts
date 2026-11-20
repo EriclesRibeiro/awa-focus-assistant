@@ -341,6 +341,9 @@ describe('WindowManager', () => {
     harness.manager.onSecondInstance();
 
     expect(harness.factory.bars[0]?.visible).toBe(true);
+    expect(harness.logger.records.some((record) => record.event === 'window.second_instance')).toBe(
+      true,
+    );
 
     harness.manager.openSettings();
     const settings = harness.factory.settings[0]!;

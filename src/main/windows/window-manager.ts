@@ -159,7 +159,7 @@ export class WindowManager {
   }
 
   onSecondInstance(): void {
-    this.options.logger.info('window.secondInstance');
+    this.options.logger.info('window.second_instance');
     if (!this.started) {
       return;
     }
