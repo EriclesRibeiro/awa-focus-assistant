@@ -129,6 +129,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD | Implementado |
 | `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Implementado |
 | `pnpm secret:smoke:packaged` | Executa o smoke do keyring dentro do app empacotado | Gate manual de release | Implementado |
+| `pnpm smoke:app` | Smoke CDP do app empacotado: barra, painel, Settings, instância única e shutdown | Gate manual de release | Implementado |
 | `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local | Implementado |
 
 `pnpm verify` é o comando único que um agente ou humano roda antes de considerar uma tarefa pronta.
@@ -307,6 +308,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
   - confirma que `out/renderer/bar.html` e `settings.html` existem;
   - confirma o executável e o instalador NSIS.
 - `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.
+- `pnpm smoke:app` abre o `release/win-unpacked/AWA.exe`, valida barra, painel, Settings, segunda instância e shutdown coordenado via CDP; requer `pnpm package` antes.
 - Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring empacotado, desinstalar.
 - Versão em `package.json`; tags `vX.Y.Z` quando houver release.
 

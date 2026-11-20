@@ -79,8 +79,9 @@ Se a decisão ainda não está no HLD/ADR, **pare e resolva antes** de implement
   2. Abrir a barra; abrir/fechar Settings; verificar instância única.
   3. Verificar o smoke do `@napi-rs/keyring`.
   4. Verificar barra, foco, timer, atalho e bandeja.
-  5. Verificar que o app não cria dados/segredos fora de `userData`/Credential Manager.
-  6. Desinstalar e confirmar que os dados do usuário permanecem/foram removidos conforme esperado.
+  5. Rodar `pnpm smoke:app` no build empacotado (barra, painel, Settings, instância única e shutdown).
+  6. Verificar que o app não cria dados/segredos fora de `userData`/Credential Manager.
+  7. Desinstalar e confirmar que os dados do usuário permanecem/foram removidos conforme esperado.
 - Rollback: reinstalar o instalador anterior; não há atualização automática.
 - O release é manual; não publique artefatos sem aprovação explícita.
 
