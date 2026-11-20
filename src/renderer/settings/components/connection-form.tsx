@@ -222,6 +222,9 @@ export function ConnectionForm({
             para continuar.
           </p>
         )}
+        {command.state.status === 'error' ? (
+          <InlineError message={messageFor(command.state.error)} />
+        ) : null}
       </Modal>
     </form>
   );

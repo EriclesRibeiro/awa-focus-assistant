@@ -74,10 +74,10 @@ export function BarApp({ store }: { store?: BarStore }) {
   }, [expanded, cache, bar]);
 
   useEffect(() => {
-    if (expanded && focus) {
+    if (expanded && tab === 'details' && focus) {
       void bar.loadDetails(focus.workItemId);
     }
-  }, [expanded, focus, bar]);
+  }, [expanded, tab, focus, bar]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
