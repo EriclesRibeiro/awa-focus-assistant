@@ -10,6 +10,8 @@ Este repositório contém a documentação de produto, arquitetura, design e o p
 - [HLD — arquitetura de alto nível](docs/project/hld.md)
 - [ADRs — decisões de arquitetura](docs/adr/README.md)
 - [LLD por componente](docs/project/lld/README.md)
+- [Harness do projeto](docs/project/harness.md)
+- [AGENTS — guia para agentes](AGENTS.md)
 - [Design V1 — novo conceito](docs/design-new/README.md)
 - [Plugin local do Figma](docs/design-new/plugin/README.md)
 
