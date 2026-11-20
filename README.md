@@ -2,7 +2,7 @@
 
 Aplicação desktop Windows para manter **uma** task do Azure DevOps em foco, com timer acumulado e transição automática para “Em andamento”. O objetivo é responder “qual é a minha task agora?” sem abrir o navegador.
 
-Este repositório contém a documentação de produto, arquitetura, design e o plugin local do conceito V1. A implementação do app ainda não está neste repositório.
+Este repositório contém a documentação de produto, arquitetura, design, o plugin local do conceito V1 e o walking skeleton do harness. As features do produto ainda não começaram.
 
 ## Documentação
 
@@ -19,4 +19,5 @@ Este repositório contém a documentação de produto, arquitetura, design e o p
 ## Estado
 
 - LLD das fases 1–3 concluído; design V1 aprovado.
-- Próximo passo: harness (walking skeleton); depois, implementação módulo a módulo, usando o LLD como contrato.
+- Harness etapa 1 concluída: app Electron mínimo com barra e Settings, IPC de saúde, build e instalador NSIS.
+- Próximo passo: etapa 2 do harness (test harness + CI); depois, implementação módulo a módulo, usando o LLD como contrato.

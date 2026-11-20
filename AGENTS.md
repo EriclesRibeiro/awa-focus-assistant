@@ -16,25 +16,26 @@ Guia de entrada para agentes de código. Leia antes de editar.
 
 ## Estado atual
 
-- O repositório contém documentação e o plugin local do Figma; a implementação do app ainda não começou.
-- O próximo passo é o harness (walking skeleton), descrito em `docs/project/harness.md`.
+- O repositório contém documentação, o plugin local do Figma e o walking skeleton do harness (etapa 1). As features do produto ainda não começaram.
+- O próximo passo é a etapa 2 do harness: test harness + CI, descrita em `docs/project/harness.md`.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 
 ## Comandos
 
-Após o bootstrap do harness:
+Disponíveis na etapa 1:
 
 ```powershell
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 pnpm verify
 pnpm test
 pnpm build
 pnpm package
-pnpm secret:smoke
+pnpm format:check
+pnpm clean
 ```
 
-Enquanto o harness não existir, consulte `docs/project/harness.md`. Não invente scripts que ainda não estão no `package.json`.
+`pnpm secret:smoke`, cobertura, contract tests e os testes de crash/performance entram nas etapas 2–3. Não invente scripts que ainda não estão no `package.json`.
 
 ## Invariantes
 

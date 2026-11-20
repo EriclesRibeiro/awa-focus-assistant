@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** proposta para revisão
+> **Status:** em execução — etapa 1 concluída
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -51,86 +51,72 @@ O harness cobre cinco camadas:
 │   │   ├── brief.md
 │   │   ├── hld.md
 │   │   ├── harness.md
+│   │   ├── workflow.md
 │   │   └── lld/
 │   ├── adr/
 │   └── design-new/
-├── resources/
-│   ├── app.ico
-│   └── tray.ico
-├── scripts/
-│   ├── secret-smoke.mjs
-│   ├── verify-package.mjs
-│   └── fixtures/
+├── resources/                  # app.ico/tray.ico entram na etapa 3
 ├── src/
 │   ├── main/
-│   │   ├── bootstrap/
-│   │   ├── focus/
-│   │   ├── persistence/
-│   │   ├── secrets/
-│   │   ├── azure/
 │   │   ├── ipc/
-│   │   ├── windows/
-│   │   ├── tray/
-│   │   ├── logging/
+│   │   │   ├── app-info.ts
+│   │   │   └── register.ts
 │   │   └── index.ts
 │   ├── preload/
+│   │   ├── api.ts
 │   │   └── index.ts
 │   ├── renderer/
-│   │   ├── bar/
-│   │   │   ├── index.html
-│   │   │   └── main.tsx
-│   │   ├── settings/
-│   │   │   ├── index.html
-│   │   │   └── main.tsx
-│   │   └── shared/
+│   │   ├── bar.html
+│   │   ├── settings.html
+│   │   ├── bar/                # BarApp, main.tsx, bar.css
+│   │   ├── settings/           # SettingsApp, main.tsx, settings.css
+│   │   ├── shared/             # styles/tokens.css, base.css
+│   │   └── test/               # setup.ts
 │   └── shared/
-│       ├── contracts/
-│       └── domain/
-├── tests/
-│   ├── helpers/
-│   ├── fixtures/
-│   ├── contract/
-│   ├── security/
-│   └── performance/
+│       └── contracts/
+├── tests/                      # fakes/fixtures/contratos na etapa 2
 ├── package.json
 ├── pnpm-lock.yaml
+├── pnpm-workspace.yaml         # allowBuilds do pnpm
 ├── tsconfig.json
 ├── tsconfig.node.json
 ├── tsconfig.web.json
 ├── electron.vite.config.ts
 ├── electron-builder.yml
-├── vitest.config.ts
-├── eslint.config.js
+├── vitest.config.mts
+├── eslint.config.mjs
+├── prettier.config.mjs
 ├── .editorconfig
 ├── .gitattributes
 ├── .node-version
+├── .prettierignore
 └── .gitignore
 ```
 
-O harness não cria `src/main/focus` etc. vazios; cria apenas `src/main/index.ts`, `src/preload/index.ts`, os dois renderers e `src/shared`. As pastas de feature nascem com o primeiro código real.
+A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois renderers e `src/shared`. As pastas de feature (`focus`, `persistence`, `secrets`, `azure`, `windows`, `tray`, `logging`) nascem com o primeiro código real; `tests/` e `scripts/` entram nas etapas 2 e 3.
 
 `.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
 ## 4. Scripts
 
-| Script | Efeito | Gate |
-|---|---|---|
-| `pnpm dev` | electron-vite em modo desenvolvimento; abre o walking skeleton | Manual |
-| `pnpm typecheck` | `tsc -b --pretty false` nos projetos main/preload/renderer/shared | CI |
-| `pnpm lint` | ESLint em `src`, `tests` e `scripts` | CI |
-| `pnpm format` / `format:check` | Prettier escreve/valida | `format:check` no CI |
-| `pnpm test` | Vitest (projetos node e jsdom) | CI |
-| `pnpm test:watch` | Vitest em watch | Local |
-| `pnpm test:coverage` | Cobertura V8 com thresholds | CI |
-| `pnpm test:contract` | Suítes de contrato (FocusStorePort, SecretStore, HttpClient) | CI |
-| `pnpm test:security` | API do preload, CSP, papéis IPC (quando existirem) | CI |
-| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) |
-| `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) |
-| `pnpm build` | electron-vite build de main/preload/bar/settings | CI |
-| `pnpm package` | build + electron-builder NSIS x64 | Manual/tag |
-| `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD |
-| `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release |
-| `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local |
+| Script | Efeito | Gate | Status |
+|---|---|---|---|
+| `pnpm dev` | electron-vite em modo desenvolvimento; abre o walking skeleton | Manual | Implementado |
+| `pnpm typecheck` | `tsc -p tsconfig.node.json` + `tsc -p tsconfig.web.json` | CI | Implementado |
+| `pnpm lint` | ESLint em `src`, com `--max-warnings 0` | CI | Implementado |
+| `pnpm format` / `format:check` | Prettier em `src` e configs da raiz | `format:check` no CI | Implementado |
+| `pnpm test` | Vitest (projetos node e jsdom) | CI | Implementado |
+| `pnpm test:watch` | Vitest em watch | Local | Implementado |
+| `pnpm test:coverage` | Cobertura V8 com thresholds | CI | Etapa 2 |
+| `pnpm test:contract` | Suítes de contrato (FocusStorePort, SecretStore, HttpClient) | CI | Etapa 2 |
+| `pnpm test:security` | API do preload, CSP, papéis IPC (quando existirem) | CI | Etapa 2 |
+| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Etapa 2/fase 1 |
+| `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) | Etapa 2/fase 1 |
+| `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
+| `pnpm package` | build + electron-builder NSIS x64 | Manual/tag | Implementado |
+| `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD | Implementado |
+| `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Etapa 3 |
+| `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local | Implementado |
 
 `pnpm verify` é o comando único que um agente ou humano roda antes de considerar uma tarefa pronta.
 
@@ -138,10 +124,11 @@ O harness não cria `src/main/focus` etc. vazios; cria apenas `src/main/index.ts
 
 ### 5.1 TypeScript
 
-- `tsconfig.json` com project references: `tsconfig.node.json` (main/preload/shared) e `tsconfig.web.json` (renderer/shared).
+- `tsconfig.json` base; `tsconfig.node.json` (main/preload/shared) e `tsconfig.web.json` (renderer/shared), ambos com `noEmit`.
+- `pnpm typecheck` roda os dois projetos; não há project references nesta etapa.
 - Aliases: `@main/*`, `@shared/*`, `@renderer/*`.
 - `strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`, `verbatimModuleSyntax`.
-- Sem `any`; `unknown` nas bordas + Zod.
+- Sem `any`; `unknown` nas bordas; Zod entra com a fase 1.
 - Domínio (focus, persistence, gateway) não importa Electron, React ou `fs` diretamente.
 
 ### 5.2 electron-vite
@@ -151,26 +138,26 @@ O harness não cria `src/main/focus` etc. vazios; cria apenas `src/main/index.ts
 - `renderer`: duas entradas HTML (`bar.html`, `settings.html`).
 - `externalizeDepsPlugin` para dependências nativas do main.
 - `resolve.alias` igual ao TypeScript.
-- CSP de desenvolvimento documentada no renderer; a política de produção é validada por teste.
+- CSP injetada no HTML por um plugin do electron-vite: desenvolvimento libera HMR (`ws:`, `http:`); produção usa `connect-src 'none'` e não usa `unsafe-eval`.
 
 ### 5.3 electron-builder
 
 - `appId` estável (ex.: `com.ericles.awa`).
 - `productName: AWA`.
 - `files`: `out/**`, `package.json`; `asar: true`.
-- `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring`.
-- `extraResources`: `resources/tray.ico`, `resources/app.ico`.
+- `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring` (etapa 3).
+- Ícones `resources/app.ico` e `resources/tray.ico` entram na etapa 3; o pacote atual usa o ícone padrão do Electron.
 - `win.target: nsis`, x64, `perMachine: false`, instalação por usuário.
 - Sem assinatura, sem auto-update e sem publish.
 - `artifactName` com versão e arquitetura.
 
 ### 5.4 Vitest
 
-- Projeto `main`: ambiente `node`, inclui `src/main/**/*.test.ts` e `src/shared/**/*.test.ts`.
-- Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.tsx`, setup com `@testing-library/jest-dom`.
+- Projeto `node`: ambiente `node`, inclui `src/main/**/*.test.ts`, `src/preload/**/*.test.ts` e `src/shared/**/*.test.ts`.
+- Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
-- Fakes compartilhados em `tests/helpers`; fixtures em `tests/fixtures`.
-- Cobertura mínima inicial: 90% linhas / 85% branches para `src/main/focus` e `src/main/persistence`; 80% para os demais módulos críticos.
+- Fakes compartilhados em `tests/helpers`; fixtures em `tests/fixtures` (etapa 2).
+- Cobertura mínima inicial: 90% linhas / 85% branches para `src/main/focus` e `src/main/persistence`; 80% para os demais módulos críticos (etapa 2).
 - Timeouts curtos; testes de performance com `performance.now()` e p95.
 
 ### 5.5 ESLint/Prettier
@@ -187,7 +174,7 @@ O harness não cria `src/main/focus` etc. vazios; cria apenas `src/main/index.ts
 - `.node-version` → `24`.
 - `.gitattributes` → `* text=auto eol=lf`; binários (`png`, `ico`, `woff2`) marcados como binários.
 - `.editorconfig` → UTF-8, LF, 2 espaços, newline final.
-- `.gitignore` → `.obsidian/`, `node_modules/`, `out/`, `release/`, `coverage/`, `.env*`, logs e temporários.
+- `.gitignore` → `.obsidian/`, `node_modules/`, `out/`, `release/`, `coverage/`, `.vite/`, `.env*`, logs e temporários.
 
 ## 6. Walking skeleton (milestone 0)
 
@@ -200,15 +187,15 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
   - `app.whenReady()`.
   - Cria **uma** janela de harness com `bar.html` (460×56, dark, sem frame) e uma janela de Settings sob demanda (`settings.html`, 520×600).
   - Configura `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, `webviewTag: false`, partição `awa-ui`.
-  - Registra um handler IPC `app:getInfo` que devolve `{ version, platform }`, sem segredo.
+  - Registra `app:getInfo`, que devolve `{ version, platform }`, e `app:openSettings`, que cria/foca a janela de Settings. Nenhum segredo.
   - Não cria tray, atalho global, store real, Azure ou timer; isso é fase 1/3.
-- `src/preload/index.ts`:
-  - `contextBridge.exposeInMainWorld('awa', { app: { getInfo } })`.
+- `src/preload/index.ts` + `api.ts`:
+  - `contextBridge.exposeInMainWorld('awa', { app: { getInfo, openSettings } })`.
   - Sem `ipcRenderer` exposto, sem `invoke` genérico.
-- `src/renderer/bar`:
+- `src/renderer/bar.html` + `bar/`:
   - Barra mínima com o título “AWA — Harness”, versão e um botão “Abrir Settings”.
   - Usa os tokens do design V1 (`docs/design-new`).
-- `src/renderer/settings`:
+- `src/renderer/settings.html` + `settings/`:
   - Tela mínima “Settings — Harness” com a versão e um botão “Fechar”.
 - Testes:
   - `app:getInfo` (handler puro ou adapter) devolve versão/plataforma.
@@ -217,18 +204,20 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 - Build:
   - `pnpm build` gera `out/main`, `out/preload`, `out/renderer/bar.html`, `out/renderer/settings.html`.
   - `pnpm package` gera o instalador NSIS.
-- Smoke manual:
+- Smoke local (etapa 1):
   - `pnpm dev` abre a barra; “Abrir Settings” abre a segunda janela; ambas fecham sem travar.
-  - `pnpm secret:smoke` passa no Windows.
-  - Instalador instala e abre a barra.
+  - O smoke via CDP abriu a barra empacotada, leu `0.1.0 · win32` e abriu Settings.
+  - `pnpm secret:smoke` e o teste do instalador ficam para a etapa 3.
 
 ### 6.2 Critério de pronto do walking skeleton
 
 - `pnpm install --frozen-lockfile`, `pnpm verify`, `pnpm build` e `pnpm package` passam.
-- CI do GitHub Actions fica verde no Windows.
-- O app instalado abre e fecha; a barra e Settings são carregadas de bundles separados.
+- CI do GitHub Actions entra na etapa 2 e precisa ficar verde no Windows.
+- O app empacotado abre e fecha; a barra e Settings são carregadas de bundles separados.
 - Nenhum segredo, nenhum acesso de rede e nenhum `nodeIntegration` no renderer.
 - `AGENTS.md` e este documento estão atualizados.
+
+**Status em 2026-11-20:** os quatro comandos passaram; o smoke via CDP abriu a barra, leu `0.1.0 · win32` e abriu Settings. CI e smoke do keyring ainda não existem.
 
 ## 7. Test harness
 
@@ -334,14 +323,16 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
+**Status em 2026-11-20:** etapas 0 e 1 concluídas localmente; a etapa 2 (test harness + CI) é a próxima.
+
 ## 13. Riscos e pendências
 
-- **pnpm não está instalado neste ambiente.** Habilitar via Corepack ou instalar; o `packageManager` fixa a versão. Validar no primeiro commit do harness.
+- **pnpm:** 12.21.0 habilitado via Corepack; `allowBuilds` fica em `pnpm-workspace.yaml`.
 - **Electron + `@napi-rs/keyring`:** validar o binário pré-compilado e o `asarUnpack` no app empacotado antes de investir na fase 1.
-- **Electron/Chromium:** fixar a versão estável no kickoff; não usar `^`.
+- **Electron/Chromium:** versões fixadas exatas em `package.json`; não usar `^`.
 - **CI Windows:** build e package podem ser lentos; separar o job de package e rodar só em tag/manual.
 - **Figma:** a documentação de design é um snapshot; a leitura REST está limitada até ~23/11/2026 21:19. O plugin local cobre edições; a página `AWA — New Concept` é a fonte.
-- **Versões:** resolver e fixar as versões exatas no início do scaffold; este documento não inventa números.
+- **Remote pessoal:** o push falhou porque a credencial ativa do GitHub não enxerga `EriclesRibeiro/awa-focus-assistant`; autenticar a conta dona ou ajustar o remote antes de publicar.
 
 ## 14. Rastreabilidade
 
