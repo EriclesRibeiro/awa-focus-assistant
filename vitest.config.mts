@@ -1,16 +1,39 @@
-import { resolve } from 'node:path'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { resolve } from 'node:path';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
 
 const alias = {
   '@main': resolve('src/main'),
   '@shared': resolve('src/shared'),
   '@renderer': resolve('src/renderer'),
-}
+};
 
 export default defineConfig({
   resolve: { alias },
   test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: [
+        'src/main/ipc/**/*.ts',
+        'src/preload/api.ts',
+        'src/shared/security/**/*.ts',
+        'src/renderer/**/*.{ts,tsx}',
+      ],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        'src/main/index.ts',
+        'src/preload/index.ts',
+        'src/renderer/**/main.tsx',
+        'src/renderer/env.d.ts',
+      ],
+      thresholds: {
+        lines: 80,
+        branches: 70,
+        functions: 80,
+        statements: 80,
+      },
+    },
     projects: [
       {
         resolve: { alias },
@@ -21,6 +44,7 @@ export default defineConfig({
             'src/main/**/*.test.ts',
             'src/preload/**/*.test.ts',
             'src/shared/**/*.test.ts',
+            'tests/**/*.test.ts',
           ],
         },
       },
@@ -30,10 +54,10 @@ export default defineConfig({
         test: {
           name: 'renderer',
           environment: 'jsdom',
-          include: ['src/renderer/**/*.test.{ts,tsx}'],
+          include: ['src/renderer/**/*.test.{ts,tsx}', 'tests/renderer/**/*.test.{ts,tsx}'],
           setupFiles: ['src/renderer/test/setup.ts'],
         },
       },
     ],
   },
-})
+});

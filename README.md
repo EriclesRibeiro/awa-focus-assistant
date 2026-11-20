@@ -19,5 +19,5 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 ## Estado
 
 - LLD das fases 1–3 concluído; design V1 aprovado.
-- Harness etapa 1 concluída: app Electron mínimo com barra e Settings, IPC de saúde, build e instalador NSIS.
-- Próximo passo: etapa 2 do harness (test harness + CI); depois, implementação módulo a módulo, usando o LLD como contrato.
+- Harness etapas 1–2 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS) e test harness com CI.
+- Próximo passo: etapa 3 do harness (packaging, keyring e ícones); depois, implementação módulo a módulo, usando o LLD como contrato.

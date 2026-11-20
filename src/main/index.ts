@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, screen } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, screen } from 'electron';
 import { join } from 'node:path';
 import { registerIpcHandlers } from './ipc/register';
 
@@ -144,7 +144,9 @@ if (!hasSingleInstanceLock) {
     app.setAppUserModelId(APP_ID);
     Menu.setApplicationMenu(null);
     installNavigationGuards();
-    registerIpcHandlers({
+    registerIpcHandlers(ipcMain, {
+      getVersion: () => app.getVersion(),
+      getPlatform: () => process.platform,
       openSettings: () => {
         createSettingsWindow();
       },

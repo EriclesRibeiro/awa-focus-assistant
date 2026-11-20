@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — etapa 1 concluída
+> **Status:** em execução — etapas 1–2 concluídas localmente; primeiro CI remoto pendente
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -43,6 +43,9 @@ O harness cobre cinco camadas:
 .
 ├── AGENTS.md
 ├── README.md
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── .opencode/
 │   ├── commands/
 │   └── skills/
@@ -74,7 +77,7 @@ O harness cobre cinco camadas:
 │   │   └── test/               # setup.ts
 │   └── shared/
 │       └── contracts/
-├── tests/                      # fakes/fixtures/contratos na etapa 2
+├── tests/                      # helpers/contract/security/fixtures/performance
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml         # allowBuilds do pnpm
@@ -103,15 +106,15 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 |---|---|---|---|
 | `pnpm dev` | electron-vite em modo desenvolvimento; abre o walking skeleton | Manual | Implementado |
 | `pnpm typecheck` | `tsc -p tsconfig.node.json` + `tsc -p tsconfig.web.json` | CI | Implementado |
-| `pnpm lint` | ESLint em `src`, com `--max-warnings 0` | CI | Implementado |
-| `pnpm format` / `format:check` | Prettier em `src` e configs da raiz | `format:check` no CI | Implementado |
+| `pnpm lint` | ESLint em `src` e `tests`, com `--max-warnings 0` | CI | Implementado |
+| `pnpm format` / `format:check` | Prettier em `src`, `tests` e configs da raiz | `format:check` no CI | Implementado |
 | `pnpm test` | Vitest (projetos node e jsdom) | CI | Implementado |
 | `pnpm test:watch` | Vitest em watch | Local | Implementado |
-| `pnpm test:coverage` | Cobertura V8 com thresholds | CI | Etapa 2 |
-| `pnpm test:contract` | Suítes de contrato (FocusStorePort, SecretStore, HttpClient) | CI | Etapa 2 |
-| `pnpm test:security` | API do preload, CSP, papéis IPC (quando existirem) | CI | Etapa 2 |
-| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Etapa 2/fase 1 |
-| `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) | Etapa 2/fase 1 |
+| `pnpm test:coverage` | Cobertura V8 com thresholds | CI | Implementado |
+| `pnpm test:contract` | Contratos de borda: canais IPC e API do preload | CI | Implementado |
+| `pnpm test:security` | Superfície do preload e CSP | CI | Implementado |
+| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Fase 1 |
+| `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) | Fase 1 |
 | `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
 | `pnpm package` | build + electron-builder NSIS x64 | Manual/tag | Implementado |
 | `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD | Implementado |
@@ -153,11 +156,11 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 
 ### 5.4 Vitest
 
-- Projeto `node`: ambiente `node`, inclui `src/main/**/*.test.ts`, `src/preload/**/*.test.ts` e `src/shared/**/*.test.ts`.
-- Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
+- Projeto `node`: ambiente `node`, inclui `src/main/**/*.test.ts`, `src/preload/**/*.test.ts`, `src/shared/**/*.test.ts` e `tests/**/*.test.ts`.
+- Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
-- Fakes compartilhados em `tests/helpers`; fixtures em `tests/fixtures` (etapa 2).
-- Cobertura mínima inicial: 90% linhas / 85% branches para `src/main/focus` e `src/main/persistence`; 80% para os demais módulos críticos (etapa 2).
+- `FakeAwa` em `tests/helpers/fake-awa.ts`; fixtures em `tests/fixtures` (fase 1/2).
+- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline atual 80% linhas / 70% branches. A meta sobe para 90/85 em `src/main/focus` e `src/main/persistence` na fase 1.
 - Timeouts curtos; testes de performance com `performance.now()` e p95.
 
 ### 5.5 ESLint/Prettier
@@ -212,16 +215,18 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 ### 6.2 Critério de pronto do walking skeleton
 
 - `pnpm install --frozen-lockfile`, `pnpm verify`, `pnpm build` e `pnpm package` passam.
-- CI do GitHub Actions entra na etapa 2 e precisa ficar verde no Windows.
+- CI do GitHub Actions está definido na etapa 2; o primeiro run remoto precisa ficar verde no Windows.
 - O app empacotado abre e fecha; a barra e Settings são carregadas de bundles separados.
 - Nenhum segredo, nenhum acesso de rede e nenhum `nodeIntegration` no renderer.
 - `AGENTS.md` e este documento estão atualizados.
 
-**Status em 2026-11-20:** os quatro comandos passaram; o smoke via CDP abriu a barra, leu `0.1.0 · win32` e abriu Settings. CI e smoke do keyring ainda não existem.
+**Status em 2026-11-20:** os quatro comandos passaram; o smoke via CDP abriu a barra, leu `0.1.0 · win32` e abriu Settings. O workflow de CI foi criado na etapa 2; o primeiro run remoto e o smoke do keyring ficam pendentes.
 
 ## 7. Test harness
 
 ### 7.1 Helpers e fakes
+
+Na etapa 2, `FakeAwa` está implementado; os demais fakes entram com as fases 1–2.
 
 | Fake/helper | Uso |
 |---|---|
@@ -236,6 +241,8 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 | `FakeAwa` | API do preload para testes de renderer |
 
 ### 7.2 Fixtures
+
+Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram com as fases 1–2.
 
 - `store-v1-valid.json`, `store-v1-truncated.json`, `store-v1-too-new.json`, `store-v1-with-outbox.json`.
 - `sessions-v1-10k.json`, `sessions-v1-partial.json`, `sessions-v1-scope-mismatch.json`.
@@ -253,34 +260,23 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.4 Privacidade e segurança
 
-- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic.
-- Snapshot da superfície `window.awa` (sem getter de PAT, sem `invoke` genérico).
-- Teste de CSP de produção (`connect-src 'none'`, `object-src 'none'`, sem `unsafe-eval`).
-- Teste de papéis IPC quando a fase 2 chegar: Bar não chama Settings e vice-versa.
+- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic (fase 1).
+- Superfície `window.awa` e CSP de produção já cobertas em `tests/security`.
+- Papéis IPC entram na fase 2: Bar não chama Settings e vice-versa.
 - Nenhum `console.log` de payload em produção.
 
 ## 8. CI
 
 `.github/workflows/ci.yml`:
 
-```text
-on: push/PR em main + workflow_dispatch
-runs-on: windows-latest
-steps:
-  checkout
-  setup-node 24 com cache pnpm
-  corepack enable / pnpm install --frozen-lockfile
-  pnpm typecheck
-  pnpm lint
-  pnpm format:check
-  pnpm test:coverage
-  pnpm build
-```
-
-- Job de package (`workflow_dispatch` ou tag) roda `pnpm package` e publica o artefato NSIS.
+- Job `verify` em `windows-latest`:
+  - checkout, pnpm 12.21.0 via action, Node 24 via `.node-version` e cache do pnpm;
+  - `pnpm install --frozen-lockfile`;
+  - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm build`;
+  - upload de `out/` como artefato.
+- Job `package` em `workflow_dispatch` ou tag `v*`: roda `pnpm package` e publica o NSIS + blockmap.
 - Sem code signing e sem auto-update.
-- O smoke do `@napi-rs/keyring` é manual no app empacotado; o CI pode rodar um job opcional no Windows com uma credencial de teste, mas não é gate inicial.
-- Cache: store do pnpm; dependências nativas via N-API não exigem rebuild.
+- O smoke do `@napi-rs/keyring` é manual no app empacotado (etapa 3).
 - Branch protection: exigir o workflow `CI` no `main`.
 
 ## 9. Release harness
@@ -304,6 +300,7 @@ steps:
 |---|---|
 | Instalação | `pnpm install --frozen-lockfile` |
 | Verificação | `pnpm verify` (typecheck + lint + test) |
+| Cobertura | `pnpm test:coverage` (80% linhas / 70% branches nesta etapa) |
 | Build | `pnpm build` |
 | Package | `pnpm package` + smoke manual do instalador |
 | Segredo | `pnpm secret:smoke` no Windows/empacotado |
@@ -323,7 +320,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0 e 1 concluídas localmente; a etapa 2 (test harness + CI) é a próxima.
+**Status em 2026-11-20:** etapas 0–2 concluídas; a etapa 3 (packaging, keyring e ícones) é a próxima.
 
 ## 13. Riscos e pendências
 
@@ -332,7 +329,7 @@ Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 - **Electron/Chromium:** versões fixadas exatas em `package.json`; não usar `^`.
 - **CI Windows:** build e package podem ser lentos; separar o job de package e rodar só em tag/manual.
 - **Figma:** a documentação de design é um snapshot; a leitura REST está limitada até ~23/11/2026 21:19. O plugin local cobre edições; a página `AWA — New Concept` é a fonte.
-- **Remote pessoal:** o push falhou porque a credencial ativa do GitHub não enxerga `EriclesRibeiro/awa-focus-assistant`; autenticar a conta dona ou ajustar o remote antes de publicar.
+- **CI remoto:** o workflow existe, mas o primeiro run no GitHub ainda precisa ser validado após o push.
 
 ## 14. Rastreabilidade
 

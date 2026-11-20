@@ -1,14 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AppInfo } from '@shared/contracts/app';
+import { createFakeAwa } from '../../../tests/helpers/fake-awa';
 import { BarApp } from './BarApp';
-
-function installAwa(
-  getInfo = vi.fn().mockResolvedValue({ version: '1.2.3', platform: 'win32' }),
-  openSettings = vi.fn().mockResolvedValue(undefined),
-): { getInfo: ReturnType<typeof vi.fn>; openSettings: ReturnType<typeof vi.fn> } {
-  window.awa = { app: { getInfo, openSettings } };
-  return { getInfo, openSettings };
-}
 
 afterEach(() => {
   cleanup();
@@ -17,26 +11,31 @@ afterEach(() => {
 
 describe('BarApp', () => {
   it('renders the harness title and app info', async () => {
-    installAwa();
+    const fake = createFakeAwa();
+    window.awa = fake.api;
     render(<BarApp />);
 
     expect(screen.getByText('AWA — Harness')).toBeTruthy();
     await waitFor(() => {
-      expect(screen.getByText(/v1\.2\.3/)).toBeTruthy();
+      expect(screen.getByText(/v0\.1\.0/)).toBeTruthy();
     });
   });
 
   it('opens Settings through the preload API', () => {
-    const { openSettings } = installAwa();
+    const fake = createFakeAwa();
+    window.awa = fake.api;
     render(<BarApp />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Abrir Settings' }));
 
-    expect(openSettings).toHaveBeenCalledOnce();
+    expect(fake.openSettings).toHaveBeenCalledOnce();
   });
 
   it('shows an error when app info fails', async () => {
-    installAwa(vi.fn().mockRejectedValue(new Error('boom')));
+    const fake = createFakeAwa(
+      vi.fn<() => Promise<AppInfo>>().mockRejectedValue(new Error('boom')),
+    );
+    window.awa = fake.api;
     render(<BarApp />);
 
     await waitFor(() => {
