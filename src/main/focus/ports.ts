@@ -1,10 +1,7 @@
-import type {
-  Disposable,
-  PersistedFocus,
-  SessionRecord,
-  StoreMode,
-  StoreWarning,
-} from '@shared/domain/focus';
+import type { Disposable } from '@shared/domain/focus';
+import type { CommitOutcome, FocusCommit, StoreStatus } from '@shared/domain/store';
+
+export type { CommitOutcome, FocusCommit, StoreStatus };
 
 export interface Clock {
   nowMonoMs(): number;
@@ -14,27 +11,6 @@ export interface Clock {
 export interface TimerPort {
   every(intervalMs: number, callback: () => void): Disposable;
   after(delayMs: number, callback: () => void): Disposable;
-}
-
-export interface StoreStatus {
-  mode: StoreMode;
-  schemaVersion: number;
-  lastErrorCode: string | null;
-  retryAtUtc: string | null;
-}
-
-export interface CommitOutcome {
-  persisted: boolean;
-  stateWritten: boolean;
-  mode: StoreMode;
-  warning?: StoreWarning;
-}
-
-export interface FocusCommit {
-  focus: PersistedFocus | null;
-  appendSessions: readonly SessionRecord[];
-  reason: 'select' | 'checkpoint' | 'suspend' | 'resume' | 'shutdown' | 'recovery' | 'scope-change';
-  commandId?: string;
 }
 
 export interface FocusStorePort {

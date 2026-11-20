@@ -16,6 +16,7 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       include: [
         'src/main/focus/**/*.ts',
+        'src/main/persistence/**/*.ts',
         'src/main/ipc/**/*.ts',
         'src/preload/api.ts',
         'src/shared/security/**/*.ts',
@@ -39,6 +40,12 @@ export default defineConfig({
           functions: 90,
           statements: 90,
         },
+        'src/main/persistence/**': {
+          lines: 90,
+          branches: 85,
+          functions: 90,
+          statements: 90,
+        },
       },
     },
     projects: [
@@ -53,6 +60,7 @@ export default defineConfig({
             'src/shared/**/*.test.ts',
             'tests/**/*.test.ts',
           ],
+          exclude: ['tests/performance/**'],
         },
       },
       {

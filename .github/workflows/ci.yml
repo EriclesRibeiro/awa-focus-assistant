@@ -38,6 +38,8 @@ jobs:
         run: pnpm verify
       - name: Coverage
         run: pnpm test:coverage
+      - name: Performance
+        run: pnpm test:perf
       - name: Build
         run: pnpm build
       - name: Upload build output

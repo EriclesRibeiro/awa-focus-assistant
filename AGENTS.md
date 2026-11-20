@@ -17,8 +17,8 @@ Guia de entrada para agentes de código. Leia antes de editar.
 ## Estado atual
 
 - O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–3 (walking skeleton, test harness/CI e packaging/keyring).
-- A fase 1 do LLD começou: **Focus & Timer** está implementado e testado em `src/main/focus`; **Persistence** é o próximo passo.
-- Depois de Persistence, o bootstrap liga o motor ao store real e aos adaptadores de tempo.
+- A fase 1 do LLD (**Focus & Timer + Persistence**) está implementada, testada e ligada ao bootstrap.
+- O próximo passo é a fase 2: Secret Store, Logger, Gateway e IPC Bridge.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 
 ## Comandos
@@ -33,6 +33,7 @@ pnpm test
 pnpm test:coverage
 pnpm test:contract
 pnpm test:security
+pnpm test:perf
 pnpm build
 pnpm package
 pnpm verify:package

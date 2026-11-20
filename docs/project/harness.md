@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — harness etapas 1–3 concluídas; fase 1: Focus implementado, Persistence pendente
+> **Status:** em execução — harness etapas 1–3 concluídas; fase 1 (Focus + Persistence) implementada e ligada ao bootstrap
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -58,9 +58,14 @@ O harness cobre cinco camadas:
 │   │   └── lld/
 │   ├── adr/
 │   └── design-new/
-├── resources/                  # app.ico/tray.ico entram na etapa 3
+├── resources/                  # app.ico, tray.ico
 ├── src/
 │   ├── main/
+│   │   ├── bootstrap/          # SystemClock, NodeTimerPort
+│   │   ├── focus/              # FocusEngine e suporte
+│   │   ├── persistence/        # LocalStore, atomic-json-file, schema
+│   │   ├── logging/            # ConsoleLogger temporário
+│   │   ├── diagnostics/        # smoke do keyring empacotado
 │   │   ├── ipc/
 │   │   │   ├── app-info.ts
 │   │   │   └── register.ts
@@ -76,8 +81,9 @@ O harness cobre cinco camadas:
 │   │   ├── shared/             # styles/tokens.css, base.css
 │   │   └── test/               # setup.ts
 │   └── shared/
-│       └── contracts/
-├── tests/                      # helpers/contract/security/fixtures/performance
+│       ├── contracts/
+│       └── domain/             # focus, store
+├── tests/                      # focus/persistence/contract/security/performance
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml         # allowBuilds do pnpm
@@ -87,6 +93,7 @@ O harness cobre cinco camadas:
 ├── electron.vite.config.ts
 ├── electron-builder.yml
 ├── vitest.config.mts
+├── vitest.performance.config.mts
 ├── eslint.config.mjs
 ├── prettier.config.mjs
 ├── .editorconfig
@@ -96,7 +103,7 @@ O harness cobre cinco camadas:
 └── .gitignore
 ```
 
-A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois renderers e `src/shared`. As pastas de feature (`focus`, `persistence`, `secrets`, `azure`, `windows`, `tray`, `logging`) nascem com o primeiro código real; `tests/` e `scripts/` entram nas etapas 2 e 3.
+A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`, `src/main/logging` e `src/shared/domain`; `src/main/index.ts` compõe o store e o motor. As pastas de feature restantes (`secrets`, `azure`, `windows`, `tray`) nascem com as fases 2–3.
 
 `.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
@@ -110,11 +117,11 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 | `pnpm format` / `format:check` | Prettier em `src`, `tests` e configs da raiz | `format:check` no CI | Implementado |
 | `pnpm test` | Vitest (projetos node e jsdom) | CI | Implementado |
 | `pnpm test:watch` | Vitest em watch | Local | Implementado |
-| `pnpm test:coverage` | Cobertura V8 com thresholds | CI | Implementado |
-| `pnpm test:contract` | Contratos de borda: canais IPC e API do preload | CI | Implementado |
+| `pnpm test:coverage` | Cobertura V8 com 90/85 para focus e persistence | CI | Implementado |
+| `pnpm test:contract` | Contratos de borda: IPC, preload e FocusStorePort | CI | Implementado |
 | `pnpm test:security` | Superfície do preload e CSP | CI | Implementado |
-| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Fase 1 |
-| `pnpm test:perf` | 10 mil sessões, p95 de load/append | CI (fase 1) | Fase 1 |
+| `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Parcial (fase 1) |
+| `pnpm test:perf` | 10 mil sessões: load/append/checkpoint p95 | CI | Implementado |
 | `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
 | `pnpm package` | build + electron-builder NSIS x64 + `verify:package` | Manual/tag | Implementado |
 | `pnpm verify:package` | Confere asar, keyring nativo, ícones, HTML e instalador | Manual | Implementado |
@@ -162,7 +169,7 @@ A etapa 1 cria `src/main/index.ts`, `src/main/ipc`, `src/preload`, os dois rende
 - Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
 - `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
-- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**` já exige 90/85; `src/main/persistence/**` receberá o mesmo na sequência.
+- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**` e `src/main/persistence/**` exigem 90/85.
 - Timeouts curtos; testes de performance com `performance.now()` e p95.
 
 ### 5.5 ESLint/Prettier
@@ -228,7 +235,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.1 Helpers e fakes
 
-`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` estão implementados; os demais fakes entram com as fases 1–2.
+`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem` e o harness de diretório temporário estão implementados; os demais fakes entram com a fase 2.
 
 | Fake/helper | Uso |
 |---|---|
@@ -254,15 +261,15 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 ### 7.3 Contratos e crash
 
-- `FocusStorePort`: `InMemoryFocusStore` cobre o motor; a mesma suíte contra `LocalStore` real entra com Persistence.
+- `FocusStorePort`: a mesma suíte de contrato roda contra `InMemoryFocusStore` e `LocalStore` real em diretório temporário.
 - `SecretStore`: fake; smoke real no Windows.
 - `HttpClient`/Gateway: fixtures e fake; nenhuma chamada de rede no CI.
 - Crash do store: falha injetada em cada etapa da escrita; recarga e invariantes.
-- Performance: Focus restore com 10 mil sessões já coberto (`tests/performance/focus-restore.test.ts`); append/checkpoint com Persistence.
+- Performance: Focus restore e LocalStore load/append/checkpoint com 10 mil sessões cobertos em `tests/performance` (`pnpm test:perf`).
 
 ### 7.4 Privacidade e segurança
 
-- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic (fase 1); os logs de Focus já têm teste de privacidade.
+- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic; Focus e LocalStore têm testes de privacidade.
 - Superfície `window.awa` e CSP de produção já cobertas em `tests/security`.
 - Papéis IPC entram na fase 2: Bar não chama Settings e vice-versa.
 - Nenhum `console.log` de payload em produção.
@@ -274,7 +281,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 - Job `verify` em `windows-latest`:
   - checkout, pnpm 12.21.0 via action, Node 24 via `.node-version` e cache do pnpm;
   - `pnpm install --frozen-lockfile`;
-  - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm build`;
+  - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm test:perf`, `pnpm build`;
   - upload de `out/` como artefato.
 - Job `Package (tag/manual)` em `workflow_dispatch` ou tag `v*`: roda `pnpm package` e publica o NSIS + blockmap.
 - Sem code signing e sem auto-update.
@@ -304,7 +311,8 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 |---|---|
 | Instalação | `pnpm install --frozen-lockfile` |
 | Verificação | `pnpm verify` (typecheck + lint + test) |
-| Cobertura | `pnpm test:coverage` (80% linhas / 70% branches nesta etapa) |
+| Cobertura | `pnpm test:coverage` (90/85 em focus e persistence) |
+| Performance | `pnpm test:perf` (10 mil sessões; load/append/checkpoint p95) |
 | Build | `pnpm build` |
 | Package | `pnpm package` + `pnpm verify:package` + smoke manual do instalador |
 | Segredo | `pnpm secret:smoke` e `pnpm secret:smoke:packaged` no Windows |
@@ -324,7 +332,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 em andamento — Focus & Timer implementado e testado; Persistence é o próximo.
+**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 (Focus + Persistence) implementada, testada e ligada ao bootstrap; fase 2 é a próxima.
 
 ## 13. Riscos e pendências
 

@@ -1,8 +1,15 @@
-import { app, BrowserWindow, ipcMain, Menu, screen } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, powerMonitor, screen } from 'electron';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { NodeTimerPort } from './bootstrap/node-timer-port';
+import { SystemClock } from './bootstrap/system-clock';
 import { runSecretSmoke } from './diagnostics/secret-smoke';
+import { FocusEngine } from './focus/focus-engine';
 import { registerIpcHandlers } from './ipc/register';
+import { ConsoleLogger } from './logging/console-logger';
+import { NodeFileSystem } from './persistence/file-system';
+import { LocalStore } from './persistence/local-store';
+import { createStorePaths } from './persistence/paths';
 
 const APP_ID = 'com.ericles.awa';
 const BAR_WIDTH = 460;
@@ -14,6 +21,10 @@ const UI_PARTITION = 'awa-ui';
 
 let barWindow: BrowserWindow | null = null;
 let settingsWindow: BrowserWindow | null = null;
+let focusEngine: FocusEngine | null = null;
+let localStore: LocalStore | null = null;
+let appLogger: ConsoleLogger | null = null;
+let shuttingDown = false;
 
 function rendererDevUrl(page: 'bar' | 'settings'): string | null {
   const base = process.env['ELECTRON_RENDERER_URL'];
@@ -133,6 +144,74 @@ function focusBar(): void {
   barWindow.focus();
 }
 
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+async function initializeFocus(): Promise<void> {
+  const logger = new ConsoleLogger();
+  appLogger = logger;
+
+  const clock = new SystemClock();
+  const timers = new NodeTimerPort();
+  const store = new LocalStore({
+    fs: new NodeFileSystem(),
+    clock,
+    logger,
+    paths: createStorePaths(app.getPath('userData')),
+    appVersion: app.getVersion(),
+    exclusive: true,
+  });
+  localStore = store;
+
+  const loaded = await store.load();
+  const engine = new FocusEngine({ clock, timers, store, logger });
+  focusEngine = engine;
+
+  await engine.restore({
+    focus: loaded.state.focus,
+    sessions: loaded.sessions,
+    storeMode: loaded.status.mode,
+    warnings: loaded.warnings,
+  });
+
+  void store.flushOutbox().catch((error: unknown) => {
+    logger.error('store.outbox.flush.failed', { error: errorMessage(error) });
+  });
+
+  powerMonitor.on('suspend', () => {
+    void engine.suspend().catch((error: unknown) => {
+      logger.error('focus.suspend.failed', { error: errorMessage(error) });
+    });
+  });
+  powerMonitor.on('resume', () => {
+    void engine.resume().catch((error: unknown) => {
+      logger.error('focus.resume.failed', { error: errorMessage(error) });
+    });
+  });
+}
+
+async function shutdownAndQuit(): Promise<void> {
+  if (shuttingDown) {
+    return;
+  }
+  shuttingDown = true;
+
+  try {
+    await focusEngine?.shutdown();
+  } catch (error) {
+    appLogger?.error('focus.shutdown.failed', { error: errorMessage(error) });
+  }
+
+  try {
+    await localStore?.close();
+  } catch (error) {
+    appLogger?.error('store.close.failed', { error: errorMessage(error) });
+  }
+
+  app.quit();
+}
+
 function startApp(): void {
   const hasSingleInstanceLock = app.requestSingleInstanceLock();
 
@@ -145,10 +224,17 @@ function startApp(): void {
     focusBar();
   });
 
-  void app.whenReady().then(() => {
+  void app.whenReady().then(async () => {
     app.setAppUserModelId(APP_ID);
     Menu.setApplicationMenu(null);
     installNavigationGuards();
+
+    try {
+      await initializeFocus();
+    } catch (error) {
+      appLogger?.error('focus.bootstrap.failed', { error: errorMessage(error) });
+    }
+
     registerIpcHandlers(ipcMain, {
       getVersion: () => app.getVersion(),
       getPlatform: () => process.platform,
@@ -161,6 +247,14 @@ function startApp(): void {
 
   app.on('window-all-closed', () => {
     app.quit();
+  });
+
+  app.on('before-quit', (event) => {
+    if (shuttingDown) {
+      return;
+    }
+    event.preventDefault();
+    void shutdownAndQuit();
   });
 }
 

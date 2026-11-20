@@ -11,7 +11,8 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@napi-rs/keyring": "2.1.2"
+    "@napi-rs/keyring": "2.1.2",
+    "zod": "4.6.7"
   },
   "scripts": {
     "dev": "electron-vite dev",
@@ -24,6 +25,7 @@
     "test:coverage": "vitest run --coverage",
     "test:contract": "vitest run tests/contract",
     "test:security": "vitest run tests/security",
+    "test:perf": "vitest run --config vitest.performance.config.mts",
     "build": "electron-vite build",
     "package": "pnpm build && electron-builder --win nsis --x64 --publish never && node scripts/verify-package.mjs",
     "verify:package": "node scripts/verify-package.mjs",
