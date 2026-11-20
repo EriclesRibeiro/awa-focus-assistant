@@ -1,6 +1,6 @@
 /* AWA New Concept Builder — plugin local de desenvolvimento.
  * Roda na página "AWA — New Concept" do arquivo AWA Focus Assistant - Concept.
- * Não usa rede, não consome MCP e não toca na Page 1 do modelo antigo.
+ * Não usa rede e não consome MCP.
  */
 
 (async () => {

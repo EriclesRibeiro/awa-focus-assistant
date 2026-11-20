@@ -38,7 +38,7 @@
 
 A direção **dark neutral com acento ice blue** foi aprovada para a V1. A página `AWA — New Concept` contém `00 / Foundations`, `01 / Components` e os três estados da barra (`02`–`04`). O plugin local em [`plugin/`](./plugin/README.md) cria os seis frames restantes — `05 / Panel — Tasks`, `06 / Panel — Details`, `07 / Panel — Warning`, `08 / Settings — Connection`, `09 / Settings — Connected` e `10 / Settings — Preferences` — e corrige os overflows apontados acima.
 
-A extração numérica é um snapshot anterior ao plugin; depois que o Figma permitir nova leitura, rode `fetch`/`build` para atualizar contagens e screenshots. O modelo antigo em `Page 1` não é referência para esta V1.
+A extração numérica é um snapshot anterior ao plugin; depois que o Figma permitir nova leitura, rode `fetch`/`build` para atualizar contagens e screenshots.
 
 ## Anotações
 

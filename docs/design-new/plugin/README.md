@@ -18,7 +18,7 @@ Na página **`AWA — New Concept`** do arquivo `AWA Focus Assistant - Concept`:
   - `09 / Settings — Connected`
   - `10 / Settings — Preferences`.
 
-Ele **não toca** em `00 / Foundations`, no título da página nem na `Page 1` do modelo antigo. É idempotente: pode ser rodado de novo; ele remove e recria apenas os frames que ele mesmo gerencia.
+Ele **não toca** em `00 / Foundations` nem no título da página. É idempotente: pode ser rodado de novo; ele remove e recria apenas os frames que ele mesmo gerencia.
 
 ## Como rodar
 

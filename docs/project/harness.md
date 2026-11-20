@@ -3,7 +3,7 @@
 > **Status:** proposta para revisão
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
-> **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [design V1](../design-new/README.md)
+> **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
 
 ## 1. O que é o harness
 
@@ -202,7 +202,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
   - Sem `ipcRenderer` exposto, sem `invoke` genérico.
 - `src/renderer/bar`:
   - Barra mínima com o título “AWA — Harness”, versão e um botão “Abrir Settings”.
-  - Usa os tokens do design V1 (`docs/design-new`), sem copiar o modelo antigo.
+  - Usa os tokens do design V1 (`docs/design-new`).
 - `src/renderer/settings`:
   - Tela mínima “Settings — Harness” com a versão e um botão “Fechar”.
 - Testes:
@@ -302,29 +302,20 @@ steps:
 
 ## 10. Agent harness
 
-`AGENTS.md` na raiz define:
+`AGENTS.md` é a porta de entrada e aponta para o harness, o workflow, o LLD e o design. As regras detalhadas de branches, commits, DoD, release e Figma ficam em [`workflow.md`](./workflow.md); este documento cobre toolchain, testes, CI e packaging. O `AGENTS.md` é o primeiro arquivo que um agente deve ler depois do `README.md`.
 
-- ordem de leitura: brief → HLD → ADRs → LLD → componente → design;
-- comandos (`pnpm dev`, `pnpm verify`, `pnpm test:...`, `pnpm package`);
-- mapa de pastas e proibições (renderer sem Node, domínio sem Electron, sem PAT em log);
-- definição de pronto;
-- fonte de design (`docs/design-new`) e aviso para **não** usar `Page 1` do Figma antigo;
-- política de commits e de segredos;
-- como rodar o plugin local do Figma quando necessário.
+## 11. Gates do harness
 
-O `AGENTS.md` é o primeiro arquivo que um agente deve ler depois do `README.md`.
+| Gate | Critério |
+|---|---|
+| Instalação | `pnpm install --frozen-lockfile` |
+| Verificação | `pnpm verify` (typecheck + lint + test) |
+| Build | `pnpm build` |
+| Package | `pnpm package` + smoke manual do instalador |
+| Segredo | `pnpm secret:smoke` no Windows/empacotado |
+| CI | Workflow `CI` verde no `windows-latest` |
 
-## 11. Definição de pronto (DoD)
-
-Uma tarefa só está pronta quando:
-
-1. `pnpm verify` passa (typecheck + lint + test).
-2. Testes novos cobrem o comportamento e os caminhos de erro relevantes.
-3. `pnpm build` passa; quando afetar packaging, `pnpm package` e o smoke manual passam.
-4. Nenhum segredo, título, descrição ou PAT aparece em log/store.
-5. Contratos do LLD foram respeitados; decisão durável nova virou ADR.
-6. Documentação afetada foi atualizada (LLD/design/README).
-7. O diff não inclui `Page 1` do Figma antigo, `.obsidian/`, `node_modules/` ou artefatos de build.
+A definição de pronto de tarefas, o fluxo de commits e o release estão em [`workflow.md`](./workflow.md).
 
 ## 12. Ordem de execução
 
@@ -345,7 +336,6 @@ Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 - **Electron/Chromium:** fixar a versão estável no kickoff; não usar `^`.
 - **CI Windows:** build e package podem ser lentos; separar o job de package e rodar só em tag/manual.
 - **Figma:** a documentação de design é um snapshot; a leitura REST está limitada até ~23/11/2026 21:19. O plugin local cobre edições; a página `AWA — New Concept` é a fonte.
-- **Repositório pessoal:** o remote ainda não está configurado; os commits locais já usam `EriclesRibeiro`.
 - **Versões:** resolver e fixar as versões exatas no início do scaffold; este documento não inventa números.
 
 ## 14. Rastreabilidade

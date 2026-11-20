@@ -11,6 +11,7 @@ Este repositório contém a documentação de produto, arquitetura, design e o p
 - [ADRs — decisões de arquitetura](docs/adr/README.md)
 - [LLD por componente](docs/project/lld/README.md)
 - [Harness do projeto](docs/project/harness.md)
+- [Workflow — branches, commits, DoD e release](docs/project/workflow.md)
 - [AGENTS — guia para agentes](AGENTS.md)
 - [Design V1 — novo conceito](docs/design-new/README.md)
 - [Plugin local do Figma](docs/design-new/plugin/README.md)
@@ -18,5 +19,4 @@ Este repositório contém a documentação de produto, arquitetura, design e o p
 ## Estado
 
 - LLD das fases 1–3 concluído; design V1 aprovado.
-- Próximo passo: implementação módulo a módulo, usando o LLD como contrato.
-- O modelo antigo do Figma (`Page 1`) não é referência para a V1.
+- Próximo passo: harness (walking skeleton); depois, implementação módulo a módulo, usando o LLD como contrato.
