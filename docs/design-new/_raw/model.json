@@ -1,0 +1,3886 @@
+{
+  "skill": "figma-design-analysis",
+  "generatedAt": "2026-11-20T17:39:56.694Z",
+  "source": {
+    "fileKey": "JXKXLDEZX6WEY1XGpxZglu",
+    "fileName": "AWA Focus Assistant - Concept",
+    "url": "https://www.figma.com/design/JXKXLDEZX6WEY1XGpxZglu/AWA-Focus-Assistant---Concept?node-id=23-34",
+    "kind": "design",
+    "version": "2424009238086679814",
+    "lastModified": "2026-11-20T17:39:42Z",
+    "editorType": "figma"
+  },
+  "scope": {
+    "type": "page",
+    "frameName": "AWA — New Concept",
+    "rootIds": [
+      "23:34"
+    ],
+    "pages": [
+      {
+        "id": "0:1",
+        "name": "Page 1"
+      },
+      {
+        "id": "23:34",
+        "name": "AWA — New Concept"
+      }
+    ],
+    "description": "Página \"AWA — New Concept\""
+  },
+  "stats": {
+    "nodes": 358,
+    "textNodes": 134,
+    "screens": 5,
+    "components": 12,
+    "componentSets": 3,
+    "instances": 20,
+    "images": 0,
+    "exports": 0,
+    "interactions": 0
+  },
+  "screens": [
+    {
+      "id": "27:36",
+      "name": "00 / Foundations",
+      "page": "AWA — New Concept",
+      "type": "FRAME",
+      "width": 960,
+      "height": 720,
+      "x": 0,
+      "y": 0,
+      "layout": "livre",
+      "padding": "—",
+      "gap": null,
+      "bg": "#080B0F",
+      "sections": [
+        {
+          "name": "Title",
+          "type": "TEXT",
+          "x": 40,
+          "y": 40,
+          "w": 600,
+          "h": 32,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Foundations"
+        },
+        {
+          "name": "Subtitle",
+          "type": "TEXT",
+          "x": 40,
+          "y": 78,
+          "w": 700,
+          "h": 20,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Cores, tipografia, espaçamento e raios do novo conceito"
+        },
+        {
+          "name": "Swatch / Page",
+          "type": "FRAME",
+          "x": 40,
+          "y": 130,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Surface",
+          "type": "FRAME",
+          "x": 260,
+          "y": 130,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Raised",
+          "type": "FRAME",
+          "x": 480,
+          "y": 130,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Overlay",
+          "type": "FRAME",
+          "x": 700,
+          "y": 130,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Border subtle",
+          "type": "FRAME",
+          "x": 40,
+          "y": 206,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Border strong",
+          "type": "FRAME",
+          "x": 260,
+          "y": 206,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Text primary",
+          "type": "FRAME",
+          "x": 480,
+          "y": 206,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Text secondary",
+          "type": "FRAME",
+          "x": 700,
+          "y": 206,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Text tertiary",
+          "type": "FRAME",
+          "x": 40,
+          "y": 282,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Accent",
+          "type": "FRAME",
+          "x": 260,
+          "y": 282,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Success",
+          "type": "FRAME",
+          "x": 480,
+          "y": 282,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Warning",
+          "type": "FRAME",
+          "x": 700,
+          "y": 282,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Danger",
+          "type": "FRAME",
+          "x": 40,
+          "y": 358,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Selected",
+          "type": "FRAME",
+          "x": 260,
+          "y": 358,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Input",
+          "type": "FRAME",
+          "x": 480,
+          "y": 358,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Swatch / Row",
+          "type": "FRAME",
+          "x": 700,
+          "y": 358,
+          "w": 204,
+          "h": 64,
+          "layout": "livre",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#0F141A",
+          "border": "1px #222D39",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "TypeTitle",
+          "type": "TEXT",
+          "x": 40,
+          "y": 444,
+          "w": 300,
+          "h": 24,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Tipografia"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 485,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Display"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 482,
+          "w": 620,
+          "h": 32,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "AWA Focus"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 515,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Panel title"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 512,
+          "w": 620,
+          "h": 28,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Refatorar fluxo de autenticação"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 545,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Body"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 542,
+          "w": 620,
+          "h": 20,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Uma barra discreta para a task que importa agora."
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 575,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Strong"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 572,
+          "w": 620,
+          "h": 20,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Em andamento"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 605,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Label"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 602,
+          "w": 620,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "PERSONAL ACCESS TOKEN"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 635,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Meta"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 632,
+          "w": 620,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "#4821 · Portal · TechnoCloud"
+        },
+        {
+          "name": "SpecLabel",
+          "type": "TEXT",
+          "x": 40,
+          "y": 665,
+          "w": 120,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Timer"
+        },
+        {
+          "name": "SpecSample",
+          "type": "TEXT",
+          "x": 180,
+          "y": 662,
+          "w": 620,
+          "h": 18,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "24:32"
+        },
+        {
+          "name": "Footnote",
+          "type": "TEXT",
+          "x": 40,
+          "y": 688,
+          "w": 880,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Espaçamento 4 / 8 / 12 / 16 / 20 / 24 · Raios 8 / 14 / 16 · Acento único: ice blue"
+        }
+      ],
+      "texts": [
+        {
+          "section": "Title",
+          "text": "Foundations",
+          "size": 26,
+          "weight": 600
+        },
+        {
+          "section": "Subtitle",
+          "text": "Cores, tipografia, espaçamento e raios do novo conceito",
+          "size": 14,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Page",
+          "text": "Page",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Page",
+          "text": "Fundo da janela",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Page",
+          "text": "#080B0F",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Surface",
+          "text": "Surface",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Surface",
+          "text": "Painel",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Surface",
+          "text": "#0F141A",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Raised",
+          "text": "Raised",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Raised",
+          "text": "Barra",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Raised",
+          "text": "#141B23",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Overlay",
+          "text": "Overlay",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Overlay",
+          "text": "Hover",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Overlay",
+          "text": "#1B2430",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Border subtle",
+          "text": "Border subtle",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Border subtle",
+          "text": "Divisores",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Border subtle",
+          "text": "#222D39",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Border strong",
+          "text": "Border strong",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Border strong",
+          "text": "Ênfase",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Border strong",
+          "text": "#334251",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text primary",
+          "text": "Text primary",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Text primary",
+          "text": "Títulos",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text primary",
+          "text": "#F4F7FA",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text secondary",
+          "text": "Text secondary",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Text secondary",
+          "text": "Metadados",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text secondary",
+          "text": "#A7B2BE",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text tertiary",
+          "text": "Text tertiary",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Text tertiary",
+          "text": "Placeholder",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Text tertiary",
+          "text": "#6E7B88",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Accent",
+          "text": "Accent",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Accent",
+          "text": "Foco/ação",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Accent",
+          "text": "#7CC7FF",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Success",
+          "text": "Success",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Success",
+          "text": "OK",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Success",
+          "text": "#6FD3A2",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Warning",
+          "text": "Warning",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Warning",
+          "text": "Aviso",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Warning",
+          "text": "#F2C36B",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Danger",
+          "text": "Danger",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Danger",
+          "text": "Erro",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Danger",
+          "text": "#FF8E8E",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Selected",
+          "text": "Selected",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Selected",
+          "text": "Linha em foco",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Selected",
+          "text": "#10222F",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Input",
+          "text": "Input",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Input",
+          "text": "Campo",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Input",
+          "text": "#0B1016",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Row",
+          "text": "Row",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Swatch / Row",
+          "text": "Lista",
+          "size": 11,
+          "weight": 400
+        },
+        {
+          "section": "Swatch / Row",
+          "text": "#10161D",
+          "size": 10,
+          "weight": 400
+        },
+        {
+          "section": "TypeTitle",
+          "text": "Tipografia",
+          "size": 18,
+          "weight": 600
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Display",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "AWA Focus",
+          "size": 26,
+          "weight": 600
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Panel title",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 22,
+          "weight": 600
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Body",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "Uma barra discreta para a task que importa agora.",
+          "size": 14,
+          "weight": 400
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Strong",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "Em andamento",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Label",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "PERSONAL ACCESS TOKEN",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Meta",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "#4821 · Portal · TechnoCloud",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "SpecLabel",
+          "text": "Timer",
+          "size": 10,
+          "weight": 500
+        },
+        {
+          "section": "SpecSample",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        },
+        {
+          "section": "Footnote",
+          "text": "Espaçamento 4 / 8 / 12 / 16 / 20 / 24 · Raios 8 / 14 / 16 · Acento único: ice blue",
+          "size": 12,
+          "weight": 400
+        }
+      ],
+      "truncatedTexts": 0,
+      "truncatedSections": 0,
+      "textCount": 66,
+      "instanceCount": 0,
+      "nodeCount": 99,
+      "hash": "f7272e4f82c845fc",
+      "slug": "00-foundations",
+      "devStatus": null
+    },
+    {
+      "id": "27:135",
+      "name": "01 / Components",
+      "page": "AWA — New Concept",
+      "type": "FRAME",
+      "width": 960,
+      "height": 720,
+      "x": 1020,
+      "y": 0,
+      "layout": "livre",
+      "padding": "—",
+      "gap": null,
+      "bg": "#080B0F",
+      "sections": [
+        {
+          "name": "Title",
+          "type": "TEXT",
+          "x": 40,
+          "y": 40,
+          "w": 600,
+          "h": 32,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F4F7FA",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Components"
+        },
+        {
+          "name": "Subtitle",
+          "type": "TEXT",
+          "x": 40,
+          "y": 78,
+          "w": 800,
+          "h": 20,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Peças-base do kit: barra, botões, campos, linhas, banners e toggle"
+        },
+        {
+          "name": "Barra",
+          "type": "TEXT",
+          "x": 40,
+          "y": 120,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Barra"
+        },
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 146,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 214,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 282,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Botões",
+          "type": "TEXT",
+          "x": 40,
+          "y": 372,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Botões"
+        },
+        {
+          "name": "AWA/Button/Primary",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 398,
+          "w": 82,
+          "h": 34,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 8,
+          "bg": "#7CC7FF",
+          "border": "—",
+          "radius": "8px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/Button/Secondary",
+          "type": "INSTANCE",
+          "x": 150,
+          "y": 398,
+          "w": 103,
+          "h": 34,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 8,
+          "bg": "#1B2430",
+          "border": "1px #222D39",
+          "radius": "8px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/Button/Ghost",
+          "type": "INSTANCE",
+          "x": 260,
+          "y": 398,
+          "w": 80,
+          "h": 34,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 8,
+          "bg": "—",
+          "border": "—",
+          "radius": "8px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Campo",
+          "type": "TEXT",
+          "x": 40,
+          "y": 468,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Campo"
+        },
+        {
+          "name": "AWA/Field",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 494,
+          "w": 432,
+          "h": 62,
+          "layout": "flex-col",
+          "sizing": "fixo×fixo",
+          "padding": "—",
+          "gap": 6,
+          "bg": "—",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Linhas de task",
+          "type": "TEXT",
+          "x": 40,
+          "y": 586,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Linhas de task"
+        },
+        {
+          "name": "AWA/TaskRow",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 612,
+          "w": 428,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "8 10 8 10",
+          "gap": 10,
+          "bg": "#10161D",
+          "border": "—",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/TaskRowFocused",
+          "type": "INSTANCE",
+          "x": 40,
+          "y": 680,
+          "w": 428,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "8 10 8 10",
+          "gap": 10,
+          "bg": "#10222F",
+          "border": "1px #2F5F7F",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Status",
+          "type": "TEXT",
+          "x": 540,
+          "y": 120,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Status"
+        },
+        {
+          "name": "AWA/StatusDot",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 150,
+          "w": 8,
+          "h": 8,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#7CC7FF",
+          "border": "—",
+          "radius": "4px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "DotLabel",
+          "type": "TEXT",
+          "x": 560,
+          "y": 146,
+          "w": 120,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Em andamento"
+        },
+        {
+          "name": "AWA/StatusDot",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 176,
+          "w": 8,
+          "h": 8,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "4px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "DotLabel",
+          "type": "TEXT",
+          "x": 560,
+          "y": 172,
+          "w": 120,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Proposto"
+        },
+        {
+          "name": "AWA/StatusDot",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 202,
+          "w": 8,
+          "h": 8,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#F2C36B",
+          "border": "—",
+          "radius": "4px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "DotLabel",
+          "type": "TEXT",
+          "x": 560,
+          "y": 198,
+          "w": 120,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Resolvido"
+        },
+        {
+          "name": "AWA/StatusDot",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 228,
+          "w": 8,
+          "h": 8,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6FD3A2",
+          "border": "—",
+          "radius": "4px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "DotLabel",
+          "type": "TEXT",
+          "x": 560,
+          "y": 224,
+          "w": 120,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Concluído"
+        },
+        {
+          "name": "AWA/StatusDot",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 254,
+          "w": 8,
+          "h": 8,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#FF8E8E",
+          "border": "—",
+          "radius": "4px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "DotLabel",
+          "type": "TEXT",
+          "x": 560,
+          "y": 250,
+          "w": 120,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Removido"
+        },
+        {
+          "name": "Banners",
+          "type": "TEXT",
+          "x": 540,
+          "y": 300,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Banners"
+        },
+        {
+          "name": "AWA/Banner/Warning",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 326,
+          "w": 428,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "8 12 8 12",
+          "gap": 10,
+          "bg": "#1E1A12",
+          "border": "1px #5A4520",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "AWA/Banner/Danger",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 394,
+          "w": 428,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "8 12 8 12",
+          "gap": 10,
+          "bg": "#2A1517",
+          "border": "1px #6B2A2E",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "Toggle",
+          "type": "TEXT",
+          "x": 540,
+          "y": 478,
+          "w": 300,
+          "h": 14,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#6E7B88",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Toggle"
+        },
+        {
+          "name": "AWA/Toggle",
+          "type": "INSTANCE",
+          "x": 540,
+          "y": 504,
+          "w": 36,
+          "h": 20,
+          "layout": "—",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#7CC7FF",
+          "border": "—",
+          "radius": "10px",
+          "opacity": null,
+          "text": ""
+        },
+        {
+          "name": "ToggleLabel",
+          "type": "TEXT",
+          "x": 588,
+          "y": 500,
+          "w": 160,
+          "h": 16,
+          "layout": "texto",
+          "sizing": "LEFT/TOP",
+          "padding": "—",
+          "gap": null,
+          "bg": "#A7B2BE",
+          "border": "—",
+          "radius": "—",
+          "opacity": null,
+          "text": "Automação ativa"
+        }
+      ],
+      "texts": [
+        {
+          "section": "Title",
+          "text": "Components",
+          "size": 26,
+          "weight": 600
+        },
+        {
+          "section": "Subtitle",
+          "text": "Peças-base do kit: barra, botões, campos, linhas, banners e toggle",
+          "size": 14,
+          "weight": 400
+        },
+        {
+          "section": "Barra",
+          "text": "Barra",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "#4821 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "Nenhuma task em foco",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "Conecte-se para começar",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "#4821 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        },
+        {
+          "section": "Botões",
+          "text": "Botões",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Button/Primary",
+          "text": "Conectar",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Button/Secondary",
+          "text": "Renovar PAT",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Button/Ghost",
+          "text": "Cancelar",
+          "size": 12,
+          "weight": 600
+        },
+        {
+          "section": "Campo",
+          "text": "Campo",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Field",
+          "text": "ORGANIZAÇÃO",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Field",
+          "text": "technocloud",
+          "size": 14,
+          "weight": 400
+        },
+        {
+          "section": "Linhas de task",
+          "text": "Linhas de task",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/TaskRow",
+          "text": "Corrigir timeout de sessão",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/TaskRow",
+          "text": "#4822 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/TaskRow",
+          "text": "1:24:10",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/TaskRowFocused",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/TaskRowFocused",
+          "text": "#4821 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/TaskRowFocused",
+          "text": "3:12:04",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "Status",
+          "text": "Status",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "DotLabel",
+          "text": "Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "DotLabel",
+          "text": "Proposto",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "DotLabel",
+          "text": "Resolvido",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "DotLabel",
+          "text": "Concluído",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "DotLabel",
+          "text": "Removido",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "Banners",
+          "text": "Banners",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Banner/Warning",
+          "text": "Sem conexão. Exibindo a última lista carregada.",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Banner/Warning",
+          "text": "Tentar novamente",
+          "size": 12,
+          "weight": 500
+        },
+        {
+          "section": "AWA/Banner/Danger",
+          "text": "PAT expirado. Renove para atualizar.",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Banner/Danger",
+          "text": "Renovar PAT",
+          "size": 12,
+          "weight": 500
+        },
+        {
+          "section": "Toggle",
+          "text": "Toggle",
+          "size": 11,
+          "weight": 600
+        },
+        {
+          "section": "ToggleLabel",
+          "text": "Automação ativa",
+          "size": 12,
+          "weight": 400
+        }
+      ],
+      "truncatedTexts": 0,
+      "truncatedSections": 0,
+      "textCount": 39,
+      "instanceCount": 17,
+      "nodeCount": 126,
+      "hash": "3119b15d243f9425",
+      "slug": "01-components",
+      "devStatus": null
+    },
+    {
+      "id": "27:252",
+      "name": "02 / Bar — Empty",
+      "page": "AWA — New Concept",
+      "type": "FRAME",
+      "width": 480,
+      "height": 96,
+      "x": 0,
+      "y": 800,
+      "layout": "livre",
+      "padding": "—",
+      "gap": null,
+      "bg": "#080B0F",
+      "sections": [
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 10,
+          "y": 20,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        }
+      ],
+      "texts": [
+        {
+          "section": "AWA/Bar",
+          "text": "Nenhuma task em foco",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "Conecte-se para começar",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        }
+      ],
+      "truncatedTexts": 0,
+      "truncatedSections": 0,
+      "textCount": 3,
+      "instanceCount": 1,
+      "nodeCount": 22,
+      "hash": "37478cef5b7eddb7",
+      "slug": "02-bar-empty",
+      "devStatus": null
+    },
+    {
+      "id": "27:271",
+      "name": "03 / Bar — Focused",
+      "page": "AWA — New Concept",
+      "type": "FRAME",
+      "width": 480,
+      "height": 96,
+      "x": 0,
+      "y": 920,
+      "layout": "livre",
+      "padding": "—",
+      "gap": null,
+      "bg": "#080B0F",
+      "sections": [
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 10,
+          "y": 20,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        }
+      ],
+      "texts": [
+        {
+          "section": "AWA/Bar",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "#4821 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        }
+      ],
+      "truncatedTexts": 0,
+      "truncatedSections": 0,
+      "textCount": 3,
+      "instanceCount": 1,
+      "nodeCount": 22,
+      "hash": "ad94c4bdd520d1f1",
+      "slug": "03-bar-focused",
+      "devStatus": null
+    },
+    {
+      "id": "27:290",
+      "name": "04 / Bar — Offline",
+      "page": "AWA — New Concept",
+      "type": "FRAME",
+      "width": 480,
+      "height": 96,
+      "x": 0,
+      "y": 1040,
+      "layout": "livre",
+      "padding": "—",
+      "gap": null,
+      "bg": "#080B0F",
+      "sections": [
+        {
+          "name": "AWA/Bar",
+          "type": "INSTANCE",
+          "x": 10,
+          "y": 20,
+          "w": 460,
+          "h": 56,
+          "layout": "flex-row",
+          "sizing": "fixo×fixo",
+          "padding": "0 14 0 14",
+          "gap": 10,
+          "bg": "#141B23",
+          "border": "1px #222D39",
+          "radius": "14px",
+          "opacity": null,
+          "text": ""
+        }
+      ],
+      "texts": [
+        {
+          "section": "AWA/Bar",
+          "text": "Refatorar fluxo de autenticação",
+          "size": 14,
+          "weight": 600
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "#4821 · Em andamento",
+          "size": 12,
+          "weight": 400
+        },
+        {
+          "section": "AWA/Bar",
+          "text": "24:32",
+          "size": 14,
+          "weight": 500
+        }
+      ],
+      "truncatedTexts": 0,
+      "truncatedSections": 0,
+      "textCount": 3,
+      "instanceCount": 1,
+      "nodeCount": 22,
+      "hash": "0034de0c4de450f3",
+      "slug": "04-bar-offline",
+      "devStatus": null
+    }
+  ],
+  "palette": [
+    {
+      "hex": "#A7B2BE",
+      "alpha": 1,
+      "count": 81,
+      "contexts": [
+        "text",
+        "stroke",
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "TEXT",
+        "VECTOR",
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "26:77",
+        "name": "Meta"
+      }
+    },
+    {
+      "hex": "#F4F7FA",
+      "alpha": 1,
+      "count": 53,
+      "contexts": [
+        "text",
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "TEXT",
+        "ELLIPSE",
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "26:74",
+        "name": "Title"
+      }
+    },
+    {
+      "hex": "#6E7B88",
+      "alpha": 1,
+      "count": 39,
+      "contexts": [
+        "text",
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "TEXT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:99",
+        "name": "Label"
+      }
+    },
+    {
+      "hex": "#F2C36B",
+      "alpha": 1,
+      "count": 31,
+      "contexts": [
+        "stroke",
+        "fill",
+        "text"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "VECTOR",
+        "TEXT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:79",
+        "name": "Vector"
+      }
+    },
+    {
+      "hex": "#222D39",
+      "alpha": 1,
+      "count": 28,
+      "contexts": [
+        "stroke",
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:71",
+        "name": "AWA/Bar"
+      }
+    },
+    {
+      "hex": "#7CC7FF",
+      "alpha": 1,
+      "count": 21,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:70",
+        "name": "AWA/StatusDot"
+      }
+    },
+    {
+      "hex": "#0F141A",
+      "alpha": 1,
+      "count": 17,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "27:39",
+        "name": "Swatch / Page"
+      }
+    },
+    {
+      "hex": "#FF8E8E",
+      "alpha": 1,
+      "count": 10,
+      "contexts": [
+        "stroke",
+        "fill",
+        "text"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "VECTOR",
+        "TEXT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:126",
+        "name": "Vector"
+      }
+    },
+    {
+      "hex": "#141B23",
+      "alpha": 1,
+      "count": 8,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:71",
+        "name": "AWA/Bar"
+      }
+    },
+    {
+      "hex": "#080B0F",
+      "alpha": 1,
+      "count": 6,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "27:36",
+        "name": "00 / Foundations"
+      }
+    },
+    {
+      "hex": "#0B1016",
+      "alpha": 1,
+      "count": 3,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "26:100",
+        "name": "FieldBox"
+      }
+    },
+    {
+      "hex": "#10161D",
+      "alpha": 1,
+      "count": 3,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:102",
+        "name": "AWA/TaskRow"
+      }
+    },
+    {
+      "hex": "#10222F",
+      "alpha": 1,
+      "count": 3,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:109",
+        "name": "AWA/TaskRowFocused"
+      }
+    },
+    {
+      "hex": "#1B2430",
+      "alpha": 1,
+      "count": 3,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:94",
+        "name": "AWA/Button/Secondary"
+      }
+    },
+    {
+      "hex": "#334251",
+      "alpha": 1,
+      "count": 3,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "FRAME"
+      ],
+      "sample": {
+        "nodeId": "27:65",
+        "name": "Chip"
+      }
+    },
+    {
+      "hex": "#07131D",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "text"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "TEXT"
+      ],
+      "sample": {
+        "nodeId": "26:93",
+        "name": "Label"
+      }
+    },
+    {
+      "hex": "#1E1A12",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:116",
+        "name": "AWA/Banner/Warning"
+      }
+    },
+    {
+      "hex": "#2A1517",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:124",
+        "name": "AWA/Banner/Danger"
+      }
+    },
+    {
+      "hex": "#2F5F7F",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "stroke"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:109",
+        "name": "AWA/TaskRowFocused"
+      }
+    },
+    {
+      "hex": "#5A4520",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "stroke"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:116",
+        "name": "AWA/Banner/Warning"
+      }
+    },
+    {
+      "hex": "#6B2A2E",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "stroke"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "COMPONENT",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "26:124",
+        "name": "AWA/Banner/Danger"
+      }
+    },
+    {
+      "hex": "#6FD3A2",
+      "alpha": 1,
+      "count": 2,
+      "contexts": [
+        "fill"
+      ],
+      "styleNames": [],
+      "variableNames": [],
+      "nodeTypes": [
+        "FRAME",
+        "INSTANCE"
+      ],
+      "sample": {
+        "nodeId": "27:90",
+        "name": "Chip"
+      }
+    }
+  ],
+  "gradients": [],
+  "typography": [
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 26,
+      "lineHeightPx": 32,
+      "lineHeightPercent": 123.1,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 3,
+      "sample": "Foundations"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 22,
+      "lineHeightPx": 28,
+      "lineHeightPercent": 127.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 1,
+      "sample": "Refatorar fluxo de autenticação"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 20,
+      "lineHeightPx": 26,
+      "lineHeightPercent": 130,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 1,
+      "sample": "AWA — New Concept"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 18,
+      "lineHeightPx": 24,
+      "lineHeightPercent": 133.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 1,
+      "sample": "Tipografia"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 14,
+      "lineHeightPx": 18,
+      "lineHeightPercent": 128.6,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 7,
+      "sample": "Refatorar fluxo de autenticação"
+    },
+    {
+      "family": "Inter",
+      "weight": 400,
+      "size": 14,
+      "lineHeightPx": 20,
+      "lineHeightPercent": 142.9,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 5,
+      "sample": "technocloud"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 14,
+      "lineHeightPx": 20,
+      "lineHeightPercent": 142.9,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 5,
+      "sample": "Refatorar fluxo de autenticação"
+    },
+    {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "size": 14,
+      "lineHeightPx": 18,
+      "lineHeightPercent": 128.6,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 8,
+      "sample": "24:32"
+    },
+    {
+      "family": "Inter",
+      "weight": 400,
+      "size": 12,
+      "lineHeightPx": 16,
+      "lineHeightPercent": 133.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 24,
+      "sample": "#4821 · Em andamento"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 12,
+      "lineHeightPx": 16,
+      "lineHeightPercent": 133.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 22,
+      "sample": "Conectar"
+    },
+    {
+      "family": "Inter",
+      "weight": 500,
+      "size": 12,
+      "lineHeightPx": 16,
+      "lineHeightPercent": 133.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 4,
+      "sample": "Tentar novamente"
+    },
+    {
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "size": 12,
+      "lineHeightPx": 16,
+      "lineHeightPercent": 133.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 4,
+      "sample": "3:12:04"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "size": 11,
+      "lineHeightPx": 14,
+      "lineHeightPercent": 127.3,
+      "letterSpacing": 0.88,
+      "textCase": "UPPER",
+      "decoration": null,
+      "styleNames": [],
+      "count": 10,
+      "sample": "ORGANIZAÇÃO"
+    },
+    {
+      "family": "Inter",
+      "weight": 400,
+      "size": 11,
+      "lineHeightPx": 14,
+      "lineHeightPercent": 127.3,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 16,
+      "sample": "Fundo da janela"
+    },
+    {
+      "family": "Inter",
+      "weight": 500,
+      "size": 10,
+      "lineHeightPx": 14,
+      "lineHeightPercent": 140,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 7,
+      "sample": "Display"
+    },
+    {
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "size": 10,
+      "lineHeightPx": 14,
+      "lineHeightPercent": 140,
+      "letterSpacing": 0,
+      "textCase": null,
+      "decoration": null,
+      "styleNames": [],
+      "count": 16,
+      "sample": "#080B0F"
+    }
+  ],
+  "spacing": {
+    "values": [
+      {
+        "value": 2,
+        "count": 15,
+        "kinds": [
+          "gap"
+        ]
+      },
+      {
+        "value": 6,
+        "count": 9,
+        "kinds": [
+          "gap"
+        ]
+      },
+      {
+        "value": 8,
+        "count": 22,
+        "kinds": [
+          "gap",
+          "padding"
+        ]
+      },
+      {
+        "value": 10,
+        "count": 23,
+        "kinds": [
+          "gap",
+          "padding"
+        ]
+      },
+      {
+        "value": 12,
+        "count": 12,
+        "kinds": [
+          "padding"
+        ]
+      },
+      {
+        "value": 14,
+        "count": 26,
+        "kinds": [
+          "padding"
+        ]
+      }
+    ],
+    "outliers": [
+      {
+        "value": 2,
+        "count": 15,
+        "kinds": [
+          "gap"
+        ]
+      },
+      {
+        "value": 6,
+        "count": 9,
+        "kinds": [
+          "gap"
+        ]
+      },
+      {
+        "value": 10,
+        "count": 23,
+        "kinds": [
+          "gap",
+          "padding"
+        ]
+      },
+      {
+        "value": 14,
+        "count": 26,
+        "kinds": [
+          "padding"
+        ]
+      }
+    ]
+  },
+  "radii": [
+    {
+      "value": 1,
+      "count": 4
+    },
+    {
+      "value": 2,
+      "count": 7
+    },
+    {
+      "value": 3,
+      "count": 7
+    },
+    {
+      "value": 4,
+      "count": 10
+    },
+    {
+      "value": 8,
+      "count": 38
+    },
+    {
+      "value": 10,
+      "count": 26
+    },
+    {
+      "value": 14,
+      "count": 7
+    }
+  ],
+  "shadows": [
+    {
+      "signature": "DROP_SHADOW|0|16|40|0|#000000|0.55",
+      "type": "DROP_SHADOW",
+      "x": 0,
+      "y": 16,
+      "blur": 40,
+      "spread": 0,
+      "hex": "#000000",
+      "alpha": 0.55,
+      "count": 7
+    }
+  ],
+  "grids": [],
+  "breakpoints": [
+    {
+      "width": 480,
+      "heights": [
+        96
+      ],
+      "frames": [
+        "02 / Bar — Empty",
+        "03 / Bar — Focused",
+        "04 / Bar — Offline"
+      ],
+      "inferred": false
+    },
+    {
+      "width": 960,
+      "heights": [
+        720
+      ],
+      "frames": [
+        "00 / Foundations",
+        "01 / Components"
+      ],
+      "inferred": false
+    }
+  ],
+  "components": [
+    {
+      "id": "26:71",
+      "name": "AWA/Bar",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 460,
+      "height": 56,
+      "instanceCount": 6,
+      "properties": [],
+      "variants": [],
+      "bg": "#141B23",
+      "border": "1px #222D39",
+      "radius": "14px",
+      "textColor": "#F4F7FA",
+      "textSize": 14,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "0 14 0 14",
+      "gap": 10,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Accent",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "TitleBlock",
+          "type": "FRAME",
+          "layout": "flex-col",
+          "padding": "—",
+          "gap": 2
+        },
+        {
+          "name": "Warning",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "Timer",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "SettingsButton",
+          "type": "FRAME",
+          "layout": "flex-row",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "ChevronButton",
+          "type": "FRAME",
+          "layout": "flex-row",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "b9b873e0a780f8fa"
+    },
+    {
+      "id": "26:70",
+      "name": "AWA/StatusDot",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 8,
+      "height": 8,
+      "instanceCount": 5,
+      "properties": [],
+      "variants": [],
+      "bg": "#7CC7FF",
+      "border": "—",
+      "radius": "4px",
+      "textColor": null,
+      "textSize": null,
+      "textWeight": null,
+      "layout": "livre",
+      "sizing": "LEFT/TOP",
+      "padding": "—",
+      "gap": null,
+      "devStatus": null,
+      "children": [],
+      "hash": "2cd75983f3ccc4f6"
+    },
+    {
+      "id": "26:124",
+      "name": "AWA/Banner/Danger",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 428,
+      "height": 56,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#2A1517",
+      "border": "1px #6B2A2E",
+      "radius": "10px",
+      "textColor": "#F4F7FA",
+      "textSize": 12,
+      "textWeight": 400,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "8 12 8 12",
+      "gap": 10,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Icon",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "TextBlock",
+          "type": "FRAME",
+          "layout": "flex-col",
+          "padding": "—",
+          "gap": 2
+        },
+        {
+          "name": "Action",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "857d282fd7d097e9"
+    },
+    {
+      "id": "26:116",
+      "name": "AWA/Banner/Warning",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 428,
+      "height": 56,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#1E1A12",
+      "border": "1px #5A4520",
+      "radius": "10px",
+      "textColor": "#F4F7FA",
+      "textSize": 12,
+      "textWeight": 400,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "8 12 8 12",
+      "gap": 10,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Icon",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "TextBlock",
+          "type": "FRAME",
+          "layout": "flex-col",
+          "padding": "—",
+          "gap": 2
+        },
+        {
+          "name": "Action",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "acc7e105b9025177"
+    },
+    {
+      "id": "26:96",
+      "name": "AWA/Button/Ghost",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 82,
+      "height": 34,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "—",
+      "border": "—",
+      "radius": "8px",
+      "textColor": "#A7B2BE",
+      "textSize": 12,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "0 14 0 14",
+      "gap": 8,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Label",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "950bb35331693413"
+    },
+    {
+      "id": "26:92",
+      "name": "AWA/Button/Primary",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 82,
+      "height": 34,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#7CC7FF",
+      "border": "—",
+      "radius": "8px",
+      "textColor": "#07131D",
+      "textSize": 12,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "0 14 0 14",
+      "gap": 8,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Label",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "14aa54dbd40e82d6"
+    },
+    {
+      "id": "26:94",
+      "name": "AWA/Button/Secondary",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 84,
+      "height": 34,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#1B2430",
+      "border": "1px #222D39",
+      "radius": "8px",
+      "textColor": "#F4F7FA",
+      "textSize": 12,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "0 14 0 14",
+      "gap": 8,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Label",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "ffca14a5fa073600"
+    },
+    {
+      "id": "26:98",
+      "name": "AWA/Field",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 432,
+      "height": 62,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "—",
+      "border": "—",
+      "radius": "—",
+      "textColor": "#6E7B88",
+      "textSize": 11,
+      "textWeight": 600,
+      "layout": "flex-col",
+      "sizing": "fixo×fixo",
+      "padding": "—",
+      "gap": 6,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Label",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "FieldBox",
+          "type": "FRAME",
+          "layout": "flex-row",
+          "padding": "0 12 0 12",
+          "gap": null
+        }
+      ],
+      "hash": "84a2f39aaca5ddf1"
+    },
+    {
+      "id": "26:102",
+      "name": "AWA/TaskRow",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 428,
+      "height": 56,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#10161D",
+      "border": "—",
+      "radius": "10px",
+      "textColor": "#F4F7FA",
+      "textSize": 14,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "8 10 8 10",
+      "gap": 10,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Accent",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "Dot",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "TextBlock",
+          "type": "FRAME",
+          "layout": "flex-col",
+          "padding": "—",
+          "gap": 2
+        },
+        {
+          "name": "Total",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "e8cdceda8598afa9"
+    },
+    {
+      "id": "26:109",
+      "name": "AWA/TaskRowFocused",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 428,
+      "height": 56,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#10222F",
+      "border": "1px #2F5F7F",
+      "radius": "10px",
+      "textColor": "#F4F7FA",
+      "textSize": 14,
+      "textWeight": 600,
+      "layout": "flex-row",
+      "sizing": "fixo×fixo",
+      "padding": "8 10 8 10",
+      "gap": 10,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Accent",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "Dot",
+          "type": "FRAME",
+          "layout": "livre",
+          "padding": "—",
+          "gap": null
+        },
+        {
+          "name": "TextBlock",
+          "type": "FRAME",
+          "layout": "flex-col",
+          "padding": "—",
+          "gap": 2
+        },
+        {
+          "name": "Total",
+          "type": "TEXT",
+          "layout": "texto",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "73331669325a61e3"
+    },
+    {
+      "id": "26:132",
+      "name": "AWA/Toggle",
+      "setName": null,
+      "page": "AWA — New Concept",
+      "width": 36,
+      "height": 20,
+      "instanceCount": 1,
+      "properties": [],
+      "variants": [],
+      "bg": "#7CC7FF",
+      "border": "—",
+      "radius": "10px",
+      "textColor": null,
+      "textSize": null,
+      "textWeight": null,
+      "layout": "livre",
+      "sizing": "LEFT/TOP",
+      "padding": "—",
+      "gap": null,
+      "devStatus": null,
+      "children": [
+        {
+          "name": "Knob",
+          "type": "ELLIPSE",
+          "layout": "—",
+          "padding": "—",
+          "gap": null
+        }
+      ],
+      "hash": "e0f24a2233d4f5d4"
+    },
+    {
+      "id": "17:462",
+      "name": "Input",
+      "setName": null,
+      "page": "—",
+      "width": null,
+      "height": null,
+      "instanceCount": 0,
+      "properties": [],
+      "variants": [],
+      "bg": "—",
+      "border": "—",
+      "radius": "—",
+      "textColor": null,
+      "textSize": null,
+      "textWeight": null,
+      "layout": "—",
+      "sizing": "—",
+      "padding": "—",
+      "gap": null,
+      "devStatus": null,
+      "children": [],
+      "hash": "af528f342a233d41"
+    }
+  ],
+  "interactions": [],
+  "exportNodes": [],
+  "imageRefs": [],
+  "gaps": [
+    "Nenhum estilo publicado encontrado no arquivo; nomes de tokens são inferidos.",
+    "Há textos menores que 12px (11, 10px).",
+    "7 elemento(s) ultrapassam os limites do frame (possível overflow): 01 / Components → \"AWA/TaskRowFocused\"; 01 / Components → \"Accent\"; 01 / Components → \"TextBlock\"; 01 / Components → \"Meta\"; 01 / Components → \"Total\"; 01 / Components → \"AWA/Banner/Warning\"…"
+  ],
+  "warnings": [
+    "Variáveis locais indisponíveis (plano não Enterprise ou sem escopo file_variables:read)."
+  ],
+  "tokens": [
+    {
+      "name": "color.inferido-a7b2be",
+      "type": "color",
+      "value": "#A7B2BE",
+      "usage": 81,
+      "source": "inferido",
+      "cssVar": "--color-inferido-a7b2be",
+      "meta": {
+        "hex": "#A7B2BE",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-f4f7fa",
+      "type": "color",
+      "value": "#F4F7FA",
+      "usage": 53,
+      "source": "inferido",
+      "cssVar": "--color-inferido-f4f7fa",
+      "meta": {
+        "hex": "#F4F7FA",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-6e7b88",
+      "type": "color",
+      "value": "#6E7B88",
+      "usage": 39,
+      "source": "inferido",
+      "cssVar": "--color-inferido-6e7b88",
+      "meta": {
+        "hex": "#6E7B88",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-f2c36b",
+      "type": "color",
+      "value": "#F2C36B",
+      "usage": 31,
+      "source": "inferido",
+      "cssVar": "--color-inferido-f2c36b",
+      "meta": {
+        "hex": "#F2C36B",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-222d39",
+      "type": "color",
+      "value": "#222D39",
+      "usage": 28,
+      "source": "inferido",
+      "cssVar": "--color-inferido-222d39",
+      "meta": {
+        "hex": "#222D39",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-7cc7ff",
+      "type": "color",
+      "value": "#7CC7FF",
+      "usage": 21,
+      "source": "inferido",
+      "cssVar": "--color-inferido-7cc7ff",
+      "meta": {
+        "hex": "#7CC7FF",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-0f141a",
+      "type": "color",
+      "value": "#0F141A",
+      "usage": 17,
+      "source": "inferido",
+      "cssVar": "--color-inferido-0f141a",
+      "meta": {
+        "hex": "#0F141A",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-ff8e8e",
+      "type": "color",
+      "value": "#FF8E8E",
+      "usage": 10,
+      "source": "inferido",
+      "cssVar": "--color-inferido-ff8e8e",
+      "meta": {
+        "hex": "#FF8E8E",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-141b23",
+      "type": "color",
+      "value": "#141B23",
+      "usage": 8,
+      "source": "inferido",
+      "cssVar": "--color-inferido-141b23",
+      "meta": {
+        "hex": "#141B23",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-080b0f",
+      "type": "color",
+      "value": "#080B0F",
+      "usage": 6,
+      "source": "inferido",
+      "cssVar": "--color-inferido-080b0f",
+      "meta": {
+        "hex": "#080B0F",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-0b1016",
+      "type": "color",
+      "value": "#0B1016",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--color-inferido-0b1016",
+      "meta": {
+        "hex": "#0B1016",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-10161d",
+      "type": "color",
+      "value": "#10161D",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--color-inferido-10161d",
+      "meta": {
+        "hex": "#10161D",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-10222f",
+      "type": "color",
+      "value": "#10222F",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--color-inferido-10222f",
+      "meta": {
+        "hex": "#10222F",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-1b2430",
+      "type": "color",
+      "value": "#1B2430",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--color-inferido-1b2430",
+      "meta": {
+        "hex": "#1B2430",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-334251",
+      "type": "color",
+      "value": "#334251",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--color-inferido-334251",
+      "meta": {
+        "hex": "#334251",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-07131d",
+      "type": "color",
+      "value": "#07131D",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-07131d",
+      "meta": {
+        "hex": "#07131D",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-1e1a12",
+      "type": "color",
+      "value": "#1E1A12",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-1e1a12",
+      "meta": {
+        "hex": "#1E1A12",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-2a1517",
+      "type": "color",
+      "value": "#2A1517",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-2a1517",
+      "meta": {
+        "hex": "#2A1517",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-2f5f7f",
+      "type": "color",
+      "value": "#2F5F7F",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-2f5f7f",
+      "meta": {
+        "hex": "#2F5F7F",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-5a4520",
+      "type": "color",
+      "value": "#5A4520",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-5a4520",
+      "meta": {
+        "hex": "#5A4520",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-6b2a2e",
+      "type": "color",
+      "value": "#6B2A2E",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-6b2a2e",
+      "meta": {
+        "hex": "#6B2A2E",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "color.inferido-6fd3a2",
+      "type": "color",
+      "value": "#6FD3A2",
+      "usage": 2,
+      "source": "inferido",
+      "cssVar": "--color-inferido-6fd3a2",
+      "meta": {
+        "hex": "#6FD3A2",
+        "alpha": 1
+      }
+    },
+    {
+      "name": "space.2",
+      "type": "space",
+      "value": "2px",
+      "usage": 15,
+      "source": "inferido",
+      "cssVar": "--space-2",
+      "meta": {
+        "kinds": [
+          "gap"
+        ]
+      }
+    },
+    {
+      "name": "space.6",
+      "type": "space",
+      "value": "6px",
+      "usage": 9,
+      "source": "inferido",
+      "cssVar": "--space-6",
+      "meta": {
+        "kinds": [
+          "gap"
+        ]
+      }
+    },
+    {
+      "name": "space.8",
+      "type": "space",
+      "value": "8px",
+      "usage": 22,
+      "source": "inferido",
+      "cssVar": "--space-8",
+      "meta": {
+        "kinds": [
+          "gap",
+          "padding"
+        ]
+      }
+    },
+    {
+      "name": "space.10",
+      "type": "space",
+      "value": "10px",
+      "usage": 23,
+      "source": "inferido",
+      "cssVar": "--space-10",
+      "meta": {
+        "kinds": [
+          "gap",
+          "padding"
+        ]
+      }
+    },
+    {
+      "name": "space.12",
+      "type": "space",
+      "value": "12px",
+      "usage": 12,
+      "source": "inferido",
+      "cssVar": "--space-12",
+      "meta": {
+        "kinds": [
+          "padding"
+        ]
+      }
+    },
+    {
+      "name": "space.14",
+      "type": "space",
+      "value": "14px",
+      "usage": 26,
+      "source": "inferido",
+      "cssVar": "--space-14",
+      "meta": {
+        "kinds": [
+          "padding"
+        ]
+      }
+    },
+    {
+      "name": "radius.1",
+      "type": "radius",
+      "value": "1px",
+      "usage": 4,
+      "source": "inferido",
+      "cssVar": "--radius-1",
+      "meta": {}
+    },
+    {
+      "name": "radius.2",
+      "type": "radius",
+      "value": "2px",
+      "usage": 7,
+      "source": "inferido",
+      "cssVar": "--radius-2",
+      "meta": {}
+    },
+    {
+      "name": "radius.3",
+      "type": "radius",
+      "value": "3px",
+      "usage": 7,
+      "source": "inferido",
+      "cssVar": "--radius-3",
+      "meta": {}
+    },
+    {
+      "name": "radius.4",
+      "type": "radius",
+      "value": "4px",
+      "usage": 10,
+      "source": "inferido",
+      "cssVar": "--radius-4",
+      "meta": {}
+    },
+    {
+      "name": "radius.8",
+      "type": "radius",
+      "value": "8px",
+      "usage": 38,
+      "source": "inferido",
+      "cssVar": "--radius-8",
+      "meta": {}
+    },
+    {
+      "name": "radius.10",
+      "type": "radius",
+      "value": "10px",
+      "usage": 26,
+      "source": "inferido",
+      "cssVar": "--radius-10",
+      "meta": {}
+    },
+    {
+      "name": "radius.14",
+      "type": "radius",
+      "value": "14px",
+      "usage": 7,
+      "source": "inferido",
+      "cssVar": "--radius-14",
+      "meta": {}
+    },
+    {
+      "name": "text.10",
+      "type": "font-size",
+      "value": "10px",
+      "usage": 23,
+      "source": "inferido",
+      "cssVar": "--text-10",
+      "meta": {
+        "lineHeights": [
+          14
+        ]
+      }
+    },
+    {
+      "name": "text.11",
+      "type": "font-size",
+      "value": "11px",
+      "usage": 26,
+      "source": "inferido",
+      "cssVar": "--text-11",
+      "meta": {
+        "lineHeights": [
+          14
+        ]
+      }
+    },
+    {
+      "name": "text.12",
+      "type": "font-size",
+      "value": "12px",
+      "usage": 54,
+      "source": "inferido",
+      "cssVar": "--text-12",
+      "meta": {
+        "lineHeights": [
+          16
+        ]
+      }
+    },
+    {
+      "name": "text.14",
+      "type": "font-size",
+      "value": "14px",
+      "usage": 25,
+      "source": "inferido",
+      "cssVar": "--text-14",
+      "meta": {
+        "lineHeights": [
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "name": "text.18",
+      "type": "font-size",
+      "value": "18px",
+      "usage": 1,
+      "source": "inferido",
+      "cssVar": "--text-18",
+      "meta": {
+        "lineHeights": [
+          24
+        ]
+      }
+    },
+    {
+      "name": "text.20",
+      "type": "font-size",
+      "value": "20px",
+      "usage": 1,
+      "source": "inferido",
+      "cssVar": "--text-20",
+      "meta": {
+        "lineHeights": [
+          26
+        ]
+      }
+    },
+    {
+      "name": "text.22",
+      "type": "font-size",
+      "value": "22px",
+      "usage": 1,
+      "source": "inferido",
+      "cssVar": "--text-22",
+      "meta": {
+        "lineHeights": [
+          28
+        ]
+      }
+    },
+    {
+      "name": "text.26",
+      "type": "font-size",
+      "value": "26px",
+      "usage": 3,
+      "source": "inferido",
+      "cssVar": "--text-26",
+      "meta": {
+        "lineHeights": [
+          32
+        ]
+      }
+    },
+    {
+      "name": "font.inter",
+      "type": "font-family",
+      "value": "'Inter', sans-serif",
+      "usage": 106,
+      "source": "inferido",
+      "cssVar": "--font-inter",
+      "meta": {
+        "family": "Inter"
+      }
+    },
+    {
+      "name": "font.jetbrains-mono",
+      "type": "font-family",
+      "value": "'JetBrains Mono', sans-serif",
+      "usage": 28,
+      "source": "inferido",
+      "cssVar": "--font-jetbrains-mono",
+      "meta": {
+        "family": "JetBrains Mono"
+      }
+    },
+    {
+      "name": "shadow.lg",
+      "type": "shadow",
+      "value": "0px 16px 40px 0px #0000008C",
+      "usage": 7,
+      "source": "inferido",
+      "cssVar": "--shadow-lg",
+      "meta": {
+        "shadow": {
+          "signature": "DROP_SHADOW|0|16|40|0|#000000|0.55",
+          "type": "DROP_SHADOW",
+          "x": 0,
+          "y": 16,
+          "blur": 40,
+          "spread": 0,
+          "hex": "#000000",
+          "alpha": 0.55,
+          "count": 7
+        }
+      }
+    }
+  ],
+  "assets": {
+    "screenshots": [
+      {
+        "id": "27:36",
+        "name": "00 / Foundations",
+        "file": "assets/screens/00-foundations--27-36.png"
+      },
+      {
+        "id": "27:135",
+        "name": "01 / Components",
+        "file": "assets/screens/01-components--27-135.png"
+      },
+      {
+        "id": "27:252",
+        "name": "02 / Bar — Empty",
+        "file": "assets/screens/02-bar-empty--27-252.png"
+      },
+      {
+        "id": "27:271",
+        "name": "03 / Bar — Focused",
+        "file": "assets/screens/03-bar-focused--27-271.png"
+      },
+      {
+        "id": "27:290",
+        "name": "04 / Bar — Offline",
+        "file": "assets/screens/04-bar-offline--27-290.png"
+      }
+    ],
+    "exports": [],
+    "images": []
+  }
+}

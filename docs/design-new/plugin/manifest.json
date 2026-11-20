@@ -1,0 +1,8 @@
+{
+  "name": "AWA New Concept Builder",
+  "id": "1523456789012345678",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

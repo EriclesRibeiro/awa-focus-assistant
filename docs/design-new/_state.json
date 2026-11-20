@@ -1,0 +1,106 @@
+{
+  "skill": "figma-design-analysis",
+  "stateVersion": 1,
+  "fileKey": "JXKXLDEZX6WEY1XGpxZglu",
+  "fileName": "AWA Focus Assistant - Concept",
+  "url": "https://www.figma.com/design/JXKXLDEZX6WEY1XGpxZglu/AWA-Focus-Assistant---Concept?node-id=23-34",
+  "scope": {
+    "type": "page",
+    "rootIds": [
+      "23:34"
+    ],
+    "pageIds": [
+      "23:34"
+    ],
+    "frameName": "AWA — New Concept",
+    "nodeType": "CANVAS"
+  },
+  "figmaVersion": "2424009238086679814",
+  "lastFetch": "2026-11-20T17:39:56.707Z",
+  "fetchedAt": "2026-11-20T17:39:56.707Z",
+  "screens": {
+    "27:36": "f7272e4f82c845fc",
+    "27:135": "3119b15d243f9425",
+    "27:252": "37478cef5b7eddb7",
+    "27:271": "ad94c4bdd520d1f1",
+    "27:290": "0034de0c4de450f3"
+  },
+  "components": {
+    "26:71": "b9b873e0a780f8fa",
+    "26:70": "2cd75983f3ccc4f6",
+    "26:124": "857d282fd7d097e9",
+    "26:116": "acc7e105b9025177",
+    "26:96": "950bb35331693413",
+    "26:92": "14aa54dbd40e82d6",
+    "26:94": "ffca14a5fa073600",
+    "26:98": "84a2f39aaca5ddf1",
+    "26:102": "e8cdceda8598afa9",
+    "26:109": "73331669325a61e3",
+    "26:132": "e0f24a2233d4f5d4",
+    "17:462": "af528f342a233d41"
+  },
+  "stats": {
+    "nodes": 358,
+    "textNodes": 134,
+    "screens": 5,
+    "components": 12,
+    "componentSets": 3,
+    "instances": 20,
+    "images": 0,
+    "exports": 0,
+    "interactions": 0
+  },
+  "blocks": {
+    "README.md#scope": "58b8538be04f81a4",
+    "README.md#index": "640bd48e85789839",
+    "README.md#gaps": "0932090d3849771c",
+    "foundations.md#summary": "0e657dca7ad21cd4",
+    "foundations.md#colors": "2d334f18ccf02372",
+    "foundations.md#typography": "d60702eeb9290276",
+    "foundations.md#spacing": "d6276c2bb491e401",
+    "foundations.md#radii": "15d7e5194ca453cf",
+    "foundations.md#shadows": "1194e512b966d144",
+    "foundations.md#grids": "a9957f8afba2594b",
+    "foundations.md#breakpoints": "37d244dfc1cc6689",
+    "tokens.md#summary": "2888902ecc2d7a23",
+    "tokens.md#table": "a58a7066e994ffe0",
+    "tokens.md#mapping": "9e20e61744da2551",
+    "components.md#summary": "fcd88ce756bb2f52",
+    "components.md#inventory": "395966b72154b4d0",
+    "components.md#list": "6ce4668e6f6139ea",
+    "screens.md#summary": "ed97a06723bf1faf",
+    "screens.md#table": "ee9eb88933fa7f22",
+    "screens.md#list": "9ec50bef148f244d",
+    "assets.md#summary": "a3a6868b9fb131be",
+    "assets.md#screenshots": "144182c7c3e1a653",
+    "assets.md#exports": "5ad839375beaf9a2",
+    "assets.md#images": "73a7f42a5092914f",
+    "behavior.md#summary": "a516ca7a038d8ab3",
+    "behavior.md#interactions": "5942f3a1ba7e0339",
+    "behavior.md#responsive": "96a17dcbc14f9c80",
+    "behavior.md#a11y": "379324602e228920",
+    "README.md#changelog": "34b6d799480e59db"
+  },
+  "lastBuild": "2026-11-20T18:03:33.410Z",
+  "screenNames": {
+    "27:36": "00 / Foundations",
+    "27:135": "01 / Components",
+    "27:252": "02 / Bar — Empty",
+    "27:271": "03 / Bar — Focused",
+    "27:290": "04 / Bar — Offline"
+  },
+  "componentNames": {
+    "26:71": "AWA/Bar",
+    "26:70": "AWA/StatusDot",
+    "26:124": "AWA/Banner/Danger",
+    "26:116": "AWA/Banner/Warning",
+    "26:96": "AWA/Button/Ghost",
+    "26:92": "AWA/Button/Primary",
+    "26:94": "AWA/Button/Secondary",
+    "26:98": "AWA/Field",
+    "26:102": "AWA/TaskRow",
+    "26:109": "AWA/TaskRowFocused",
+    "26:132": "AWA/Toggle",
+    "17:462": "Input"
+  }
+}

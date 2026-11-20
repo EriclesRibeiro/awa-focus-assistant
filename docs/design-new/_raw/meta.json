@@ -1,0 +1,34 @@
+{
+  "fileName": "AWA Focus Assistant - Concept",
+  "fileKey": "JXKXLDEZX6WEY1XGpxZglu",
+  "version": "2424009238086679814",
+  "lastModified": "2026-11-20T17:39:42Z",
+  "url": "https://www.figma.com/design/JXKXLDEZX6WEY1XGpxZglu/AWA-Focus-Assistant---Concept?node-id=23-34",
+  "kind": "design",
+  "editorType": "figma",
+  "pages": [
+    {
+      "id": "0:1",
+      "name": "Page 1"
+    },
+    {
+      "id": "23:34",
+      "name": "AWA — New Concept"
+    }
+  ],
+  "scope": {
+    "type": "page",
+    "rootIds": [
+      "23:34"
+    ],
+    "pageIds": [
+      "23:34"
+    ],
+    "frameName": "AWA — New Concept",
+    "nodeType": "CANVAS"
+  },
+  "warnings": [
+    "Variáveis locais indisponíveis (plano não Enterprise ou sem escopo file_variables:read)."
+  ],
+  "fetchedAt": "2026-11-20T17:39:56.694Z"
+}

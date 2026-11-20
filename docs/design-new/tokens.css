@@ -1,0 +1,60 @@
+:root {
+  /* cores */
+  --color-inferido-a7b2be: #A7B2BE;
+  --color-inferido-f4f7fa: #F4F7FA;
+  --color-inferido-6e7b88: #6E7B88;
+  --color-inferido-f2c36b: #F2C36B;
+  --color-inferido-222d39: #222D39;
+  --color-inferido-7cc7ff: #7CC7FF;
+  --color-inferido-0f141a: #0F141A;
+  --color-inferido-ff8e8e: #FF8E8E;
+  --color-inferido-141b23: #141B23;
+  --color-inferido-080b0f: #080B0F;
+  --color-inferido-0b1016: #0B1016;
+  --color-inferido-10161d: #10161D;
+  --color-inferido-10222f: #10222F;
+  --color-inferido-1b2430: #1B2430;
+  --color-inferido-334251: #334251;
+  --color-inferido-07131d: #07131D;
+  --color-inferido-1e1a12: #1E1A12;
+  --color-inferido-2a1517: #2A1517;
+  --color-inferido-2f5f7f: #2F5F7F;
+  --color-inferido-5a4520: #5A4520;
+  --color-inferido-6b2a2e: #6B2A2E;
+  --color-inferido-6fd3a2: #6FD3A2;
+
+  /* espaçamento */
+  --space-2: 2px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+
+  /* raios */
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-3: 3px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-14: 14px;
+
+  /* tipografia */
+  --font-inter: 'Inter', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', sans-serif;
+
+  /* tamanhos de texto */
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-18: 18px;
+  --text-20: 20px;
+  --text-22: 22px;
+  --text-26: 26px;
+
+  /* sombras */
+  --shadow-lg: 0px 16px 40px 0px #0000008C;
+
+}

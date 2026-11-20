@@ -1,0 +1,54 @@
+{
+  "skill": "figma-design-analysis",
+  "stateVersion": 1,
+  "fileKey": "JXKXLDEZX6WEY1XGpxZglu",
+  "fileName": "AWA Focus Assistant - Concept",
+  "url": "https://www.figma.com/design/JXKXLDEZX6WEY1XGpxZglu/AWA-Focus-Assistant---Concept?node-id=23-34",
+  "scope": {
+    "type": "page",
+    "rootIds": [
+      "23:34"
+    ],
+    "pageIds": [
+      "23:34"
+    ],
+    "frameName": "AWA — New Concept",
+    "nodeType": "CANVAS"
+  },
+  "figmaVersion": "2424009238086679814",
+  "lastFetch": "2026-11-20T17:39:56.707Z",
+  "fetchedAt": "2026-11-20T17:39:56.707Z",
+  "screens": {
+    "27:36": "f7272e4f82c845fc",
+    "27:135": "3119b15d243f9425",
+    "27:252": "37478cef5b7eddb7",
+    "27:271": "ad94c4bdd520d1f1",
+    "27:290": "0034de0c4de450f3"
+  },
+  "components": {
+    "26:71": "b9b873e0a780f8fa",
+    "26:70": "2cd75983f3ccc4f6",
+    "26:124": "857d282fd7d097e9",
+    "26:116": "acc7e105b9025177",
+    "26:96": "950bb35331693413",
+    "26:92": "14aa54dbd40e82d6",
+    "26:94": "ffca14a5fa073600",
+    "26:98": "84a2f39aaca5ddf1",
+    "26:102": "e8cdceda8598afa9",
+    "26:109": "73331669325a61e3",
+    "26:132": "e0f24a2233d4f5d4",
+    "17:462": "af528f342a233d41"
+  },
+  "stats": {
+    "nodes": 358,
+    "textNodes": 134,
+    "screens": 5,
+    "components": 12,
+    "componentSets": 3,
+    "instances": 20,
+    "images": 0,
+    "exports": 0,
+    "interactions": 0
+  },
+  "blocks": {}
+}
