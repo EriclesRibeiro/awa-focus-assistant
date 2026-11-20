@@ -104,6 +104,14 @@ Se a decisão ainda não está no HLD/ADR, **pare e resolva antes** de implement
 
 Não execute scripts que ainda não existem no `package.json`; o harness é a fonte dos comandos.
 
+### Skills e comandos locais
+
+- `/commit` carrega a skill `commit`; `/review` carrega a skill `code-review`. As definições ficam em `.opencode/skills/` e `.opencode/commands/`.
+- As skills são procedimentos finos: leem este documento, o harness e o LLD; não duplicam regras.
+- `commit` só roda quando o usuário pede; `code-review` é read-only por padrão.
+- Skill não substitui CI, lint ou teste: invariantes devem virar teste sempre que possível.
+- Novas skills devem ser project-local, ter descrição precisa e referenciar o documento dono.
+
 ## 9. Gates
 
 | Gate | Critério |

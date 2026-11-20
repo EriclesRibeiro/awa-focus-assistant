@@ -52,6 +52,8 @@ Enquanto o harness não existir, consulte `docs/project/harness.md`. Não invent
 
 As regras detalhadas ficam em [`docs/project/workflow.md`](docs/project/workflow.md): branches, Conventional Commits, PR, definição de pronto, release e Figma. O toolchain, os testes e o CI ficam em [`docs/project/harness.md`](docs/project/harness.md). Não duplique regras aqui; atualize o documento dono.
 
+Skills locais em `.opencode/`: `/commit` (skill `commit`) e `/review` (skill `code-review`). Elas executam este fluxo e o DoD; não substituem CI, lint ou testes.
+
 ## Quando houver dúvida
 
 - Se a decisão mudar arquitetura, atualize o HLD/ADR antes do código.

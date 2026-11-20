@@ -43,6 +43,9 @@ O harness cobre cinco camadas:
 .
 ├── AGENTS.md
 ├── README.md
+├── .opencode/
+│   ├── commands/
+│   └── skills/
 ├── docs/
 │   ├── project/
 │   │   ├── brief.md
@@ -105,6 +108,8 @@ O harness cobre cinco camadas:
 ```
 
 O harness não cria `src/main/focus` etc. vazios; cria apenas `src/main/index.ts`, `src/preload/index.ts`, os dois renderers e `src/shared`. As pastas de feature nascem com o primeiro código real.
+
+`.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
 ## 4. Scripts
 
