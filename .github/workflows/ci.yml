@@ -48,7 +48,7 @@ jobs:
           retention-days: 7
 
   package:
-    name: Package
+    name: Package (tag/manual)
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     needs: verify
     runs-on: windows-latest

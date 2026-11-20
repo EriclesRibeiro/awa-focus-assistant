@@ -274,7 +274,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
   - `pnpm install --frozen-lockfile`;
   - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm build`;
   - upload de `out/` como artefato.
-- Job `package` em `workflow_dispatch` ou tag `v*`: roda `pnpm package` e publica o NSIS + blockmap.
+- Job `Package (tag/manual)` em `workflow_dispatch` ou tag `v*`: roda `pnpm package` e publica o NSIS + blockmap.
 - Sem code signing e sem auto-update.
 - O smoke do `@napi-rs/keyring` é manual no app empacotado (etapa 3).
 - Branch protection: exigir o workflow `CI` no `main`.
