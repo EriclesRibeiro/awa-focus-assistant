@@ -44,7 +44,7 @@ Este documento cobre o componente **Logger**: log local rotativo do processo pri
 
 - `src/main/logging` não importa Electron; recebe `LogFileSystemPort`, `Clock` e `LogPaths` por injeção.
 - A interface `Logger` é a do baseline ([README §2.8](./README.md#28-logging)); o Logger concreto adiciona `child`, `registerSecret`, `flush` e `close`.
-- Eventos em inglês, `domain.action`, sem espaços; campos primitivos (`string | number | boolean | null`).
+- **Taxonomia:** eventos em inglês, em `domain.action`, minúsculos, sem espaços; `_` é aceito dentro de um segmento para eventos internos documentados, como `log.invalid_event`. Campos primitivos (`string | number | boolean | null`).
 - Nenhuma interpolação de conteúdo de work item; nada de `console.log` no código de produção.
 - O Logger é síncrono na chamada (enfileira) e assíncrono na escrita. Nunca lança para o chamador.
 - Redação é central e obrigatória; o chamador não decide o que é seguro.
@@ -238,7 +238,7 @@ export interface Logger {
 |---|---|---|---|
 | `ts` | ISO UTC | Sim | `Clock.nowUtc()` no momento da chamada |
 | `level` | enum | Sim | `debug`, `info`, `warn`, `error` |
-| `event` | string | Sim | `^[a-z][a-z0-9]*(\.[a-z0-9]+)+$`, 1–96 chars |
+| `event` | string | Sim | `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`, 1–96 chars |
 | `pid` | int | Sim | `process.pid` |
 | `appVersion` | string | Sim | Semver do `package.json` |
 | `fields` | objeto | Sim | Apenas primitivos; após redação/truncamento |

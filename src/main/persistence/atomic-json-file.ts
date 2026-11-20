@@ -177,7 +177,7 @@ export class AtomicJsonFile<T> {
       });
     } catch {
       this.promotionFailedFlag = true;
-      this.options.logger.error('store.backup.promotionFailed', {
+      this.options.logger.error('store.backup.promotion_failed', {
         file: this.options.file,
       });
     }

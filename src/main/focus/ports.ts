@@ -1,12 +1,9 @@
+import type { LogFields, Logger } from '@shared/contracts/logging';
+import type { Clock } from '@shared/contracts/time';
 import type { Disposable } from '@shared/domain/focus';
 import type { CommitOutcome, FocusCommit, StoreStatus } from '@shared/domain/store';
 
-export type { CommitOutcome, FocusCommit, StoreStatus };
-
-export interface Clock {
-  nowMonoMs(): number;
-  nowUtc(): string;
-}
+export type { Clock, CommitOutcome, FocusCommit, LogFields, Logger, StoreStatus };
 
 export interface TimerPort {
   every(intervalMs: number, callback: () => void): Disposable;
@@ -16,16 +13,6 @@ export interface TimerPort {
 export interface FocusStorePort {
   commitFocus(change: FocusCommit): Promise<CommitOutcome>;
   status(): StoreStatus;
-}
-
-export type LogFields = Record<string, string | number | boolean | null | undefined>;
-
-export interface Logger {
-  debug(event: string, fields?: LogFields): void;
-  info(event: string, fields?: LogFields): void;
-  warn(event: string, fields?: LogFields): void;
-  error(event: string, fields?: LogFields): void;
-  child(fields: LogFields): Logger;
 }
 
 export interface FocusTimings {

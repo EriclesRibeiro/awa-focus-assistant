@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — harness etapas 1–3 concluídas; fase 1 (Focus + Persistence) implementada e ligada ao bootstrap
+> **Status:** em execução — harness etapas 1–3 concluídas; fase 1 (Focus + Persistence) concluída; fase 2 em andamento (Secret Store e Logger implementados)
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -61,10 +61,11 @@ O harness cobre cinco camadas:
 ├── resources/                  # app.ico, tray.ico
 ├── src/
 │   ├── main/
-│   │   ├── bootstrap/          # SystemClock, NodeTimerPort
+│   │   ├── bootstrap/          # SystemClock, NodeTimerPort, composição de logger e cofre
 │   │   ├── focus/              # FocusEngine e suporte
 │   │   ├── persistence/        # LocalStore, atomic-json-file, schema
-│   │   ├── logging/            # ConsoleLogger temporário
+│   │   ├── secrets/            # SecretStore, NapiKeyring, redaction
+│   │   ├── logging/            # Logger JSONL, redactor, fila e file sink
 │   │   ├── diagnostics/        # smoke do keyring empacotado
 │   │   ├── ipc/
 │   │   │   ├── app-info.ts
@@ -81,9 +82,9 @@ O harness cobre cinco camadas:
 │   │   ├── shared/             # styles/tokens.css, base.css
 │   │   └── test/               # setup.ts
 │   └── shared/
-│       ├── contracts/
-│       └── domain/             # focus, store
-├── tests/                      # focus/persistence/contract/security/performance
+│       ├── contracts/          # app, awa-api, logging, time
+│       └── domain/             # focus, store, secret
+├── tests/                      # focus/persistence/secrets/logging/bootstrap/contract/security/performance
 ├── package.json
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml         # allowBuilds do pnpm
@@ -103,7 +104,7 @@ O harness cobre cinco camadas:
 └── .gitignore
 ```
 
-A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`, `src/main/logging` e `src/shared/domain`; `src/main/index.ts` compõe o store e o motor. As pastas de feature restantes (`secrets`, `azure`, `windows`, `tray`) nascem com as fases 2–3.
+A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap` e `src/shared/domain`; a fase 2 adiciona `src/main/secrets`, `src/main/logging` e os contratos compartilhados de logging. `src/main/index.ts` compõe o store, o motor, o Logger e o cofre. As pastas `azure`, `windows` e `tray` nascem com as fases 2–3.
 
 `.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
@@ -117,11 +118,11 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm format` / `format:check` | Prettier em `src`, `tests` e configs da raiz | `format:check` no CI | Implementado |
 | `pnpm test` | Vitest (projetos node e jsdom) | CI | Implementado |
 | `pnpm test:watch` | Vitest em watch | Local | Implementado |
-| `pnpm test:coverage` | Cobertura V8 com 90/85 para focus e persistence | CI | Implementado |
+| `pnpm test:coverage` | Cobertura V8 com 90/85 para focus, persistence, logging e secrets | CI | Implementado |
 | `pnpm test:contract` | Contratos de borda: IPC, preload e FocusStorePort | CI | Implementado |
 | `pnpm test:security` | Superfície do preload e CSP | CI | Implementado |
 | `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Parcial (fase 1) |
-| `pnpm test:perf` | 10 mil sessões: load/append/checkpoint p95 | CI | Implementado |
+| `pnpm test:perf` | 10 mil sessões e 10 mil logs: load/append/checkpoint e enqueue/flush p95 | CI | Implementado |
 | `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
 | `pnpm package` | build + electron-builder NSIS x64 + `verify:package` | Manual/tag | Implementado |
 | `pnpm verify:package` | Confere asar, keyring nativo, ícones, HTML e instalador | Manual | Implementado |
@@ -169,7 +170,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 - Projeto `renderer`: ambiente `jsdom`, inclui `src/renderer/**/*.test.{ts,tsx}` e `tests/renderer/**/*.test.{ts,tsx}`, setup com cleanup do Testing Library.
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
 - `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
-- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**` e `src/main/persistence/**` exigem 90/85.
+- `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**`, `src/main/persistence/**`, `src/main/logging/**` e `src/main/secrets/**` exigem 90/85.
 - Timeouts curtos; testes de performance com `performance.now()` e p95.
 
 ### 5.5 ESLint/Prettier
@@ -235,14 +236,15 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.1 Helpers e fakes
 
-`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem` e o harness de diretório temporário estão implementados; os demais fakes entram com a fase 2.
+`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem`, `InMemoryKeyring`, `FaultyKeyring`, `MemoryLogSink`, `FaultyLogFileSystem` e o harness de diretório temporário estão implementados; os demais fakes entram com o Gateway e a IPC.
 
 | Fake/helper | Uso |
 |---|---|
 | `FakeClock` | Mono + parede, avanço, saltos de NTP, congelamento |
 | `FakeTimerPort` | Disparo manual de tick/checkpoint, sem timers reais |
 | `InMemoryFocusStore` | `FocusStorePort` com read-only, falha e atraso |
-| `InMemorySecretStore` | `SecretStore` sem Credential Manager |
+| `InMemoryKeyring` / `FaultyKeyring` | `KeyringPort` sem Credential Manager, com falha injetada por operação |
+| `MemoryLogSink` / `FaultyLogFileSystem` | Logger sem disco e falha por etapa do arquivo |
 | `FakeHttpClient` | Filas de respostas do Azure, timeout, 429, 5xx |
 | `FaultyFileSystem` | Falha por etapa: open, write, fsync, rename, append |
 | `RecordingLogger` | Captura eventos/campos e varredura de privacidade |
@@ -262,17 +264,19 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 ### 7.3 Contratos e crash
 
 - `FocusStorePort`: a mesma suíte de contrato roda contra `InMemoryFocusStore` e `LocalStore` real em diretório temporário.
-- `SecretStore`: fake; smoke real no Windows.
+- `SecretStore`: contrato contra `InMemoryKeyring`; `NapiKeyring` é coberto com binding fake e pelo smoke real no Windows.
+- `LogSink`: `MemoryLogSink` e `FileLogSink` em diretório temporário real; rotação, retenção e falha injetada.
 - `HttpClient`/Gateway: fixtures e fake; nenhuma chamada de rede no CI.
 - Crash do store: falha injetada em cada etapa da escrita; recarga e invariantes.
-- Performance: Focus restore e LocalStore load/append/checkpoint com 10 mil sessões cobertos em `tests/performance` (`pnpm test:perf`).
+- Performance: Focus restore, LocalStore load/append/checkpoint e Logger enqueue/flush com 10 mil itens cobertos em `tests/performance` (`pnpm test:perf`).
 
 ### 7.4 Privacidade e segurança
 
-- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic; Focus e LocalStore têm testes de privacidade.
+- Varredura dos três arquivos do store e dos logs por PAT, título, descrição, critério e header Basic; Focus, LocalStore, Logger e Secret Store têm testes de privacidade.
+- A denylist e o `registerSecret` são a última barreira; os testes cobrem PAT em campo inocente, header Basic/Bearer, título, descrição, critério, corpo e stack.
 - Superfície `window.awa` e CSP de produção já cobertas em `tests/security`.
 - Papéis IPC entram na fase 2: Bar não chama Settings e vice-versa.
-- Nenhum `console.log` de payload em produção.
+- Nenhum `console.log` de payload em produção; o Logger escreve JSONL local e o file sink usa `stderr` apenas para falhas.
 
 ## 8. CI
 
@@ -311,8 +315,8 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 |---|---|
 | Instalação | `pnpm install --frozen-lockfile` |
 | Verificação | `pnpm verify` (typecheck + lint + test) |
-| Cobertura | `pnpm test:coverage` (90/85 em focus e persistence) |
-| Performance | `pnpm test:perf` (10 mil sessões; load/append/checkpoint p95) |
+| Cobertura | `pnpm test:coverage` (90/85 em focus, persistence, logging e secrets) |
+| Performance | `pnpm test:perf` (10 mil sessões e 10 mil logs; load/append/checkpoint/enqueue/flush) |
 | Build | `pnpm build` |
 | Package | `pnpm package` + `pnpm verify:package` + smoke manual do instalador |
 | Segredo | `pnpm secret:smoke` e `pnpm secret:smoke:packaged` no Windows |
@@ -329,10 +333,11 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 | 2 | Test harness + CI | `test: add harness, fixtures and CI` |
 | 3 | Segurança de build/package + smoke do keyring | `chore: add packaging and secret smoke checks` |
 | 4 | Fase 1 do LLD (Focus + Persistence) | commits por módulo |
+| 5 | Fase 2 do LLD (Secret Store + Logger; Gateway e IPC na sequência) | commits por módulo |
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 (Focus + Persistence) implementada, testada e ligada ao bootstrap; fase 2 é a próxima.
+**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 (Focus + Persistence) concluída; fase 2 em andamento — Secret Store e Logger implementados, testados e ligados ao bootstrap; Gateway e IPC Bridge são os próximos.
 
 ## 13. Riscos e pendências
 

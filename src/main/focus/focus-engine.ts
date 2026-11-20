@@ -738,7 +738,7 @@ export class FocusEngine {
 
       this.publishSnapshot();
       this.handleCommitAttempt({ outcome, timedOut: false }, 'scope-change');
-      this.deps.logger.info('focus.scopeChange.cleared', {
+      this.deps.logger.info('focus.scope_change.cleared', {
         endedSessionId: record?.id ?? null,
         durationMs: record?.durationMs ?? 0,
         persisted: outcome.persisted,
@@ -761,7 +761,7 @@ export class FocusEngine {
     }
     this.publishSnapshot();
     this.handleCommitAttempt({ outcome, timedOut: false }, 'scope-change');
-    this.deps.logger.warn('focus.scopeChange.reverted', {
+    this.deps.logger.warn('focus.scope_change.reverted', {
       workItemId: previousFocus.workItemId,
       code: outcome.warning?.code ?? 'STORE_WRITE_FAILED',
     });

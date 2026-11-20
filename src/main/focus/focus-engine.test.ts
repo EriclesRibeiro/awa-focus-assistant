@@ -759,7 +759,7 @@ describe('FocusEngine', () => {
 
       expect(result.cleared).toBe(false);
       const reverted = harness.logger.records.find(
-        (entry) => entry.event === 'focus.scopeChange.reverted',
+        (entry) => entry.event === 'focus.scope_change.reverted',
       );
       expect(reverted?.fields.code).toBe('STORE_WRITE_FAILED');
     });

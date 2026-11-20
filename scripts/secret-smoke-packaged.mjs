@@ -31,7 +31,7 @@ try {
     throw new Error(`exit code inesperado: ${String(run.status)}`);
   }
 
-  console.log(`secret:smoke:packaged OK — ${result.service}/${result.account}`);
+  console.log(`secret:smoke:packaged OK — ${result.service}/${result.target}`);
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`secret:smoke:packaged FAILED — ${message}`);

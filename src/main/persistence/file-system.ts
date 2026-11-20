@@ -1,4 +1,7 @@
 import { mkdir, open, readFile, readdir, rename, stat, unlink } from 'node:fs/promises';
+import { isNodeErrorCode } from '../node-errors';
+
+export { isNodeErrorCode };
 
 export interface FileHandle {
   write(buffer: Buffer): Promise<void>;
@@ -69,13 +72,4 @@ export class NodeFileSystem implements FileSystemPort {
       throw error;
     }
   }
-}
-
-export function isNodeErrorCode(error: unknown, code: string): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'code' in error &&
-    (error as { code?: unknown }).code === code
-  );
 }

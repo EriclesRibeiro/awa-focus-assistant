@@ -17,6 +17,8 @@ export default defineConfig({
       include: [
         'src/main/focus/**/*.ts',
         'src/main/persistence/**/*.ts',
+        'src/main/logging/**/*.ts',
+        'src/main/secrets/**/*.ts',
         'src/main/ipc/**/*.ts',
         'src/preload/api.ts',
         'src/shared/security/**/*.ts',
@@ -41,6 +43,18 @@ export default defineConfig({
           statements: 90,
         },
         'src/main/persistence/**': {
+          lines: 90,
+          branches: 85,
+          functions: 90,
+          statements: 90,
+        },
+        'src/main/logging/**': {
+          lines: 90,
+          branches: 85,
+          functions: 90,
+          statements: 90,
+        },
+        'src/main/secrets/**': {
           lines: 90,
           branches: 85,
           functions: 90,
