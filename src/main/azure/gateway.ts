@@ -65,6 +65,7 @@ export class AzureDevOpsGateway {
   private readonly transitions: TransitionService;
   private readonly refresh: RefreshCoordinator;
   private readonly urlOptions: AdoUrlOptions;
+  private stateListener: (() => void) | null = null;
 
   constructor(private readonly options: AzureDevOpsGatewayOptions) {
     this.urlOptions = {
@@ -112,6 +113,7 @@ export class AzureDevOpsGateway {
       logger: options.logger,
       clock: options.clock,
       queueMax: options.ado.transitionQueueMax,
+      onChange: () => this.notifyState(),
     });
     this.refresh = new RefreshCoordinator({
       connection: this.connection,
@@ -184,6 +186,7 @@ export class AzureDevOpsGateway {
       durationMs: this.options.clock.nowMonoMs() - startedAt,
       commandId,
     });
+    this.notifyState();
 
     return {
       connected: true,
@@ -255,6 +258,7 @@ export class AzureDevOpsGateway {
       durationMs: this.options.clock.nowMonoMs() - startedAt,
       commandId,
     });
+    this.notifyState();
 
     return {
       connected: true,
@@ -272,6 +276,7 @@ export class AzureDevOpsGateway {
       this.connection.mark('missing-secret', 'ADO_MISSING_SECRET');
       this.options.logger.warn('ado.auth.missingSecret', { scopeKey: scope.scopeKey });
       this.loadCache();
+      this.notifyState();
       return;
     }
 
@@ -279,12 +284,14 @@ export class AzureDevOpsGateway {
       this.connection.mark('missing-secret', 'ADO_MISSING_SECRET');
       this.options.logger.warn('ado.auth.missingSecret', { scopeKey: scope.scopeKey });
       this.loadCache();
+      this.notifyState();
       return;
     }
 
     this.connection.activate(scope, pat);
     this.loadCache();
     this.transitions.reloadPending();
+    this.notifyState();
     void this.refresh.refresh('startup').catch(() => undefined);
   }
 
@@ -293,10 +300,15 @@ export class AzureDevOpsGateway {
     this.workItems.load([], null);
     await this.clearPending();
     this.transitions.reloadPending();
+    this.notifyState();
   }
 
   hasPat(): boolean {
     return this.connection.hasPat();
+  }
+
+  setStateListener(listener: () => void): void {
+    this.stateListener = listener;
   }
 
   getConnection() {
@@ -345,6 +357,7 @@ export class AzureDevOpsGateway {
   async shutdown(): Promise<void> {
     await Promise.all([this.transitions.shutdown(), this.refresh.shutdown()]);
     this.connection.deactivate();
+    this.notifyState();
   }
 
   private async validateConnection(scope: PersistedScope, pat: string): Promise<void> {
@@ -511,6 +524,7 @@ export class AzureDevOpsGateway {
       durationMs: this.options.clock.nowMonoMs() - startedAt,
       statesCalls: types.length,
     });
+    this.notifyState();
 
     return {
       source: 'network',
@@ -544,6 +558,7 @@ export class AzureDevOpsGateway {
             ? 'reconnect'
             : 'retry';
 
+    this.notifyState();
     return cacheRefreshResult(this.getCache(), warningForError(adoError, action));
   }
 
@@ -555,9 +570,11 @@ export class AzureDevOpsGateway {
     if (error.code === 'ADO_UNAUTHORIZED') {
       this.connection.mark('expired', error.code);
       this.options.logger.warn('ado.auth.expired', { scopeKey });
+      this.notifyState();
     } else if (error.code === 'ADO_FORBIDDEN') {
       this.connection.mark('forbidden', error.code);
       this.options.logger.warn('ado.auth.forbidden', { scopeKey });
+      this.notifyState();
     }
   }
 
@@ -619,6 +636,14 @@ export class AzureDevOpsGateway {
       return (error as { code: string }).code;
     }
     return 'ERROR';
+  }
+
+  private notifyState(): void {
+    try {
+      this.stateListener?.();
+    } catch {
+      // A publicação de estado nunca derruba uma operação de domínio.
+    }
   }
 }
 

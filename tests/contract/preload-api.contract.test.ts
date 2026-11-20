@@ -1,23 +1,22 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createAwaApi } from '../../src/preload/api';
+import { describe, expect, it } from 'vitest';
+import { CHANNEL_NAMES } from '@main/ipc/channels';
+import { PRELOAD_CHANNELS, PRELOAD_EVENTS } from '../../src/preload/api';
 
 describe('preload API contract', () => {
-  it('maps getInfo to app:getInfo', async () => {
-    const invoke = vi.fn().mockResolvedValue({ version: '1.2.3', platform: 'win32' });
-    const api = createAwaApi({ invoke });
+  it('maps every main invoke channel exactly once', () => {
+    const preloadChannels = Object.values(PRELOAD_CHANNELS);
 
-    await expect(api.app.getInfo()).resolves.toEqual({
-      version: '1.2.3',
-      platform: 'win32',
-    });
-    expect(invoke).toHaveBeenCalledWith('app:getInfo');
+    expect([...preloadChannels].sort()).toEqual([...CHANNEL_NAMES].sort());
+    expect(new Set(preloadChannels).size).toBe(CHANNEL_NAMES.length);
   });
 
-  it('maps openSettings to app:openSettings', async () => {
-    const invoke = vi.fn().mockResolvedValue(undefined);
-    const api = createAwaApi({ invoke });
-
-    await api.app.openSettings();
-    expect(invoke).toHaveBeenCalledWith('app:openSettings');
+  it('uses the five main-to-renderer event channels', () => {
+    expect(Object.values(PRELOAD_EVENTS).sort()).toEqual([
+      'bar:state',
+      'focus:snapshot',
+      'focus:tick',
+      'focus:warning',
+      'settings:state',
+    ]);
   });
 });

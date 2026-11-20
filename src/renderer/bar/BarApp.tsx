@@ -10,9 +10,14 @@ export function BarApp() {
 
     void window.awa.app
       .getInfo()
-      .then((value) => {
-        if (!cancelled) {
-          setInfo(value);
+      .then((result) => {
+        if (cancelled) {
+          return;
+        }
+        if (result.ok) {
+          setInfo(result.value);
+        } else {
+          setError(result.error.message);
         }
       })
       .catch(() => {
@@ -39,7 +44,7 @@ export function BarApp() {
         type="button"
         className="bar__button"
         onClick={() => {
-          void window.awa.app.openSettings();
+          void window.awa.bar.openSettings();
         }}
       >
         Abrir Settings

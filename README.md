@@ -21,4 +21,4 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 - LLD das fases 1–3 concluído; design V1 aprovado.
 - Harness etapas 1–3 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS), test harness com CI e packaging com keyring/ícones.
 - Fase 1 do LLD concluída: **Focus & Timer + Persistence** implementados, testados e ligados ao bootstrap.
-- Fase 2 em andamento: **Secret Store, Logger e Gateway** implementados e ligados ao bootstrap; o IPC Bridge é o próximo.
+- Fase 2 concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap; o próximo passo é a fase 3 (Window & Shortcut + UI).

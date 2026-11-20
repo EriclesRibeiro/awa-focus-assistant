@@ -10,9 +10,14 @@ export function SettingsApp() {
 
     void window.awa.app
       .getInfo()
-      .then((value) => {
-        if (!cancelled) {
-          setInfo(value);
+      .then((result) => {
+        if (cancelled) {
+          return;
+        }
+        if (result.ok) {
+          setInfo(result.value);
+        } else {
+          setError(result.error.message);
         }
       })
       .catch(() => {

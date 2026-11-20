@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, powerMonitor, screen } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, powerMonitor, screen, session, shell } from 'electron';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Disposable } from '@shared/domain/focus';
@@ -10,7 +10,8 @@ import { NodeTimerPort } from './bootstrap/node-timer-port';
 import { SystemClock } from './bootstrap/system-clock';
 import { runSecretSmoke } from './diagnostics/secret-smoke';
 import { FocusEngine } from './focus/focus-engine';
-import { registerIpcHandlers } from './ipc/register';
+import { createIpcBridge, type IpcBridge } from './ipc/create-ipc-bridge';
+import { applySessionSecurity, installAppSecurity } from './ipc/electron-security';
 import type { AwaLogger } from './logging/logger';
 import { NodeFileSystem } from './persistence/file-system';
 import { LocalStore } from './persistence/local-store';
@@ -32,7 +33,8 @@ interface AppServices {
   engine: FocusEngine;
   secretStore: SecretStore;
   gateway: AzureDevOpsGateway;
-  focusSubscription: Disposable;
+  ipcBridge: IpcBridge;
+  focusSubscriptions: Disposable[];
 }
 
 let barWindow: BrowserWindow | null = null;
@@ -43,7 +45,7 @@ let shuttingDown = false;
 
 function rendererDevUrl(page: 'bar' | 'settings'): string | null {
   const base = process.env['ELECTRON_RENDERER_URL'];
-  return base ? `${base}/${page}.html` : null;
+  return base ? `${base.replace(/\/$/, '')}/${page}.html` : null;
 }
 
 function loadRenderer(window: BrowserWindow, page: 'bar' | 'settings'): void {
@@ -97,7 +99,16 @@ function createBarWindow(): BrowserWindow {
   window.once('ready-to-show', () => {
     window.show();
   });
+  const webContentsId = window.webContents.id;
+  if (services?.ipcBridge) {
+    services.ipcBridge.registerWindow(
+      window.webContents,
+      'bar',
+      String(screen.getPrimaryDisplay().id),
+    );
+  }
   window.on('closed', () => {
+    services?.ipcBridge.unregisterWindow(webContentsId);
     barWindow = null;
   });
   loadRenderer(window, 'bar');
@@ -127,23 +138,17 @@ function createSettingsWindow(): BrowserWindow {
   window.once('ready-to-show', () => {
     window.show();
   });
+  const webContentsId = window.webContents.id;
+  if (services?.ipcBridge) {
+    services.ipcBridge.registerWindow(window.webContents, 'settings', null);
+  }
   window.on('closed', () => {
+    services?.ipcBridge.unregisterWindow(webContentsId);
     settingsWindow = null;
   });
   loadRenderer(window, 'settings');
   settingsWindow = window;
   return window;
-}
-
-function installNavigationGuards(): void {
-  app.on('web-contents-created', (_event, contents) => {
-    contents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    contents.on('will-navigate', (event, url) => {
-      if (url !== contents.getURL()) {
-        event.preventDefault();
-      }
-    });
-  });
 }
 
 function focusBar(): void {
@@ -203,9 +208,43 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     env: process.env,
     appVersion: app.getVersion(),
   });
-  const focusSubscription = engine.on('sessionStarted', (event) => {
-    gateway.onFocusStarted(event);
+  const ipcBridge = createIpcBridge({
+    ipcMain,
+    focus: engine,
+    gateway,
+    store,
+    secret: { deletePat: (scope) => secretStore.deletePat(scope) },
+    logger,
+    clock,
+    env: process.env,
+    devRendererUrl: process.env['ELECTRON_RENDERER_URL'] ?? null,
+    openSettings: () => {
+      createSettingsWindow();
+    },
+    openExternal: async (url) => {
+      await shell.openExternal(url);
+    },
+    getVersion: () => app.getVersion(),
+    getPlatform: () => process.platform,
+    // O Window Manager da fase 3 conecta o resize; a IPC já notifica a expansão.
+    onExpanded: () => undefined,
   });
+
+  const focusSubscriptions: Disposable[] = [
+    engine.on('sessionStarted', (event) => {
+      gateway.onFocusStarted(event);
+    }),
+    engine.on('snapshot', (snapshot) => {
+      ipcBridge.publishSnapshot(snapshot);
+    }),
+    engine.on('tick', (tick) => {
+      ipcBridge.publishTick(tick);
+    }),
+    engine.on('warning', (warning) => {
+      ipcBridge.publishWarning(warning);
+    }),
+  ];
+  ipcBridge.pushWarnings(loaded.warnings);
 
   const scope = store.getScope();
   if (scope) {
@@ -230,7 +269,8 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     engine,
     secretStore,
     gateway,
-    focusSubscription,
+    ipcBridge,
+    focusSubscriptions,
   };
 }
 
@@ -242,9 +282,17 @@ async function shutdownAndQuit(): Promise<void> {
   const current = services;
 
   try {
-    current?.focusSubscription.dispose();
+    for (const subscription of current?.focusSubscriptions ?? []) {
+      subscription.dispose();
+    }
   } catch (error) {
     appLogger?.error('focus.subscription.dispose.failed', { error: errorMessage(error) });
+  }
+
+  try {
+    current?.ipcBridge.shutdown();
+  } catch (error) {
+    appLogger?.error('ipc.shutdown.failed', { error: errorMessage(error) });
   }
 
   try {
@@ -302,7 +350,8 @@ function startApp(): void {
     .then(async () => {
       app.setAppUserModelId(APP_ID);
       Menu.setApplicationMenu(null);
-      installNavigationGuards();
+      installAppSecurity(app);
+      applySessionSecurity(session.fromPartition(UI_PARTITION));
 
       try {
         services = await initializeServices(logger, clock);
@@ -310,13 +359,6 @@ function startApp(): void {
         logger.error('focus.bootstrap.failed', { error: errorMessage(error) });
       }
 
-      registerIpcHandlers(ipcMain, {
-        getVersion: () => app.getVersion(),
-        getPlatform: () => process.platform,
-        openSettings: () => {
-          createSettingsWindow();
-        },
-      });
       barWindow = createBarWindow();
     })
     .catch((error: unknown) => {

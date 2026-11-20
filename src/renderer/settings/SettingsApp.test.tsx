@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AppInfo } from '@shared/contracts/app';
+import type { IpcResult } from '@shared/contracts/ipc';
 import { createFakeAwa } from '../../../tests/helpers/fake-awa';
 import { SettingsApp } from './SettingsApp';
 
@@ -22,7 +23,7 @@ describe('SettingsApp', () => {
 
   it('shows an error when app info fails', async () => {
     const fake = createFakeAwa(
-      vi.fn<() => Promise<AppInfo>>().mockRejectedValue(new Error('boom')),
+      vi.fn<() => Promise<IpcResult<AppInfo>>>().mockRejectedValue(new Error('boom')),
     );
     window.awa = fake.api;
 

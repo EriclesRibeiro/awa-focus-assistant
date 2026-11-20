@@ -30,6 +30,7 @@ export interface TransitionServiceOptions {
   logger: Logger;
   clock: Clock;
   queueMax: number;
+  onChange?: () => void;
 }
 
 export class TransitionService {
@@ -171,6 +172,7 @@ export class TransitionService {
         });
       } finally {
         this.inFlightIds.delete(job.workItemId);
+        this.options.onChange?.();
       }
     }
   }
@@ -463,5 +465,6 @@ export class TransitionService {
         code: 'STORE_WRITE_FAILED',
       });
     }
+    this.options.onChange?.();
   }
 }
