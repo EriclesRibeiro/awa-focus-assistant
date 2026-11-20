@@ -61,6 +61,7 @@ function createDeps(): ChannelDeps {
     getVersion: vi.fn(() => '0.1.0'),
     getPlatform: vi.fn(() => 'win32'),
     onExpanded: vi.fn(),
+    onShortcutChange: vi.fn().mockResolvedValue(undefined),
     logger: new RecordingLogger(),
   };
 }

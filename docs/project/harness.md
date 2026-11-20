@@ -1,6 +1,6 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** em execução — harness etapas 1–3 concluídas; fase 1 concluída; fase 2 concluída (Secret Store, Logger, Gateway e IPC Bridge)
+> **Status:** em execução - harness etapas 1-3 concluídas; fase 1 concluída; fase 2 concluída (Secret Store, Logger, Gateway e IPC Bridge); fase 3 em andamento (Window & Shortcut Manager concluído)
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
@@ -69,6 +69,7 @@ O harness cobre cinco camadas:
 │   │   ├── logging/            # Logger JSONL, redactor, fila e file sink
 │   │   ├── diagnostics/        # smoke do keyring empacotado
 │   │   ├── ipc/                # router, canais, sender, rate limit, snapshot, eventos
+│   │   ├── windows/            # manager, barras, Settings, atalho, bandeja, lifecycle
 │   │   └── index.ts
 │   ├── preload/
 │   │   ├── api.ts              # API tipada de bar/settings/app
@@ -103,7 +104,7 @@ O harness cobre cinco camadas:
 └── .gitignore
 ```
 
-A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap` e `src/shared/domain`; a fase 2 adiciona `src/main/secrets`, `src/main/logging`, `src/main/azure`, `src/main/ipc`, a API tipada do preload e os contratos compartilhados. `src/main/index.ts` compõe o store, o motor, o Logger, o cofre, o Gateway e o IPC. As pastas `windows` e `tray` nascem com a fase 3.
+A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap` e `src/shared/domain`; a fase 2 adiciona `src/main/secrets`, `src/main/logging`, `src/main/azure`, `src/main/ipc`, a API tipada do preload e os contratos compartilhados; a fase 3 adiciona `src/main/windows` e `src/shared/domain/window.ts`. `src/main/index.ts` compõe o store, o motor, o Logger, o cofre, o Gateway, o IPC e o Window Manager.
 
 `.opencode/` contém comandos e skills locais de agente; não entra no bundle do app.
 
@@ -117,7 +118,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm format` / `format:check` | Prettier em `src`, `tests` e configs da raiz | `format:check` no CI | Implementado |
 | `pnpm test` | Vitest (projetos node e jsdom) | CI | Implementado |
 | `pnpm test:watch` | Vitest em watch | Local | Implementado |
-| `pnpm test:coverage` | Cobertura V8 com 90/85 em focus, persistence, logging, secrets e azure; 90/80 em IPC/preload | CI | Implementado |
+| `pnpm test:coverage` | Cobertura V8 com 90/85 em focus, persistence, logging, secrets, azure e windows; 90/80 em IPC/preload | CI | Implementado |
 | `pnpm test:contract` | Contratos de borda: IPC, preload, FocusStorePort e canais | CI | Implementado |
 | `pnpm test:security` | Superfície do preload e CSP | CI | Implementado |
 | `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Parcial (fase 1) |
@@ -235,7 +236,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
 
 ### 7.1 Helpers e fakes
 
-`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem`, `InMemoryKeyring`, `FaultyKeyring`, `MemoryLogSink`, `FaultyLogFileSystem`, `FakeHttpClient`, os fakes de portas do Gateway, o harness de IPC (fake `ipcMain` e `WebContentsPort`) e o harness de diretório temporário estão implementados; os demais fakes entram com a UI.
+`FakeAwa`, `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore`, `RecordingLogger`, `FaultyFileSystem`, `InMemoryKeyring`, `FaultyKeyring`, `MemoryLogSink`, `FaultyLogFileSystem`, `FakeHttpClient`, os fakes de portas do Gateway, o harness de IPC (fake `ipcMain` e `WebContentsPort`), o harness do Window Manager (`FakeWindowFactory`, `FakeScreen`, `FakeShortcut`, `FakeTray`, `FakeWindowRegistry`) e o harness de diretório temporário estão implementados; os demais fakes entram com a UI.
 
 | Fake/helper | Uso |
 |---|---|
@@ -319,7 +320,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 |---|---|
 | Instalação | `pnpm install --frozen-lockfile` |
 | Verificação | `pnpm verify` (typecheck + lint + test) |
-| Cobertura | `pnpm test:coverage` (90/85 em focus, persistence, logging, secrets e azure; 90/80 em IPC/preload) |
+| Cobertura | `pnpm test:coverage` (90/85 em focus, persistence, logging, secrets, azure e windows; 90/80 em IPC/preload) |
 | Performance | `pnpm test:perf` (10 mil sessões/logs e 500 itens no fake) |
 | Build | `pnpm build` |
 | Package | `pnpm package` + `pnpm verify:package` + smoke manual do instalador |
@@ -341,7 +342,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–3 concluídas; fase 1 concluída; fase 2 concluída — Secret Store, Logger, Gateway e IPC Bridge implementados, testados e ligados ao bootstrap; a fase 3 (Window & Shortcut + UI) é a próxima.
+**Status em 2026-11-20:** etapas 0-3 concluídas; fase 1 concluída; fase 2 concluída - Secret Store, Logger, Gateway e IPC Bridge implementados, testados e ligados ao bootstrap; fase 3 em andamento - Window & Shortcut Manager implementado e integrado ao bootstrap; a Bar UI/Settings UI é a próxima.
 
 ## 13. Riscos e pendências
 

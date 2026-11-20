@@ -6,6 +6,7 @@ export interface WindowEntry {
   role: WindowRole;
   displayId: string | null;
   alive: boolean;
+  visible: boolean;
   sender: WebContentsPort;
 }
 
@@ -18,6 +19,7 @@ export class WindowRegistry {
       role,
       displayId,
       alive: true,
+      visible: false,
       sender,
     };
     this.windows.set(sender.id, entry);
@@ -34,6 +36,14 @@ export class WindowRegistry {
     const entry = this.windows.get(webContentsId);
     if (entry) {
       entry.alive = false;
+      entry.visible = false;
+    }
+  }
+
+  setVisible(webContentsId: number, visible: boolean): void {
+    const entry = this.windows.get(webContentsId);
+    if (entry) {
+      entry.visible = visible;
     }
   }
 
@@ -47,6 +57,10 @@ export class WindowRegistry {
 
   bars(): WindowEntry[] {
     return [...this.windows.values()].filter((entry) => entry.alive && entry.role === 'bar');
+  }
+
+  visibleBars(): WindowEntry[] {
+    return this.bars().filter((entry) => entry.visible);
   }
 
   settings(): WindowEntry | null {

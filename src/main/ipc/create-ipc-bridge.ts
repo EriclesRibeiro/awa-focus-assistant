@@ -46,11 +46,13 @@ export interface CreateIpcBridgeOptions {
   getVersion: () => string;
   getPlatform: () => string;
   onExpanded?: (displayId: string | null, expanded: boolean) => void;
+  onShortcutChange?: (accelerator: string | null) => Promise<void>;
 }
 
 export interface IpcBridge {
   registerWindow(sender: WebContentsPort, role: WindowRole, displayId: string | null): void;
   unregisterWindow(webContentsId: number): void;
+  setWindowVisible(webContentsId: number, visible: boolean): void;
   publishSnapshot(snapshot: FocusSnapshot): void;
   publishTick(tick: FocusTick): void;
   publishWarning(warning: FocusWarning): void;
@@ -100,6 +102,7 @@ export function createIpcBridge(options: CreateIpcBridgeOptions): IpcBridge {
     getVersion: options.getVersion,
     getPlatform: options.getPlatform,
     onExpanded: options.onExpanded ?? (() => undefined),
+    onShortcutChange: options.onShortcutChange ?? (() => Promise.resolve()),
     logger,
   };
   const definitions = createChannelDefinitions(deps, {
@@ -140,6 +143,9 @@ export function createIpcBridge(options: CreateIpcBridgeOptions): IpcBridge {
       if (entry) {
         logger.debug('ipc.window.destroyed', { role: entry.role });
       }
+    },
+    setWindowVisible(webContentsId, visible) {
+      registry.setVisible(webContentsId, visible);
     },
     publishSnapshot(snapshot) {
       publisher.publishSnapshot(snapshot);

@@ -1,0 +1,67 @@
+import type { BarLayoutConfig } from './display-layout';
+import { DEFAULT_SHORTCUT } from './shortcut-manager';
+
+export interface WindowConfigPaths {
+  preloadPath: string;
+  rendererDir: string;
+  devRendererUrl: string | null;
+  trayIconPath: string;
+  partition: string;
+}
+
+export interface WindowConfig {
+  layout: BarLayoutConfig;
+  alwaysOnTopLevel: string;
+  defaultShortcut: string;
+  settingsWidth: number;
+  settingsHeight: number;
+  displayDebounceMs: number;
+  startupShowTimeoutMs: number;
+  shutdownTimeoutMs: number;
+  trayIconPath: string;
+  preloadPath: string;
+  rendererDir: string;
+  devRendererUrl: string | null;
+  partition: string;
+}
+
+export function resolveWindowConfig(
+  env: NodeJS.ProcessEnv,
+  paths: WindowConfigPaths,
+): WindowConfig {
+  return {
+    layout: {
+      width: readInt(env, 'AWA_BAR_WIDTH_DIP', 460, 100),
+      compactHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 56, 24),
+      expandedHeight: readInt(env, 'AWA_BAR_EXPANDED_HEIGHT_DIP', 584, 100),
+      minExpandedHeight: readInt(env, 'AWA_BAR_MIN_EXPANDED_HEIGHT_DIP', 264, 56),
+      topOffset: readInt(env, 'AWA_BAR_TOP_OFFSET_DIP', 20, 0),
+    },
+    alwaysOnTopLevel: readString(env, 'AWA_BAR_ALWAYS_ON_TOP_LEVEL', 'screen-saver'),
+    defaultShortcut: readString(env, 'AWA_DEFAULT_SHORTCUT', DEFAULT_SHORTCUT),
+    settingsWidth: readInt(env, 'AWA_SETTINGS_WIDTH', 520, 100),
+    settingsHeight: readInt(env, 'AWA_SETTINGS_HEIGHT', 600, 100),
+    displayDebounceMs: readInt(env, 'AWA_DISPLAY_DEBOUNCE_MS', 250, 0),
+    startupShowTimeoutMs: readInt(env, 'AWA_STARTUP_SHOW_TIMEOUT_MS', 3000, 0),
+    shutdownTimeoutMs: readInt(env, 'AWA_SHUTDOWN_TIMEOUT_MS', 2000, 100),
+    trayIconPath: readString(env, 'AWA_TRAY_ICON', paths.trayIconPath),
+    preloadPath: paths.preloadPath,
+    rendererDir: paths.rendererDir,
+    devRendererUrl: paths.devRendererUrl,
+    partition: readString(env, 'AWA_UI_PARTITION', paths.partition),
+  };
+}
+
+function readString(env: NodeJS.ProcessEnv, key: string, fallback: string): string {
+  const value = env[key]?.trim();
+  return value ? value : fallback;
+}
+
+function readInt(env: NodeJS.ProcessEnv, key: string, fallback: number, min: number): number {
+  const raw = env[key]?.trim();
+  if (!raw) {
+    return fallback;
+  }
+  const parsed = Number(raw);
+  return Number.isSafeInteger(parsed) && parsed >= min ? parsed : fallback;
+}

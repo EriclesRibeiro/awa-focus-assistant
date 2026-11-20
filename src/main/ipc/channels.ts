@@ -85,6 +85,7 @@ export interface ChannelDeps {
   getVersion: () => string;
   getPlatform: () => string;
   onExpanded: (displayId: string | null, expanded: boolean) => void;
+  onShortcutChange: (accelerator: string | null) => Promise<void>;
   logger: Logger;
 }
 
@@ -308,12 +309,22 @@ export function createChannelDefinitions(
           globalShortcut?: string | null;
         };
         const current = deps.store.getConfig();
+        const nextShortcut =
+          input.globalShortcut === undefined ? current.globalShortcut : input.globalShortcut;
+        const shortcutChanged = nextShortcut !== current.globalShortcut;
+
+        if (shortcutChanged) {
+          await deps.onShortcutChange(nextShortcut);
+        }
+
         const outcome = await deps.store.saveConfig({
           automationEnabled: input.automationEnabled ?? current.automationEnabled,
-          globalShortcut:
-            input.globalShortcut === undefined ? current.globalShortcut : input.globalShortcut,
+          globalShortcut: nextShortcut,
         });
         if (!outcome.persisted) {
+          if (shortcutChanged) {
+            await deps.onShortcutChange(current.globalShortcut).catch(() => undefined);
+          }
           throw new IpcFailure(
             outcome.warning?.code ?? 'STORE_WRITE_FAILED',
             'Não foi possível salvar a configuração.',

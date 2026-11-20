@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { IpcResult } from '@shared/contracts/ipc';
 import type { AdoWarning, ConnectionView, WorkItemSummary } from '@shared/domain/ado';
 import type { FocusSnapshot, FocusWarning } from '@shared/domain/focus';
-import type { PersistedScope } from '@shared/domain/store';
+import type { CommitOutcome, PersistedConfig, PersistedScope } from '@shared/domain/store';
 import type { WebContentsPort } from '@main/ipc/transport';
 import { createIpcBridge, type IpcBridge } from '@main/ipc/create-ipc-bridge';
 import { FakeClock } from '../focus/helpers/fake-clock';
@@ -34,7 +34,11 @@ const SNAPSHOT: FocusSnapshot = {
   focus: null,
   updatedAtUtc: NOW,
 };
-const SAVED = { persisted: true, stateWritten: true, mode: 'read-write' as const };
+const SAVED: CommitOutcome = {
+  persisted: true,
+  stateWritten: true,
+  mode: 'read-write',
+};
 
 class FakeSender implements WebContentsPort {
   readonly sent: Array<{ channel: string; payload: unknown }> = [];
@@ -77,6 +81,7 @@ interface BridgeHarness {
   openSettings: ReturnType<typeof vi.fn>;
   openExternal: ReturnType<typeof vi.fn>;
   onExpanded: ReturnType<typeof vi.fn>;
+  onShortcutChange: ReturnType<typeof vi.fn>;
   logger: RecordingLogger;
   clock: FakeClock;
   stateListener: () => void;
@@ -138,9 +143,13 @@ function createFakeGateway() {
 }
 
 function createFakeStore() {
+  let config: PersistedConfig = {
+    automationEnabled: true,
+    globalShortcut: null,
+  };
   const store = {
     getScope: vi.fn<() => PersistedScope | null>(() => SCOPE),
-    getConfig: vi.fn(() => ({ automationEnabled: true, globalShortcut: null })),
+    getConfig: vi.fn(() => config),
     getPendingTransition: vi.fn(() => null),
     status: vi.fn(() => ({
       mode: 'read-write' as const,
@@ -148,7 +157,10 @@ function createFakeStore() {
       lastErrorCode: null,
       retryAtUtc: null,
     })),
-    saveConfig: vi.fn().mockResolvedValue(SAVED),
+    saveConfig: vi.fn((next: PersistedConfig) => {
+      config = next;
+      return Promise.resolve(SAVED);
+    }),
     changeProject: vi.fn().mockResolvedValue(SAVED),
   };
   return store;
@@ -172,7 +184,9 @@ function createFakeFocus() {
   };
 }
 
-function createHarness(options: { onExpanded?: boolean } = {}): BridgeHarness {
+function createHarness(
+  options: { onExpanded?: boolean; onShortcutChange?: boolean } = {},
+): BridgeHarness {
   const handlers = new Map<
     string,
     (event: Electron.IpcMainInvokeEvent, payload: unknown) => Promise<unknown>
@@ -192,6 +206,7 @@ function createHarness(options: { onExpanded?: boolean } = {}): BridgeHarness {
   const openSettings = vi.fn();
   const openExternal = vi.fn().mockResolvedValue(undefined);
   const onExpanded = vi.fn();
+  const onShortcutChange = vi.fn().mockResolvedValue(undefined);
   const logger = new RecordingLogger();
   const clock = new FakeClock();
 
@@ -210,6 +225,7 @@ function createHarness(options: { onExpanded?: boolean } = {}): BridgeHarness {
     getVersion: () => '0.1.0',
     getPlatform: () => 'win32',
     ...(options.onExpanded === false ? {} : { onExpanded }),
+    ...(options.onShortcutChange === false ? {} : { onShortcutChange }),
   });
 
   const bar = new FakeSender(1, 'bar');
@@ -243,6 +259,7 @@ function createHarness(options: { onExpanded?: boolean } = {}): BridgeHarness {
     openSettings,
     openExternal,
     onExpanded,
+    onShortcutChange,
     logger,
     clock,
     stateListener: stateListener ?? (() => undefined),
@@ -856,5 +873,68 @@ describe('IPC bridge', () => {
       ok: true,
       value: { expanded: true },
     });
+  });
+
+  it('changes the shortcut before saving and rolls back on store failure', async () => {
+    const harness = createHarness();
+
+    await expect(
+      harness.invoke(
+        'settings:save',
+        { globalShortcut: 'Ctrl+Shift+F2', commandId: 'cmd-shortcut' },
+        harness.settings,
+      ),
+    ).resolves.toMatchObject({ ok: true });
+
+    expect(harness.onShortcutChange).toHaveBeenCalledWith('Ctrl+Shift+F2');
+    expect(harness.store.saveConfig).toHaveBeenCalledWith({
+      automationEnabled: true,
+      globalShortcut: 'Ctrl+Shift+F2',
+    });
+
+    harness.store.saveConfig.mockResolvedValueOnce({
+      persisted: false,
+      stateWritten: false,
+      mode: 'read-write',
+      warning: {
+        code: 'STORE_WRITE_FAILED',
+        severity: 'error',
+        atUtc: NOW,
+      },
+    });
+
+    await expect(
+      harness.invoke(
+        'settings:save',
+        { globalShortcut: null, commandId: 'cmd-rollback' },
+        harness.settings,
+      ),
+    ).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'STORE_WRITE_FAILED' },
+    });
+
+    expect(harness.onShortcutChange).toHaveBeenLastCalledWith('Ctrl+Shift+F2');
+  });
+
+  it('maps a shortcut conflict and skips persistence', async () => {
+    const harness = createHarness();
+    harness.onShortcutChange.mockRejectedValueOnce(
+      Object.assign(new Error('conflict'), {
+        code: 'WINDOW_SHORTCUT_CONFLICT',
+      }),
+    );
+
+    await expect(
+      harness.invoke(
+        'settings:save',
+        { globalShortcut: 'Ctrl+Alt+X', commandId: 'cmd-conflict' },
+        harness.settings,
+      ),
+    ).resolves.toMatchObject({
+      ok: false,
+      error: { code: 'WINDOW_SHORTCUT_CONFLICT' },
+    });
+    expect(harness.store.saveConfig).not.toHaveBeenCalled();
   });
 });

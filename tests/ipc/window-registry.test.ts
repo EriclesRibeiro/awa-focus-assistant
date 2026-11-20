@@ -55,6 +55,24 @@ describe('WindowRegistry', () => {
     expect(registry.bars()).toEqual([]);
   });
 
+  it('tracks visibility for tick fan-out', () => {
+    const registry = new WindowRegistry();
+    registry.register(sender(1), 'bar', 'display-1');
+    registry.register(sender(2), 'bar', 'display-2');
+
+    expect(registry.visibleBars()).toEqual([]);
+
+    registry.setVisible(1, true);
+    registry.setVisible(2, true);
+    expect(registry.visibleBars().map((entry) => entry.webContentsId)).toEqual([1, 2]);
+
+    registry.setVisible(1, false);
+    expect(registry.visibleBars().map((entry) => entry.webContentsId)).toEqual([2]);
+
+    registry.markDestroyed(2);
+    expect(registry.visibleBars()).toEqual([]);
+  });
+
   it('replaces an entry when the same webContents registers again', () => {
     const registry = new WindowRegistry();
     const first = sender(1);

@@ -21,7 +21,12 @@ export class EventPublisher {
   }
 
   publishTick(tick: FocusTick): void {
-    this.publishBars('focus:tick', tick);
+    if (this.closed) {
+      return;
+    }
+    for (const entry of this.options.registry.visibleBars()) {
+      this.send(entry, 'focus:tick', tick);
+    }
   }
 
   publishWarning(warning: FocusWarning): void {
