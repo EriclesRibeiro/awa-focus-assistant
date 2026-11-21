@@ -154,6 +154,13 @@ export class WindowManager {
     if (!this.started || this.quitting) {
       return;
     }
+    const expandedId = this.expandedDisplayId;
+    if (expandedId) {
+      const expanded = this.bars.get(expandedId);
+      if (expanded && !expanded.isDestroyed) {
+        this.setExpanded(expandedId, false);
+      }
+    }
     const settings = this.ensureSettings();
     const display = this.resolveDisplay(displayId);
     const bounds = display

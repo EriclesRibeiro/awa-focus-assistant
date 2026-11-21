@@ -344,6 +344,19 @@ describe('WindowManager', () => {
     expect(harness.factory.settings).toHaveLength(2);
   });
 
+  it('collapses the expanded bar before opening Settings', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    harness.manager.setExpanded('1', true);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(584);
+
+    harness.manager.openSettings('1');
+
+    expect(harness.manager.barEntries()[0]?.expanded).toBe(false);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.settings[0]?.focused).toBe(true);
+  });
+
   it('positions Settings on the display that opened it', async () => {
     const second = display('2', {
       primary: false,

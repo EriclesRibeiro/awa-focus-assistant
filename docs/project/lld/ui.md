@@ -73,6 +73,7 @@ Este documento cobre os dois renderers React do AWA: a **Bar UI** (compacta e ex
 - **Tipografia do design:** Inter + JetBrains Mono; labels 11 px uppercase, meta 12 px, corpo 14 px e timer mono 14 px.
 - **Cores do design:** `#080B0F` page (fallback/estados internos), `#0F141A` surface, `#141B23` raised, `#7CC7FF` accent; success `#6FD3A2`, warning `#F2C36B`, danger `#FF8E8E`.
 - **Fundos das janelas:** barra e Settings são transparentes; o conteúdo visível é o card com `--color-surface`, borda `#222D39` e sombra. Não há retângulo `#080B0F` atrás da janela.
+- **Scrollbars:** 6 px, thumb `--color-border-strong`, track transparente e 4 px de respiro entre conteúdo e barra.
 - **Posição do Settings:** centralizado abaixo da barra do display que o abriu, com 8 DIP de gap e clamp na `workArea`.
 - **Composição da barra:** settings + chevron na compacta; abas Tasks/Detalhes no painel; não há botão de lista separado.
 
@@ -520,6 +521,8 @@ sequenceDiagram
 - A UI não inventa mensagens com título; usa `WarningView.message`.
 - Ação `renew-pat`/`open-settings` abre Settings; a renovação acontece lá.
 - A ação `retry` de conexão chama refresh; a de transição chama retry.
+- Avisos de status de conexão só aparecem quando o status atual corresponde (`ADO_NOT_CONNECTED` em `disconnected`, `ADO_OFFLINE` em `offline`, auth em `expired`/`forbidden`/`missing-secret`); avisos antigos são suprimidos após conectar.
+- Ao abrir Settings por uma ação de aviso, o painel expandido é recolhido antes; Settings recebe foco e fica em primeiro plano.
 - Na Settings, os avisos são informativos: renovação/reconexão/tokens são ações disponíveis; o retry de transição/refresh fica na barra.
 
 ### 8.6 Settings: conexão

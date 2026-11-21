@@ -98,6 +98,7 @@
 .content {
   flex: 1;
   min-height: 0;
+  padding-right: 4px;
   margin-top: 16px;
   overflow-y: auto;
   scrollbar-color: var(--color-border-strong) transparent;

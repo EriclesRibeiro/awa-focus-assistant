@@ -229,6 +229,7 @@
   flex-direction: column;
   gap: 8px;
   max-height: 128px;
+  padding-right: 2px;
   margin-top: 12px;
   overflow-y: auto;
 }
@@ -301,6 +302,7 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  padding-right: 4px;
   margin-top: 12px;
   overflow-y: auto;
   scrollbar-color: var(--color-border-strong) transparent;

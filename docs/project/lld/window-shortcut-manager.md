@@ -661,6 +661,7 @@ sequenceDiagram
 ```
 
 - O Settings abre centralizado abaixo da barra do display de origem, com `SETTINGS_GAP_DIP` (8) e clamp na `workArea`.
+- Se houver painel expandido, ele é recolhido antes de abrir/focar Settings; a janela de Settings recebe foco e fica em primeiro plano.
 
 ### 8.7 Segunda instância
 
