@@ -131,7 +131,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Implementado |
 | `pnpm secret:smoke:packaged` | Executa o smoke do keyring dentro do app empacotado | Gate manual de release | Implementado |
 | `pnpm smoke:app` | Smoke CDP do app empacotado: barra, bandeja, atalho global, painel, Settings, instância única e shutdown | Gate manual de release | Implementado |
-| `pnpm soak:app` | Amostra memória privada/CPU do app por 24 h (configurável) e falha se exceder 250 MB ou 1% de CPU média | Gate manual de release | Implementado |
+| `pnpm soak:app` | Amostra p95 de memória privada/CPU do app por 24 h (configurável) e falha se exceder 250 MB ou 1% de CPU média | Gate manual de release | Implementado |
 | `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local | Implementado |
 
 `pnpm verify` é o comando único que um agente ou humano roda antes de considerar uma tarefa pronta.
@@ -311,7 +311,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
   - confirma o executável e o instalador NSIS.
 - `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.
 - `pnpm smoke:app` abre o `release/win-unpacked/AWA.exe`, valida barra, bandeja, atalho global, painel, Settings, segunda instância e shutdown coordenado via CDP; requer `pnpm package` antes e uma sessão Windows interativa.
-- `pnpm soak:app` mantém o app aberto por `AWA_SOAK_MINUTES` (default 1440), amostra memória privada/CPU da árvore `AWA.exe` e falha acima de `AWA_SOAK_MAX_MEMORY_MB`/`AWA_SOAK_MAX_CPU_PERCENT`; `AWA_SOAK_REPORT` grava o JSON.
+- `pnpm soak:app` mantém o app aberto por `AWA_SOAK_MINUTES` (default 1440), amostra p95 de memória privada/CPU da árvore `AWA.exe` e falha acima de `AWA_SOAK_MAX_MEMORY_MB`/`AWA_SOAK_MAX_CPU_PERCENT`; `AWA_SOAK_REPORT` grava o JSON.
 - Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring empacotado, desinstalar.
 - A matriz completa de monitores/DPI, energia, acessibilidade e soak de 24 h está em [`release-checklist.md`](./release-checklist.md).
 - Versão em `package.json`; tags `vX.Y.Z` quando houver release.

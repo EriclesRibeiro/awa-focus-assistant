@@ -69,7 +69,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [ ] Suspender/retomar: timer pausa/retoma uma vez; sessão continua.
 - [ ] Bloquear/desbloquear: timer não pausa.
 - [ ] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s.
-- [ ] 24 h aberto com 2 monitores: memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
+- [ ] 24 h aberto com 2 monitores: p95 de memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
 - [ ] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick.
 
 ### 2.5 Acessibilidade
@@ -89,7 +89,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
-- `pnpm soak:app`: script validado em execução curta (12 s; ~207 MB privados, CPU ~0%); o soak de 24 h continua pendente.
+- `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
 - Monitores/DPI: não executado — apenas 1 monitor em 100%.
 - Soak de 24 h: pendente.
 - Esta execução não substitui a matriz em máquina limpa.

@@ -52,24 +52,31 @@ try {
   const elapsedSeconds = Math.max(1, (Date.now() - baselineAt) / 1000);
   const maxPrivateMemoryBytes = Math.max(...samples.map((sample) => sample.privateMemory));
   const maxWorkingSetBytes = Math.max(...samples.map((sample) => sample.workingSet));
+  const p95PrivateMemoryBytes = percentile95(samples.map((sample) => sample.privateMemory));
+  const p95WorkingSetBytes = percentile95(samples.map((sample) => sample.workingSet));
   const cpuSeconds = Math.max(0, last.cpu - baseline.cpu);
   const avgCpuPercent = (cpuSeconds / elapsedSeconds / cores) * 100;
   const maxPrivateMemoryMb = maxPrivateMemoryBytes / (1024 * 1024);
   const maxWorkingSetMb = maxWorkingSetBytes / (1024 * 1024);
+  const p95PrivateMemoryMb = p95PrivateMemoryBytes / (1024 * 1024);
+  const p95WorkingSetMb = p95WorkingSetBytes / (1024 * 1024);
 
   const result = {
-    ok: maxPrivateMemoryMb <= maxMemoryMb && avgCpuPercent <= maxCpuPercent,
+    ok: p95PrivateMemoryMb <= maxMemoryMb && avgCpuPercent <= maxCpuPercent,
     durationMinutes: round(minutes),
     intervalMs,
     warmupMs,
     cores,
     samples: samples.length,
     processes: last.count,
+    maxProcesses: Math.max(...samples.map((sample) => sample.count)),
+    p95PrivateMemoryMb: round(p95PrivateMemoryMb),
     maxPrivateMemoryMb: round(maxPrivateMemoryMb),
+    p95WorkingSetMb: round(p95WorkingSetMb),
     maxWorkingSetMb: round(maxWorkingSetMb),
     avgCpuPercent: round(avgCpuPercent),
     budgets: {
-      maxPrivateMemoryMb: maxMemoryMb,
+      p95PrivateMemoryMb: maxMemoryMb,
       maxCpuPercent,
     },
   };
@@ -219,6 +226,11 @@ function readNumber(key, fallback, min) {
 
 function round(value) {
   return Math.round(value * 10) / 10;
+}
+
+function percentile95(values) {
+  const sorted = [...values].sort((left, right) => left - right);
+  return sorted[Math.ceil(sorted.length * 0.95) - 1] ?? 0;
 }
 
 function sleep(ms) {

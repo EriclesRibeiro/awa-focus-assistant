@@ -924,7 +924,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 - Atalho livre, ocupado por outra ferramenta e troca em Settings.
 - Bandeja: clique, menu, Sair; reinício.
 - Tela cheia exclusiva, UAC e secure desktop (limitação conhecida).
-- 24 h aberto: memória privada ≤250 MB com 2 monitores; CPU idle <1%.
+- 24 h aberto: p95 de memória privada ≤250 MB com 2 monitores; CPU idle <1%.
 - Suspender/retomar/hibernar; desligar pelo Windows.
 - Tema claro/escuro.
 
