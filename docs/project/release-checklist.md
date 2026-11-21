@@ -2,14 +2,14 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; matriz manual pendente.
+> **Status:** implementação e gate automatizado concluídos; matriz manual em andamento.
 
 ## 1. Gate automatizado (2026-11-20)
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 532 testes | `pnpm verify` | ✅ |
-| Cobertura | `pnpm test:coverage` — 94,0% linhas / 87,1% branches | ✅ |
+| Tipos, lint e 535 testes | `pnpm verify` | ✅ |
+| Cobertura | `pnpm test:coverage` — 94,1% linhas / 87,2% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
@@ -23,14 +23,14 @@
 
 ## 2. Matriz manual pendente
 
-Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidência. Marcar cada item como `ok`, `falhou` ou `n/a`.
+Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidência. Marcar cada item como `ok`, `falhou` ou `n/a`. Itens com **(auto)** foram validados no app empacotado ou por teste automatizado nesta rodada; os demais continuam exigindo conferência manual.
 
 ### 2.1 Instalação e ciclo de vida
 
 - [ ] Instalar `AWA-0.1.0-x64.exe` em perfil limpo.
 - [ ] Abrir: barra aparece em até 3 s, sem duplicar em relação ao tray.
-- [ ] Abrir/fechar Settings; reabrir; confirmar que existe uma única janela.
-- [ ] Abrir uma segunda instância; confirmar que ela encerra e a primeira permanece.
+- [x] Abrir/fechar Settings; reabrir; confirmar que existe uma única janela. **(auto)** — duas aberturas resultaram em um único alvo `/settings.html`; X fechou e reabriu.
+- [x] Abrir uma segunda instância; confirmar que ela encerra e a primeira permanece. **(auto)** — `pnpm smoke:app` confirmou `window.second_instance` e uma única barra.
 - [ ] Sair pelo menu da bandeja; confirmar shutdown ≤ 2 s no log (`window.shutdown.completed`).
 - [ ] Reabrir e confirmar que foco/cache/configuração foram restaurados.
 - [ ] Desinstalar; confirmar o comportamento esperado de `userData` e Credential Manager.
@@ -46,13 +46,13 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 - [ ] Taskbar embaixo, no topo, à esquerda e à direita.
 - [ ] Barra centralizada e 20 DIP abaixo da workArea em cada tela.
-- [ ] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos.
-- [ ] Aba ativa com indicador reto sob o texto, sem arco/circularidade.
-- [ ] Estado vazio sem timer; ponto de status na linha do metadado, alinhado ao título.
-- [ ] Painel Tasks com header, escopo, X, seções Em foco/Outras tasks e footer link/status.
-- [ ] Detalhes com critérios em bullets, sessão/total e ações Abrir/Recolher.
-- [ ] Settings em abas Conexão/Preferências, X no header, footer de status/versão e sem scrollbar em 520×600.
-- [ ] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena.
+- [x] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos. **(auto)** — janela transparente e QA visual dos frames `03`–`06`.
+- [x] Aba ativa com indicador reto sob o texto, sem arco/circularidade. **(auto)** — QA visual dos frames `05` e `06`.
+- [x] Estado vazio sem timer; ponto de status na linha do metadado, alinhado ao título. **(auto)** — QA visual do frame `02`.
+- [x] Painel Tasks com header, escopo, X, seções Em foco/Outras tasks e footer link/status. **(auto)** — QA visual do frame `05` e testes de `BarApp`.
+- [x] Detalhes com critérios em bullets, sessão/total e ações Abrir/Recolher. **(auto)** — QA visual do frame `06` e testes de `BarApp`.
+- [x] Settings em abas Conexão/Preferências, X no header, footer de status/versão e sem scrollbar em 520×600. **(auto)** — QA visual dos frames `08`–`10`, medição de overflow e `smoke:app`.
+- [x] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena. **(auto)** — `display-layout`/`window-manager` e QA visual.
 - [ ] Título longo com ellipsis, sem overflow.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.
 - [ ] Hot-plug: adicionar monitor cria uma barra; remover destrói a barra e limpa a expansão.
@@ -62,12 +62,12 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 ### 2.3 Atalho, bandeja e foco
 
 - [x] Atalho padrão `Ctrl+Alt+A` livre: registra e alterna as barras (coberto por `pnpm smoke:app`).
-- [ ] Atalho ocupado por outra ferramenta: app continua, aviso visível, Settings abre.
-- [ ] Troca de atalho em Settings: novo atalho funciona; conflito faz rollback.
-- [ ] `Esc` recolhe o painel; foco volta ao botão de expandir.
+- [x] Atalho ocupado por outra ferramenta: app continua, aviso visível, Settings abre. **(auto)** — `RegisterHotKey` externo ocupou `Ctrl+Alt+A`; o app exibiu o aviso e o botão abriu Settings.
+- [x] Troca de atalho em Settings: novo atalho funciona; conflito faz rollback. **(auto)** — `Ctrl+Shift+F2` salvo e alternou as barras no app empacotado; rollback coberto por testes e validação anterior com `RegisterHotKey`.
+- [x] `Esc` recolhe o painel; foco volta ao botão de expandir. **(auto)** — altura voltou a 56 e `document.activeElement` passou a ser `Expandir painel`.
 - [ ] Clique esquerdo na bandeja alterna barras.
 - [ ] Menu da bandeja: Mostrar/ocultar, Configurações e Sair.
-- [ ] Menu de contexto da barra funciona quando a bandeja falha.
+- [x] Menu de contexto da barra funciona quando a bandeja falha. **(auto)** — `window-manager` cria e executa o menu da barra com `WINDOW_TRAY_FAILED`.
 - [ ] Selecionar task, iniciar/pausar foco e abrir work item no navegador.
 
 ### 2.4 Energia e soak
@@ -76,13 +76,13 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [ ] Bloquear/desbloquear: timer não pausa.
 - [ ] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s.
 - [ ] 24 h aberto com 2 monitores: p95 de memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
-- [ ] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick.
+- [x] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick. **(auto)** — teste com 150 tasks, paginação em 100 e tick isolado no timer.
 
 ### 2.5 Acessibilidade
 
 - [ ] Navegação completa por Tab/Shift+Tab; foco visível.
-- [ ] `aria-expanded`, `aria-selected`, `aria-current`, `role=alert` e labels conferidos.
-- [ ] Diálogos prendem o foco; `Esc` cancela; foco retorna ao botão de origem.
+- [x] `aria-expanded`, `aria-selected`, `aria-current`, `role=alert` e labels conferidos. **(auto)** — testes de UI e axe WCAG A/AA.
+- [x] Diálogos prendem o foco; `Esc` cancela; foco retorna ao botão de origem. **(auto)** — `accessibility.test` cobre Tab/Shift+Tab, Escape e retorno de foco.
 - [ ] Zoom 200% sem perda de conteúdo.
 - [ ] `prefers-reduced-motion` e `forced-colors` preservam leitura e foco.
 - [ ] Leitor de tela anuncia título, estado, timer, avisos e erros.
@@ -92,6 +92,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 ### 3.1 Última execução local (2026-11-21)
 
 - `pnpm smoke:app`: OK — barra, bandeja, atalho (visible → hidden → visible), painel, Settings, instância única e shutdown.
+- Gate extra no app empacotado: Settings único, X de Settings, `Esc` recolhendo com retorno de foco, troca para `Ctrl+Shift+F2` e toggle global funcionando.
+- Conflito de atalho no startup: `RegisterHotKey` externo ocupou `Ctrl+Alt+A`; o app continuou, exibiu o aviso persistente e o botão abriu Settings.
 - Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
