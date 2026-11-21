@@ -62,6 +62,38 @@ describe('display layout', () => {
     expect(bounds).toEqual({ x: 0, y: 30, width: 320, height: 64 });
   });
 
+  it('keeps the bar centered 20 DIP below work areas with the taskbar on each edge', () => {
+    const cases = [
+      {
+        label: 'bottom',
+        workArea: { x: 0, y: 0, width: 1920, height: 1040 },
+        expected: { x: 730, y: 20, width: 460, height: 56 },
+      },
+      {
+        label: 'top',
+        workArea: { x: 0, y: 40, width: 1920, height: 1000 },
+        expected: { x: 730, y: 60, width: 460, height: 56 },
+      },
+      {
+        label: 'left',
+        workArea: { x: 80, y: 0, width: 1840, height: 1040 },
+        expected: { x: 770, y: 20, width: 460, height: 56 },
+      },
+      {
+        label: 'right',
+        workArea: { x: 0, y: 0, width: 1840, height: 1040 },
+        expected: { x: 690, y: 20, width: 460, height: 56 },
+      },
+    ];
+
+    for (const item of cases) {
+      expect(
+        computeBarBounds(display(item.label, { workArea: item.workArea }), false),
+        item.label,
+      ).toEqual(item.expected);
+    }
+  });
+
   it('positions Settings centered below the bar with an 8 DIP gap', () => {
     expect(computeSettingsBounds(display('1'), 520, 600)).toEqual({
       x: 700,

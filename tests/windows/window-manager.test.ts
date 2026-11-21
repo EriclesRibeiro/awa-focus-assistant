@@ -125,6 +125,18 @@ describe('WindowManager', () => {
 
     expect(harness.factory.bars).toHaveLength(2);
     expect(harness.factory.bars.map((bar) => bar.displayId)).toEqual(['1', '2']);
+    expect(harness.factory.bars[0]?.bounds).toEqual({
+      x: 730,
+      y: 20,
+      width: 460,
+      height: 56,
+    });
+    expect(harness.factory.bars[1]?.bounds).toEqual({
+      x: 2650,
+      y: 20,
+      width: 460,
+      height: 56,
+    });
     expect(harness.manager.barEntries()).toHaveLength(2);
   });
 
