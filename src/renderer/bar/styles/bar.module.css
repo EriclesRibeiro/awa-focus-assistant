@@ -723,6 +723,49 @@
   }
 }
 
+@media (max-height: 40px) {
+  .compactBar {
+    height: 100%;
+    gap: 4px;
+    padding: 0 6px;
+    border-radius: 8px;
+  }
+
+  .accent {
+    width: 2px;
+    height: 14px;
+  }
+
+  .compactBar .barIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .titleBlock {
+    gap: 0;
+  }
+
+  .title {
+    display: block;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .meta {
+    display: none;
+  }
+
+  .timer {
+    font-size: 10px;
+  }
+
+  .warningIcon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chevron {
     transition: none;
