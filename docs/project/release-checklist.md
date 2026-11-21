@@ -83,6 +83,18 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ## 3. Evidência
 
+### 3.1 Última execução local (2026-11-21)
+
+- `pnpm smoke:app`: OK — barra, atalho (visible → hidden → visible), painel, Settings, instância única e shutdown.
+- Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
+- Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
+- `secret:smoke:packaged`: OK.
+- Monitores/DPI: não executado — apenas 1 monitor em 100%.
+- Soak de 24 h: pendente.
+- Esta execução não substitui a matriz em máquina limpa.
+
+### 3.2 Preenchimento para a tag
+
 Preencher no PR/tag de release:
 
 - Máquina/perfil:
