@@ -8,8 +8,8 @@
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 540 testes | `pnpm verify` | ✅ |
-| Cobertura | `pnpm test:coverage` — 94,2% linhas / 87,1% branches | ✅ |
+| Tipos, lint e 542 testes | `pnpm verify` | ✅ |
+| Cobertura | `pnpm test:coverage` — 94,2% linhas / 87,2% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
@@ -110,6 +110,9 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Janelas: quatro posições de taskbar, dois displays, add/remove de monitor, escala 1.5 e “somente uma expandida” cobertos por `display-layout`/`window-manager`; observação física multi-monitor continua recomendada.
 - Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
 - Zoom webContents 200%: expandida sem overflow horizontal, barra com título em 2 linhas e Settings com conteúdo rolável; recolhida em 230×28 usa uma linha, oculta a meta e mantém timer/controles sem clipping.
+- Avisos de conexão: `ADO_NOT_CONNECTED`/`ADO_MISSING_SECRET`/offline/auth antigos são suprimidos quando o status atual não corresponde; evita alerta obsoleto após conectar.
+- Reconectar: painel recolheu para 56 px e Settings abriu em primeiro plano (`foreground=AWA — Settings`) no app empacotado.
+- Scrollbar: 6 px com track transparente e 4 px de respiro; cards não encostam mais na barra.
 - Frames/plugin: `02`–`10` gerados sem fill e reexportados com alpha em 21/11/2026; amostras confirmaram `A=0` no entorno e `A=255` no card.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
