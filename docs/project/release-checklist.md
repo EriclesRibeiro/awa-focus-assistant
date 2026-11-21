@@ -2,7 +2,7 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; restam Azure real, soak de 24 h e leitor de tela.
+> **Status:** implementação e gate automatizado concluídos; restam soak de 24 h e leitor de tela.
 
 ## 1. Gate automatizado (2026-11-20)
 
@@ -70,7 +70,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Clique esquerdo na bandeja alterna barras. **(auto)** — `Invoke` no ícone AWA alternou `visible → hidden → visible`.
 - [x] Menu da bandeja: Mostrar/ocultar, Configurações e Sair. **(auto)** — menu nativo com os três itens; Mostrar/ocultar alternou as barras, Configurações abriu Settings e Sair encerrou o app.
 - [x] Menu de contexto da barra funciona quando a bandeja falha. **(auto)** — `window-manager` cria e executa o menu da barra com `WINDOW_TRAY_FAILED`.
-- [ ] Selecionar task, iniciar/pausar foco e abrir work item no navegador.
+- [x] Selecionar task, iniciar/pausar foco e abrir work item no navegador. **(manual)** — reteste do usuário com PAT real aprovado.
 
 ### 2.4 Energia e soak
 
@@ -111,6 +111,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
 - Zoom webContents 200%: expandida sem overflow horizontal, barra com título em 2 linhas e Settings com conteúdo rolável; recolhida em 230×28 usa uma linha, oculta a meta e mantém timer/controles sem clipping.
 - Avisos de conexão: `ADO_NOT_CONNECTED`/`ADO_MISSING_SECRET`/offline/auth antigos são suprimidos quando o status atual não corresponde; evita alerta obsoleto após conectar.
+- Azure real: reteste do usuário com PAT válido aprovado; conexão e fluxo de task confirmados.
 - Reconectar: painel recolheu para 56 px e Settings abriu em primeiro plano (`foreground=AWA — Settings`) no app empacotado.
 - Scrollbar: 6 px com track transparente e 4 px de respiro; cards não encostam mais na barra.
 - Frames/plugin: `02`–`10` gerados sem fill e reexportados com alpha em 21/11/2026; amostras confirmaram `A=0` no entorno e `A=255` no card.
