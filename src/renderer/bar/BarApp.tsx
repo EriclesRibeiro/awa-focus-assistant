@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { WarningView } from '@shared/contracts/bar';
 import type { IpcResult } from '@shared/contracts/ipc';
 import type { WorkItemSummary } from '@shared/domain/ado';
@@ -39,6 +39,7 @@ export function BarApp({ store }: { store?: BarStore }) {
   const [busyId, setBusyId] = useState<number | null>(null);
   const [warningBusyId, setWarningBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const restoreBarFocus = useRef(false);
 
   const focusedTask = focus
     ? cache?.items.find((task) => task.workItemId === focus.workItemId)
@@ -79,18 +80,31 @@ export function BarApp({ store }: { store?: BarStore }) {
     }
   }, [expanded, tab, focus, bar]);
 
+  const collapse = useCallback(() => {
+    restoreBarFocus.current = true;
+    void bar.setExpanded(false);
+  }, [bar]);
+
+  useEffect(() => {
+    if (expanded || !restoreBarFocus.current) {
+      return;
+    }
+    restoreBarFocus.current = false;
+    document.querySelector<HTMLButtonElement>('[aria-label="Expandir painel"]')?.focus();
+  }, [expanded]);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape' && expanded) {
         event.preventDefault();
-        void bar.setExpanded(false);
+        collapse();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [expanded, bar]);
+  }, [expanded, collapse]);
 
   const toggleExpanded = useCallback(() => {
     void bar.setExpanded(!expanded);
@@ -118,10 +132,6 @@ export function BarApp({ store }: { store?: BarStore }) {
     },
     [bar, focus?.workItemId],
   );
-
-  const collapse = useCallback(() => {
-    void bar.setExpanded(false);
-  }, [bar]);
 
   const onWarningAction = useCallback(
     async (warning: WarningView) => {
@@ -153,6 +163,7 @@ export function BarApp({ store }: { store?: BarStore }) {
     async (workItemId: number): Promise<IpcResult<unknown>> => {
       const result = await bar.openWorkItem(workItemId);
       if (result.ok) {
+        restoreBarFocus.current = true;
         await bar.setExpanded(false);
       }
       return result;

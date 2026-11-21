@@ -85,7 +85,7 @@ describe('BarApp', () => {
     expect(fake.refresh).toHaveBeenCalledWith('expand');
   });
 
-  it('collapses with Escape', async () => {
+  it('collapses with Escape and returns focus to the expand button', async () => {
     const fake = createFakeAwa();
     renderBar(fake, 584);
     await screen.findByRole('tab', { name: 'Tasks' });
@@ -93,6 +93,13 @@ describe('BarApp', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
 
     expect(fake.setExpanded).toHaveBeenCalledWith(false);
+
+    setHeight(56);
+    fireEvent(window, new Event('resize'));
+
+    await waitFor(() => {
+      expect(document.activeElement?.getAttribute('aria-label')).toBe('Expandir painel');
+    });
   });
 
   it('selects a task and opens its details', async () => {
