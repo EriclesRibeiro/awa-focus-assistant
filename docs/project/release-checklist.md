@@ -8,8 +8,8 @@
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 536 testes | `pnpm verify` | ✅ |
-| Cobertura | `pnpm test:coverage` — 94,1% linhas / 87,2% branches | ✅ |
+| Tipos, lint e 539 testes | `pnpm verify` | ✅ |
+| Cobertura | `pnpm test:coverage` — 94,2% linhas / 87,2% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
@@ -52,6 +52,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Painel Tasks com header, escopo, X, seções Em foco/Outras tasks e footer link/status. **(auto)** — QA visual do frame `05` e testes de `BarApp`.
 - [x] Detalhes com critérios em bullets, sessão/total e ações Abrir/Recolher. **(auto)** — QA visual do frame `06` e testes de `BarApp`.
 - [x] Settings em abas Conexão/Preferências, X no header, footer de status/versão e sem scrollbar em 520×600. **(auto)** — QA visual dos frames `08`–`10`, medição de overflow e `smoke:app`.
+- [x] Settings com janela transparente, card arredondado e sombra própria, sem retângulo sólido `#080B0F`. **(auto)** — captura nativa e CDP com alpha 0 no entorno e `#0F141A` no card.
+- [x] Settings abre centralizado abaixo da barra, com 8 DIP de gap, no display de origem e clampado à workArea. **(auto)** — testes de `display-layout`/`window-manager`.
 - [x] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena. **(auto)** — `display-layout`/`window-manager` e QA visual.
 - [x] Título longo com ellipsis, sem overflow. **(auto)** — título de ~120 caracteres truncado com `text-overflow: ellipsis` na barra e na linha da task, sem overflow horizontal.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.
@@ -102,6 +104,9 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - `secret:smoke:packaged`: OK.
 - `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
 - QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
+- Settings transparente: captura nativa mostrou o card flutuante sem retângulo; CDP mediu alpha 0 no entorno e `#0F141A` no card.
+- Settings posicionado abaixo da barra: `x = 700`, `y = 84` em 1920×1040 (barra em `y = 20`, altura 56, gap 8); testes cobrem display secundário e clamp.
+- Frames/plugin: `02`–`10` agora são gerados sem fill; os PNGs em `assets/screens` ainda são da exportação anterior e precisam ser reexportados com alpha.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
 - Mídia: `prefers-reduced-motion` desativou a transição do chevron (0,14 s → 0 s); `forced-colors` manteve texto legível e foco de teclado com outline sólido de 2 px.
