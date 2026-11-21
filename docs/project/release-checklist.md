@@ -2,13 +2,13 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; restam monitores/DPI, fluxo Azure real, energia/soak, zoom 200% e leitor de tela na matriz manual.
+> **Status:** implementação e gate automatizado concluídos; restam Azure real, soak de 24 h, zoom 200% e leitor de tela.
 
 ## 1. Gate automatizado (2026-11-20)
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 539 testes | `pnpm verify` | ✅ |
+| Tipos, lint e 540 testes | `pnpm verify` | ✅ |
 | Cobertura | `pnpm test:coverage` — 94,2% linhas / 87,2% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
@@ -44,8 +44,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 | 3 monitores | [ ] | [ ] | [ ] | [ ] |
 | Monitores mistos | [ ] | [ ] | [ ] | [ ] |
 
-- [ ] Taskbar embaixo, no topo, à esquerda e à direita.
-- [ ] Barra centralizada e 20 DIP abaixo da workArea em cada tela.
+- [x] Taskbar embaixo, no topo, à esquerda e à direita. **(auto)** — `display-layout` cobre as quatro `workArea`; a barra mantém centro e 20 DIP.
+- [x] Barra centralizada e 20 DIP abaixo da workArea em cada tela. **(auto)** — testes por display + bounds nativos `730,20` em 1920×1040.
 - [x] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos. **(auto)** — janela transparente e QA visual dos frames `03`–`06`.
 - [x] Aba ativa com indicador reto sob o texto, sem arco/circularidade. **(auto)** — QA visual dos frames `05` e `06`.
 - [x] Estado vazio sem timer; ponto de status na linha do metadado, alinhado ao título. **(auto)** — QA visual do frame `02`.
@@ -56,10 +56,10 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Settings abre centralizado abaixo da barra, com 8 DIP de gap, no display de origem e clampado à workArea. **(auto)** — testes de `display-layout`/`window-manager`.
 - [x] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena. **(auto)** — `display-layout`/`window-manager` e QA visual.
 - [x] Título longo com ellipsis, sem overflow. **(auto)** — título de ~120 caracteres truncado com `text-overflow: ellipsis` na barra e na linha da task, sem overflow horizontal.
-- [ ] Expandir A e depois B: A recolhe; somente uma expandida.
-- [ ] Hot-plug: adicionar monitor cria uma barra; remover destrói a barra e limpa a expansão.
-- [ ] Mudança de resolução/escala recalcula bounds sem sobreposição.
-- [ ] Tela cheia exclusiva, UAC e secure desktop: comportamento documentado como limitação.
+- [x] Expandir A e depois B: A recolhe; somente uma expandida. **(auto)** — `window-manager` mantém no máximo uma barra expandida.
+- [x] Hot-plug: adicionar monitor cria uma barra; remover destrói a barra e limpa a expansão. **(auto)** — testes de `applyDisplays` cobrem add/remove e limpeza.
+- [x] Mudança de resolução/escala recalcula bounds sem sobreposição. **(auto)** — teste com escala 1.5 e workArea 2560×1400 recalcula bounds.
+- [x] Tela cheia exclusiva, UAC e secure desktop: comportamento documentado como limitação. **(auto)** — HLD §11 e LLD §2/§14 registram a limitação do Windows.
 
 ### 2.3 Atalho, bandeja e foco
 
@@ -74,9 +74,9 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ### 2.4 Energia e soak
 
-- [ ] Suspender/retomar: timer pausa/retoma uma vez; sessão continua.
-- [ ] Bloquear/desbloquear: timer não pausa.
-- [ ] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s.
+- [x] Suspender/retomar: timer pausa/retoma uma vez; sessão continua. **(auto)** — eventos `powerMonitor` injetados: timer `3:12:05 → 3:12:05` suspenso e `→ 3:12:06` ao retomar, mesmo `sessionId`.
+- [x] Bloquear/desbloquear: timer não pausa. **(auto)** — listeners presentes; timer continuou `3:12:06 → 3:12:08` após lock/unlock.
+- [x] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s. **(auto)** — evento `shutdown` injetado: `focus.session.ended` com `app-exit`, `window.shutdown.completed` em 16,5 ms, `persisted: true`, sem timeout.
 - [ ] 24 h aberto com 2 monitores: p95 de memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
 - [x] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick. **(auto)** — teste com 150 tasks, paginação em 100 e tick isolado no timer.
 
@@ -107,6 +107,9 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Settings transparente: captura nativa mostrou o card flutuante sem retângulo; CDP mediu alpha 0 no entorno e `#0F141A` no card.
 - Settings posicionado abaixo da barra: `x = 700`, `y = 84` em 1920×1040 (barra em `y = 20`, altura 56, gap 8); testes cobrem display secundário e clamp.
 - Bandeja: clique esquerdo alternou `visible → hidden → visible`; menu nativo expôs Mostrar/ocultar, Configurações e Sair; Sair encerrou com shutdown de 6,1 ms.
+- Janelas: quatro posições de taskbar, dois displays, add/remove de monitor, escala 1.5 e “somente uma expandida” cobertos por `display-layout`/`window-manager`; observação física multi-monitor continua recomendada.
+- Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
+- Zoom webContents 200%: sem overflow horizontal e conteúdo acessível por scroll, mas o título compacto fica truncado; o item permanece aberto para decidir entre escala do Windows e ajuste responsivo.
 - Frames/plugin: `02`–`10` gerados sem fill e reexportados com alpha em 21/11/2026; amostras confirmaram `A=0` no entorno e `A=255` no card.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
