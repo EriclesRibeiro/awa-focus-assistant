@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SettingsState } from '@shared/contracts/settings';
 import { createFakeAwa, createSettingsState, type FakeAwa } from '../../../tests/helpers/fake-awa';
 import { SettingsStore } from '../shared/stores/settings-store';
@@ -391,5 +391,17 @@ describe('SettingsApp', () => {
 
     expect(await screen.findByText('Não foi possível carregar Settings')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Recarregar' })).toBeTruthy();
+  });
+
+  it('closes the frameless window through the custom X', async () => {
+    const close = vi.spyOn(window, 'close').mockImplementation(() => undefined);
+    const fake = createFakeAwa();
+    renderSettings(fake);
+    await screen.findByText('Contoso');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar configurações' }));
+
+    expect(close).toHaveBeenCalledOnce();
+    close.mockRestore();
   });
 });

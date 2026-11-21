@@ -369,4 +369,33 @@ describe('BarApp', () => {
       expect(fake.setExpanded).toHaveBeenLastCalledWith(false);
     });
   });
+
+  it('hides the focus section when authentication needs attention', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({
+          connection: {
+            status: 'missing-secret',
+            lastRefreshAtUtc: null,
+            nextRefreshAllowedAtUtc: null,
+          },
+          warnings: [
+            {
+              id: 'ADO_MISSING_SECRET',
+              code: 'ADO_MISSING_SECRET',
+              severity: 'error',
+              message: 'Nenhum PAT configurado.',
+              action: 'reconnect',
+            },
+          ],
+        }),
+      }),
+    });
+    renderBar(fake, 584);
+
+    expect(await screen.findByText('Outras tasks')).toBeTruthy();
+    expect(screen.queryByText('Em foco')).toBeNull();
+    expect(screen.getByRole('button', { name: /Corrigir timeout de sessão/ })).toBeTruthy();
+    expect(screen.getByText('Sem PAT')).toBeTruthy();
+  });
 });
