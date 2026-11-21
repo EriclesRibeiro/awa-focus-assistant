@@ -31,6 +31,7 @@ O harness cobre cinco camadas:
 | Build | `electron-vite` com duas entradas HTML (`bar.html`, `settings.html`) | Dois bundles separados; HMR no dev |
 | Empacotamento | `electron-builder` NSIS x64 por usuário | [ADR-0009](../adr/0009-empacotamento-e-distribuicao-interna.md) |
 | Testes | Vitest + `@vitest/coverage-v8`; `jsdom` + React Testing Library no renderer | Unitários, contrato, crash e UI |
+| Acessibilidade | `axe-core` no renderer (WCAG A/AA; contraste é manual) | Detecta roles, labels e estrutura inválidos |
 | Validação de borda | Zod | IPC, store e payloads do Azure DevOps |
 | Segredo | `@napi-rs/keyring` 2.1.x | [ADR-0006](../adr/0006-pat-no-windows-credential-manager.md) |
 | Lint/format | ESLint flat config + Prettier | Consistência e regras de segurança |
@@ -129,7 +130,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm verify` | `typecheck` + `lint` + `test` | CI e DoD | Implementado |
 | `pnpm secret:smoke` | Escreve/lê/remove credencial de teste no Windows | Gate manual de release | Implementado |
 | `pnpm secret:smoke:packaged` | Executa o smoke do keyring dentro do app empacotado | Gate manual de release | Implementado |
-| `pnpm smoke:app` | Smoke CDP do app empacotado: barra, painel, Settings, instância única e shutdown | Gate manual de release | Implementado |
+| `pnpm smoke:app` | Smoke CDP do app empacotado: barra, atalho global, painel, Settings, instância única e shutdown | Gate manual de release | Implementado |
 | `pnpm clean` | Remove `out/`, `release/`, `coverage/` | Local | Implementado |
 
 `pnpm verify` é o comando único que um agente ou humano roda antes de considerar uma tarefa pronta.
@@ -308,7 +309,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
   - confirma que `out/renderer/bar.html` e `settings.html` existem;
   - confirma o executável e o instalador NSIS.
 - `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.
-- `pnpm smoke:app` abre o `release/win-unpacked/AWA.exe`, valida barra, painel, Settings, segunda instância e shutdown coordenado via CDP; requer `pnpm package` antes.
+- `pnpm smoke:app` abre o `release/win-unpacked/AWA.exe`, valida barra, atalho global, painel, Settings, segunda instância e shutdown coordenado via CDP; requer `pnpm package` antes e uma sessão Windows interativa.
 - Checklist manual de release: instalar, abrir, abrir Settings, fechar, reabrir, verificar que a barra não recria duplicada, smoke do keyring empacotado, desinstalar.
 - A matriz completa de monitores/DPI, energia, acessibilidade e soak de 24 h está em [`release-checklist.md`](./release-checklist.md).
 - Versão em `package.json`; tags `vX.Y.Z` quando houver release.

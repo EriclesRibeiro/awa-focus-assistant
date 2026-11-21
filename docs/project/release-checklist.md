@@ -8,16 +8,17 @@
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 526 testes | `pnpm verify` | ✅ |
-| Cobertura | `pnpm test:coverage` — 93,5% linhas / 86,5% branches | ✅ |
+| Tipos, lint e 529 testes | `pnpm verify` | ✅ |
+| Cobertura | `pnpm test:coverage` — 93,8% linhas / 87,3% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
 | Keyring no Node e empacotado | `pnpm secret:smoke` + `pnpm secret:smoke:packaged` | ✅ |
-| Smoke do app empacotado | `pnpm smoke:app` — barra, painel, Settings, instância única e shutdown | ✅ |
+| Smoke do app empacotado | `pnpm smoke:app` — barra, atalho global, painel, Settings, instância única e shutdown | ✅ |
 | CI Windows | [run 44836621437](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/44836621437) | ✅ |
 | CSP/XSS e conteúdo hostil | testes de segurança + tests/renderer | ✅ |
 | Teclado, foco, aria e modal | tests/renderer/accessibility + UI tests | ✅ |
+| Axe WCAG A/AA | tests/renderer/axe.test — barra compacta, painel e Settings | ✅ |
 | PAT transitório e `hasPat` | testes de Settings e privacidade | ✅ |
 
 ## 2. Matriz manual pendente
@@ -54,7 +55,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ### 2.3 Atalho, bandeja e foco
 
-- [ ] Atalho padrão `Ctrl+Alt+A` livre: registra e alterna as barras.
+- [x] Atalho padrão `Ctrl+Alt+A` livre: registra e alterna as barras (coberto por `pnpm smoke:app`).
 - [ ] Atalho ocupado por outra ferramenta: app continua, aviso visível, Settings abre.
 - [ ] Troca de atalho em Settings: novo atalho funciona; conflito faz rollback.
 - [ ] `Esc` recolhe o painel; foco volta ao botão de expandir.

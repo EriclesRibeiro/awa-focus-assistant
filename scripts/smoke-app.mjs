@@ -35,6 +35,10 @@ try {
     throw new Error('A barra não exibiu o timer.');
   }
 
+  if (process.env.AWA_SMOKE_SHORTCUT !== '0') {
+    await assertShortcutToggle(bar);
+  }
+
   await evaluate(bar, 'document.querySelector(\'[aria-label="Expandir painel"]\')?.click()');
   await waitForSelector(bar, '#awa-expanded-panel');
   const tabs = await evaluate(bar, 'document.querySelectorAll(\'[role="tab"]\').length');
@@ -85,7 +89,7 @@ try {
     throw new Error('O shutdown coordenado não registrou window.shutdown.completed.');
   }
 
-  console.log('smoke:app OK — barra, painel, Settings, instância única e shutdown');
+  console.log('smoke:app OK — barra, atalho, painel, Settings, instância única e shutdown');
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`smoke:app FAIL — ${message}`);
@@ -151,6 +155,41 @@ async function waitForSelector(target, selector, timeoutMs = 10_000) {
     await sleep(200);
   }
   throw new Error(`Seletor não encontrado: ${selector}`);
+}
+
+async function waitForVisibility(target, expected, timeoutMs = 5_000) {
+  const started = Date.now();
+  let visibility = '';
+  while (Date.now() - started < timeoutMs) {
+    visibility = await evaluate(target, 'document.visibilityState');
+    if (visibility === expected) {
+      return;
+    }
+    await sleep(200);
+  }
+  throw new Error(`Visibilidade esperada ${expected}, obtida ${visibility || 'desconhecida'}.`);
+}
+
+async function assertShortcutToggle(bar) {
+  if (process.platform !== 'win32') {
+    return;
+  }
+  sendShortcut();
+  await waitForVisibility(bar, 'hidden');
+  sendShortcut();
+  await waitForVisibility(bar, 'visible');
+}
+
+function sendShortcut() {
+  const command =
+    "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait('^%a')";
+  const result = spawnSync('powershell.exe', ['-NoProfile', '-Command', command], {
+    stdio: 'ignore',
+    windowsHide: true,
+  });
+  if (result.status !== 0) {
+    throw new Error('Não foi possível enviar o atalho global via SendKeys.');
+  }
 }
 
 async function evaluate(target, expression) {
