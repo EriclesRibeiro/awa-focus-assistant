@@ -2,7 +2,7 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; matriz manual em andamento.
+> **Status:** implementação e gate automatizado concluídos; restam monitores/DPI, bandeja, energia/soak, Azure real e leitor de tela na matriz manual.
 
 ## 1. Gate automatizado (2026-11-20)
 
@@ -80,11 +80,11 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ### 2.5 Acessibilidade
 
-- [ ] Navegação completa por Tab/Shift+Tab; foco visível.
+- [x] Navegação completa por Tab/Shift+Tab; foco visível. **(auto)** — 10 controles na barra/painel, 6 em Conexão e 7 em Preferências alcançáveis; foco com outline ≥ 2 px e `Shift+Tab` retornando ao último controle.
 - [x] `aria-expanded`, `aria-selected`, `aria-current`, `role=alert` e labels conferidos. **(auto)** — testes de UI e axe WCAG A/AA.
 - [x] Diálogos prendem o foco; `Esc` cancela; foco retorna ao botão de origem. **(auto)** — `accessibility.test` cobre Tab/Shift+Tab, Escape e retorno de foco.
 - [ ] Zoom 200% sem perda de conteúdo.
-- [ ] `prefers-reduced-motion` e `forced-colors` preservam leitura e foco.
+- [x] `prefers-reduced-motion` e `forced-colors` preservam leitura e foco. **(auto)** — emulação CDP: transição caiu de 0,14 s para 0 s; capturas em forced-colors mantiveram texto e foco de teclado visível (2 px solid).
 - [ ] Leitor de tela anuncia título, estado, timer, avisos e erros.
 
 ## 3. Evidência
@@ -103,6 +103,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
 - QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
+- Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
+- Mídia: `prefers-reduced-motion` desativou a transição do chevron (0,14 s → 0 s); `forced-colors` manteve texto legível e foco de teclado com outline sólido de 2 px.
 - Monitores/DPI: não executado — apenas 1 monitor em 100%.
 - Soak de 24 h: pendente.
 - Esta execução não substitui a matriz em máquina limpa.
