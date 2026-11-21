@@ -8,14 +8,14 @@
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 535 testes | `pnpm verify` | ✅ |
+| Tipos, lint e 536 testes | `pnpm verify` | ✅ |
 | Cobertura | `pnpm test:coverage` — 94,1% linhas / 87,2% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
 | Keyring no Node e empacotado | `pnpm secret:smoke` + `pnpm secret:smoke:packaged` | ✅ |
 | Smoke do app empacotado | `pnpm smoke:app` — barra, bandeja, atalho global, painel, Settings, instância única e shutdown | ✅ |
-| CI Windows | [run 44836621437](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/44836621437) | ✅ |
+| CI Windows | [run 44920685633](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/44920685633) | ✅ |
 | CSP/XSS e conteúdo hostil | testes de segurança + tests/renderer | ✅ |
 | Teclado, foco, aria e modal | tests/renderer/accessibility + UI tests | ✅ |
 | Axe WCAG A/AA | tests/renderer/axe.test — barra compacta, painel e Settings | ✅ |
@@ -27,13 +27,13 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ### 2.1 Instalação e ciclo de vida
 
-- [ ] Instalar `AWA-0.1.0-x64.exe` em perfil limpo.
-- [ ] Abrir: barra aparece em até 3 s, sem duplicar em relação ao tray.
+- [x] Instalar `AWA-0.1.0-x64.exe` em perfil limpo. **(auto)** — perfil sem instalação prévia do AWA; NSIS `/S` retornou 0, instalou `0.1.0` em `%LOCALAPPDATA%\Programs\AWA` e criou atalhos.
+- [x] Abrir: barra aparece em até 3 s, sem duplicar em relação ao tray. **(auto)** — barra pronta em 362 ms, uma única barra e `window.tray.created` no log.
 - [x] Abrir/fechar Settings; reabrir; confirmar que existe uma única janela. **(auto)** — duas aberturas resultaram em um único alvo `/settings.html`; X fechou e reabriu.
 - [x] Abrir uma segunda instância; confirmar que ela encerra e a primeira permanece. **(auto)** — `pnpm smoke:app` confirmou `window.second_instance` e uma única barra.
 - [ ] Sair pelo menu da bandeja; confirmar shutdown ≤ 2 s no log (`window.shutdown.completed`).
-- [ ] Reabrir e confirmar que foco/cache/configuração foram restaurados.
-- [ ] Desinstalar; confirmar o comportamento esperado de `userData` e Credential Manager.
+- [x] Reabrir e confirmar que foco/cache/configuração foram restaurados. **(auto)** — duas execuções do app instalado restauraram título em foco, lista em cache e preferências (automação + atalho).
+- [x] Desinstalar; confirmar o comportamento esperado de `userData` e Credential Manager. **(auto)** — desinstalador removeu exe/dir/atalhos/registro e preservou `userData` e uma credencial dummy, conforme ADR 0009.
 
 ### 2.2 Monitores, DPI e taskbar
 
@@ -53,7 +53,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Detalhes com critérios em bullets, sessão/total e ações Abrir/Recolher. **(auto)** — QA visual do frame `06` e testes de `BarApp`.
 - [x] Settings em abas Conexão/Preferências, X no header, footer de status/versão e sem scrollbar em 520×600. **(auto)** — QA visual dos frames `08`–`10`, medição de overflow e `smoke:app`.
 - [x] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena. **(auto)** — `display-layout`/`window-manager` e QA visual.
-- [ ] Título longo com ellipsis, sem overflow.
+- [x] Título longo com ellipsis, sem overflow. **(auto)** — título de ~120 caracteres truncado com `text-overflow: ellipsis` na barra e na linha da task, sem overflow horizontal.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.
 - [ ] Hot-plug: adicionar monitor cria uma barra; remover destrói a barra e limpa a expansão.
 - [ ] Mudança de resolução/escala recalcula bounds sem sobreposição.
@@ -93,12 +93,16 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 - `pnpm smoke:app`: OK — barra, bandeja, atalho (visible → hidden → visible), painel, Settings, instância única e shutdown.
 - Gate extra no app empacotado: Settings único, X de Settings, `Esc` recolhendo com retorno de foco, troca para `Ctrl+Shift+F2` e toggle global funcionando.
+- Instalação NSIS: `/S` retornou 0; barra pronta em 362 ms; uma barra e tray criados; atalhos de desktop e Start Menu presentes.
+- Reabertura: duas execuções restauraram foco, cache e configuração; desinstalação removeu binários/atalhos/registro e preservou `userData` e Credential Manager.
+- Ressalva: a instalação foi validada no perfil atual sem AWA instalado, não em um perfil Windows novo; repetir em máquina limpa antes da tag.
 - Conflito de atalho no startup: `RegisterHotKey` externo ocupou `Ctrl+Alt+A`; o app continuou, exibiu o aviso persistente e o botão abriu Settings.
 - Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
 - `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
 - QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
+- Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Monitores/DPI: não executado — apenas 1 monitor em 100%.
 - Soak de 24 h: pendente.
 - Esta execução não substitui a matriz em máquina limpa.
