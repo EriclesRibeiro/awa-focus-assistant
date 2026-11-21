@@ -113,6 +113,7 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     },
     getVersion: () => app.getVersion(),
     getPlatform: () => process.platform,
+    getShortcutStatus: () => windowManager?.shortcutState().status ?? 'unregistered',
     onExpanded: (displayId, expanded) => {
       if (!displayId || !windowManager) {
         throw new WindowError('WINDOW_NOT_FOUND', 'Barra não encontrada.');
@@ -124,6 +125,7 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
         throw new WindowError('WINDOW_SHORTCUT_CONFLICT', 'Gerenciador de janelas indisponível.');
       }
       await windowManager.changeShortcut(accelerator);
+      ipcBridge.publishState();
     },
   });
 

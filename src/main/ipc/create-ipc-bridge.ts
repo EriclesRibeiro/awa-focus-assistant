@@ -5,6 +5,7 @@ import type { WindowRole } from '@shared/contracts/ipc';
 import type { AdoWarning } from '@shared/domain/ado';
 import type { FocusSnapshot, FocusTick, FocusWarning, StoreWarning } from '@shared/domain/focus';
 import type { SecretScope } from '@shared/domain/secret';
+import type { ShortcutStatus } from '@shared/domain/window';
 import {
   CHANNEL_NAMES,
   createChannelDefinitions,
@@ -47,6 +48,7 @@ export interface CreateIpcBridgeOptions {
   getPlatform: () => string;
   onExpanded?: (displayId: string | null, expanded: boolean) => void;
   onShortcutChange?: (accelerator: string | null) => Promise<void>;
+  getShortcutStatus?: () => ShortcutStatus;
 }
 
 export interface IpcBridge {
@@ -83,6 +85,7 @@ export function createIpcBridge(options: CreateIpcBridgeOptions): IpcBridge {
     store: options.store,
     warnings,
     maxWarnings: config.maxWarnings,
+    shortcutStatus: options.getShortcutStatus ?? (() => 'unregistered'),
   });
   const publisher = new EventPublisher({
     registry,

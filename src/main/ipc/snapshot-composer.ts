@@ -6,6 +6,7 @@ import type {
   PersistedScope,
   StoreStatus,
 } from '@shared/domain/store';
+import type { ShortcutStatus } from '@shared/domain/window';
 import type {
   BarBootstrap,
   BarState,
@@ -39,6 +40,7 @@ export interface SnapshotComposerOptions {
   store: StoreReader;
   warnings: WarningCollector;
   maxWarnings: number;
+  shortcutStatus: () => ShortcutStatus;
 }
 
 export class SnapshotComposer {
@@ -136,6 +138,17 @@ export class SnapshotComposer {
         severity: 'warn',
         message: 'O armazenamento local está em modo somente leitura.',
         action: 'none',
+      };
+      merged.set(warning.id, warning);
+    }
+
+    if (this.options.shortcutStatus() === 'conflict') {
+      const warning: WarningView = {
+        id: 'WINDOW_SHORTCUT_CONFLICT',
+        code: 'WINDOW_SHORTCUT_CONFLICT',
+        severity: 'warn',
+        message: 'O atalho global não pôde ser registrado. Escolha outro em Settings.',
+        action: 'open-settings',
       };
       merged.set(warning.id, warning);
     }

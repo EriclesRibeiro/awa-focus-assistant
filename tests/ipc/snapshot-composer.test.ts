@@ -41,6 +41,7 @@ function createComposer() {
   let connection: ConnectionView = CONNECTED;
   let pending: PendingTransition | null = null;
   let mode: StoreStatus['mode'] = 'read-write';
+  let shortcutStatus: 'registered' | 'conflict' | 'unregistered' = 'registered';
   const warnings = new WarningCollector(10);
   const focus = {
     snapshot: () => ({ revision: 7, focus: null, updatedAtUtc: NOW }),
@@ -67,6 +68,7 @@ function createComposer() {
     store,
     warnings,
     maxWarnings: 10,
+    shortcutStatus: () => shortcutStatus,
   });
   return {
     composer,
@@ -79,6 +81,9 @@ function createComposer() {
     },
     setMode(next: StoreStatus['mode']) {
       mode = next;
+    },
+    setShortcutStatus(next: 'registered' | 'conflict' | 'unregistered') {
+      shortcutStatus = next;
     },
   };
 }
@@ -162,6 +167,26 @@ describe('SnapshotComposer', () => {
     expect(
       harness.composer.composeBar().warnings.find((warning) => warning.code === 'STORE_READ_ONLY'),
     ).toBeDefined();
+  });
+
+  it('surfaces a shortcut conflict until it is resolved', () => {
+    const harness = createComposer();
+
+    harness.setShortcutStatus('conflict');
+    expect(harness.composer.composeBar().warnings).toContainEqual(
+      expect.objectContaining({
+        code: 'WINDOW_SHORTCUT_CONFLICT',
+        severity: 'warn',
+        action: 'open-settings',
+      }),
+    );
+
+    harness.setShortcutStatus('registered');
+    expect(
+      harness.composer
+        .composeBar()
+        .warnings.some((warning) => warning.code === 'WINDOW_SHORTCUT_CONFLICT'),
+    ).toBe(false);
   });
 
   it('merges collected warnings and caps the list', () => {
