@@ -2,7 +2,7 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; restam monitores/DPI, bandeja, energia/soak, Azure real e leitor de tela na matriz manual.
+> **Status:** implementação e gate automatizado concluídos; restam monitores/DPI, fluxo Azure real, energia/soak, zoom 200% e leitor de tela na matriz manual.
 
 ## 1. Gate automatizado (2026-11-20)
 
@@ -31,7 +31,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Abrir: barra aparece em até 3 s, sem duplicar em relação ao tray. **(auto)** — barra pronta em 362 ms, uma única barra e `window.tray.created` no log.
 - [x] Abrir/fechar Settings; reabrir; confirmar que existe uma única janela. **(auto)** — duas aberturas resultaram em um único alvo `/settings.html`; X fechou e reabriu.
 - [x] Abrir uma segunda instância; confirmar que ela encerra e a primeira permanece. **(auto)** — `pnpm smoke:app` confirmou `window.second_instance` e uma única barra.
-- [ ] Sair pelo menu da bandeja; confirmar shutdown ≤ 2 s no log (`window.shutdown.completed`).
+- [x] Sair pelo menu da bandeja; confirmar shutdown ≤ 2 s no log (`window.shutdown.completed`). **(auto)** — menu nativo `Sair` encerrou; shutdown em 6,1 ms, `persisted: true`, `timedOut: false`.
 - [x] Reabrir e confirmar que foco/cache/configuração foram restaurados. **(auto)** — duas execuções do app instalado restauraram título em foco, lista em cache e preferências (automação + atalho).
 - [x] Desinstalar; confirmar o comportamento esperado de `userData` e Credential Manager. **(auto)** — desinstalador removeu exe/dir/atalhos/registro e preservou `userData` e uma credencial dummy, conforme ADR 0009.
 
@@ -67,8 +67,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Atalho ocupado por outra ferramenta: app continua, aviso visível, Settings abre. **(auto)** — `RegisterHotKey` externo ocupou `Ctrl+Alt+A`; o app exibiu o aviso e o botão abriu Settings.
 - [x] Troca de atalho em Settings: novo atalho funciona; conflito faz rollback. **(auto)** — `Ctrl+Shift+F2` salvo e alternou as barras no app empacotado; rollback coberto por testes e validação anterior com `RegisterHotKey`.
 - [x] `Esc` recolhe o painel; foco volta ao botão de expandir. **(auto)** — altura voltou a 56 e `document.activeElement` passou a ser `Expandir painel`.
-- [ ] Clique esquerdo na bandeja alterna barras.
-- [ ] Menu da bandeja: Mostrar/ocultar, Configurações e Sair.
+- [x] Clique esquerdo na bandeja alterna barras. **(auto)** — `Invoke` no ícone AWA alternou `visible → hidden → visible`.
+- [x] Menu da bandeja: Mostrar/ocultar, Configurações e Sair. **(auto)** — menu nativo com os três itens; Mostrar/ocultar alternou as barras, Configurações abriu Settings e Sair encerrou o app.
 - [x] Menu de contexto da barra funciona quando a bandeja falha. **(auto)** — `window-manager` cria e executa o menu da barra com `WINDOW_TRAY_FAILED`.
 - [ ] Selecionar task, iniciar/pausar foco e abrir work item no navegador.
 
@@ -106,7 +106,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
 - Settings transparente: captura nativa mostrou o card flutuante sem retângulo; CDP mediu alpha 0 no entorno e `#0F141A` no card.
 - Settings posicionado abaixo da barra: `x = 700`, `y = 84` em 1920×1040 (barra em `y = 20`, altura 56, gap 8); testes cobrem display secundário e clamp.
-- Frames/plugin: `02`–`10` agora são gerados sem fill; os PNGs em `assets/screens` ainda são da exportação anterior e precisam ser reexportados com alpha.
+- Bandeja: clique esquerdo alternou `visible → hidden → visible`; menu nativo expôs Mostrar/ocultar, Configurações e Sair; Sair encerrou com shutdown de 6,1 ms.
+- Frames/plugin: `02`–`10` gerados sem fill e reexportados com alpha em 21/11/2026; amostras confirmaram `A=0` no entorno e `A=255` no card.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
 - Mídia: `prefers-reduced-motion` desativou a transição do chevron (0,14 s → 0 s); `forced-colors` manteve texto legível e foco de teclado com outline sólido de 2 px.
