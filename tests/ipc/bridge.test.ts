@@ -825,6 +825,10 @@ describe('IPC bridge', () => {
       warning: connectWarning,
     });
 
+    harness.gateway.getConnection.mockReturnValue({
+      ...CONNECTION,
+      status: 'offline',
+    });
     await harness.invoke(
       'settings:connect',
       {

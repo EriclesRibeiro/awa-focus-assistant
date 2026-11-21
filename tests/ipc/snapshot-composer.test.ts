@@ -169,6 +169,28 @@ describe('SnapshotComposer', () => {
     ).toBeDefined();
   });
 
+  it('drops stale connection warnings after the connection succeeds', () => {
+    const harness = createComposer();
+    const stale: AdoWarning = {
+      code: 'ADO_NOT_CONNECTED',
+      severity: 'info',
+      message: 'Sem conexão.',
+      action: 'reconnect',
+    };
+    harness.warnings.push([stale]);
+
+    expect(
+      harness.composer
+        .composeBar()
+        .warnings.some((warning) => warning.code === 'ADO_NOT_CONNECTED'),
+    ).toBe(false);
+
+    harness.setConnection({ ...CONNECTED, status: 'disconnected' });
+    expect(harness.composer.composeBar().warnings).toContainEqual(
+      expect.objectContaining({ code: 'ADO_NOT_CONNECTED', action: 'reconnect' }),
+    );
+  });
+
   it('surfaces a shortcut conflict until it is resolved', () => {
     const harness = createComposer();
 

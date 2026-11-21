@@ -43,6 +43,14 @@ export interface SnapshotComposerOptions {
   shortcutStatus: () => ShortcutStatus;
 }
 
+const CONNECTION_WARNING_STATUS: Record<string, ConnectionView['status']> = {
+  ADO_NOT_CONNECTED: 'disconnected',
+  ADO_OFFLINE: 'offline',
+  ADO_UNAUTHORIZED: 'expired',
+  ADO_FORBIDDEN: 'forbidden',
+  ADO_MISSING_SECRET: 'missing-secret',
+};
+
 export class SnapshotComposer {
   private barRevision = 0;
   private settingsRevision = 0;
@@ -154,6 +162,10 @@ export class SnapshotComposer {
     }
 
     for (const warning of this.options.warnings.list()) {
+      const expectedStatus = CONNECTION_WARNING_STATUS[warning.code];
+      if (expectedStatus && expectedStatus !== connection.status) {
+        continue;
+      }
       merged.delete(warning.id);
       merged.set(warning.id, warning);
     }
