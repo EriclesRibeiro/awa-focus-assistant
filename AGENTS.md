@@ -41,6 +41,7 @@ pnpm verify:package
 pnpm secret:smoke
 pnpm secret:smoke:packaged
 pnpm smoke:app
+pnpm soak:app
 pnpm format:check
 pnpm clean
 ```

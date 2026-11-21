@@ -30,6 +30,7 @@ try {
   const bar = await waitForTarget('/bar.html');
   await waitForSelector(bar, '[aria-label="Abrir configurações"]');
   await waitForSelector(bar, '[aria-label="Expandir painel"]');
+  await waitForLog('window.tray.created');
   const barText = await evaluate(bar, 'document.body?.innerText ?? ""');
   if (!barText.includes('0:00') && !barText.includes(':')) {
     throw new Error('A barra não exibiu o timer.');
@@ -69,9 +70,7 @@ try {
   if (bars.length !== 1) {
     throw new Error(`Esperava uma barra após a segunda instância, vi ${bars.length}.`);
   }
-  const secondInstanceLog = readNewLogLines(initialLogLines).some((line) =>
-    line.includes('window.second_instance'),
-  );
+  const secondInstanceLog = await waitForLog('window.second_instance');
   if (!secondInstanceLog) {
     throw new Error('A primeira instância não registrou window.second_instance.');
   }
@@ -82,14 +81,14 @@ try {
     throw new Error('O app não encerrou após Browser.close.');
   }
   exiting = true;
-  const shutdownLog = readNewLogLines(initialLogLines).some((line) =>
-    line.includes('window.shutdown.completed'),
-  );
+  const shutdownLog = await waitForLog('window.shutdown.completed');
   if (!shutdownLog) {
     throw new Error('O shutdown coordenado não registrou window.shutdown.completed.');
   }
 
-  console.log('smoke:app OK — barra, atalho, painel, Settings, instância única e shutdown');
+  console.log(
+    'smoke:app OK — barra, bandeja, atalho, painel, Settings, instância única e shutdown',
+  );
 } catch (error) {
   const message = error instanceof Error ? error.message : String(error);
   console.error(`smoke:app FAIL — ${message}`);
@@ -300,6 +299,17 @@ function readNewLogLines(fromLine) {
   return readFileSync(logPath, 'utf8')
     .split(/\r?\n/)
     .slice(Math.max(0, fromLine - 1));
+}
+
+async function waitForLog(text, timeoutMs = 5_000) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    if (readNewLogLines(initialLogLines).some((line) => line.includes(text))) {
+      return true;
+    }
+    await sleep(200);
+  }
+  return false;
 }
 
 function sleep(ms) {

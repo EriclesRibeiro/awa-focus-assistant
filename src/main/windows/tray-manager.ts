@@ -35,6 +35,7 @@ export class TrayManager {
           { id: 'quit', label: 'Sair', click: this.options.onQuit },
         ],
       });
+      this.options.logger.info('window.tray.created');
     } catch (error) {
       this.handle = null;
       this.options.logger.error('window.tray.failed', {

@@ -33,6 +33,7 @@
     "secret:smoke": "node scripts/secret-smoke.mjs",
     "secret:smoke:packaged": "node scripts/secret-smoke-packaged.mjs",
     "smoke:app": "node scripts/smoke-app.mjs",
+    "soak:app": "node scripts/soak-app.mjs",
     "verify": "pnpm typecheck && pnpm lint && pnpm test",
     "clean": "rimraf out release coverage"
   },

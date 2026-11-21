@@ -865,6 +865,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 | `window.shortcut.failed` | `warn` | `accelerator`, `code` | Conflito/inválido |
 | `window.settings.opened` | `info` | `windowId` | Abrir/focar |
 | `window.settings.closed` | `debug` | `windowId` | Fechar |
+| `window.tray.created` | `info` | — | Bandeja criada |
 | `window.tray.failed` | `error` | `code` | Bandeja indisponível |
 | `window.second_instance` | `info` | — | Segunda instância |
 | `window.shutdown.completed` | `info` | `durationMs`, `persisted`, `timedOut` | Fim do shutdown |
@@ -923,7 +924,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 - Atalho livre, ocupado por outra ferramenta e troca em Settings.
 - Bandeja: clique, menu, Sair; reinício.
 - Tela cheia exclusiva, UAC e secure desktop (limitação conhecida).
-- 24 h aberto: memória ≤250 MB com 2 monitores; CPU idle <1%.
+- 24 h aberto: memória privada ≤250 MB com 2 monitores; CPU idle <1%.
 - Suspender/retomar/hibernar; desligar pelo Windows.
 - Tema claro/escuro.
 

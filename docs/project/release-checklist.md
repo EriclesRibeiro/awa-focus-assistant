@@ -14,7 +14,7 @@
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
 | Keyring no Node e empacotado | `pnpm secret:smoke` + `pnpm secret:smoke:packaged` | ✅ |
-| Smoke do app empacotado | `pnpm smoke:app` — barra, atalho global, painel, Settings, instância única e shutdown | ✅ |
+| Smoke do app empacotado | `pnpm smoke:app` — barra, bandeja, atalho global, painel, Settings, instância única e shutdown | ✅ |
 | CI Windows | [run 44836621437](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/44836621437) | ✅ |
 | CSP/XSS e conteúdo hostil | testes de segurança + tests/renderer | ✅ |
 | Teclado, foco, aria e modal | tests/renderer/accessibility + UI tests | ✅ |
@@ -69,7 +69,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [ ] Suspender/retomar: timer pausa/retoma uma vez; sessão continua.
 - [ ] Bloquear/desbloquear: timer não pausa.
 - [ ] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s.
-- [ ] 24 h aberto com 2 monitores: memória ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico.
+- [ ] 24 h aberto com 2 monitores: memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
 - [ ] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick.
 
 ### 2.5 Acessibilidade
@@ -85,10 +85,11 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 ### 3.1 Última execução local (2026-11-21)
 
-- `pnpm smoke:app`: OK — barra, atalho (visible → hidden → visible), painel, Settings, instância única e shutdown.
+- `pnpm smoke:app`: OK — barra, bandeja, atalho (visible → hidden → visible), painel, Settings, instância única e shutdown.
 - Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
+- `pnpm soak:app`: script validado em execução curta (12 s; ~207 MB privados, CPU ~0%); o soak de 24 h continua pendente.
 - Monitores/DPI: não executado — apenas 1 monitor em 100%.
 - Soak de 24 h: pendente.
 - Esta execução não substitui a matriz em máquina limpa.

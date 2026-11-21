@@ -273,10 +273,11 @@ describe('TrayManager', () => {
     const onToggleBars = vi.fn();
     const onOpenSettings = vi.fn();
     const onQuit = vi.fn();
+    const logger = new RecordingLogger();
     const manager = new TrayManager({
       port,
       iconPath: 'tray.ico',
-      logger: new RecordingLogger(),
+      logger,
       onToggleBars,
       onOpenSettings,
       onQuit,
@@ -285,6 +286,7 @@ describe('TrayManager', () => {
     manager.create();
 
     expect(port.created?.items.map((item) => item.id)).toEqual(['toggle', 'settings', 'quit']);
+    expect(logger.records.some((record) => record.event === 'window.tray.created')).toBe(true);
 
     port.clickItem('toggle');
     expect(onToggleBars).toHaveBeenCalledOnce();
