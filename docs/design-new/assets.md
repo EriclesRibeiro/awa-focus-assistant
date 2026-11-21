@@ -22,7 +22,7 @@ Screenshots: **11** · Exports: **0** · Imagens: **0**
 | 10 / Settings — Preferences | [assets/screens/10-settings-preferences--29-608.png](assets/screens/10-settings-preferences--29-608.png) |
 <!-- fe:auto:end:screenshots -->
 
-> **Pendência de exportação:** os frames `02`–`10` passaram a ser gerados sem fill no plugin. Os PNGs atuais ainda têm o fundo `#080B0F` da exportação anterior; rode o plugin e reexporte com alpha.
+> **Exportação atual:** os PNGs `02`–`10` foram reexportados em 2x com alpha (`A=0` no entorno) em 21/11/2026. O card/barra permanece opaco e a sombra aparece como alpha baixo ao redor do card.
 
 <!-- fe:auto:start:exports -->
 _Nenhum export gerado._
