@@ -85,7 +85,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Navegação completa por Tab/Shift+Tab; foco visível. **(auto)** — 10 controles na barra/painel, 6 em Conexão e 7 em Preferências alcançáveis; foco com outline ≥ 2 px e `Shift+Tab` retornando ao último controle.
 - [x] `aria-expanded`, `aria-selected`, `aria-current`, `role=alert` e labels conferidos. **(auto)** — testes de UI e axe WCAG A/AA.
 - [x] Diálogos prendem o foco; `Esc` cancela; foco retorna ao botão de origem. **(auto)** — `accessibility.test` cobre Tab/Shift+Tab, Escape e retorno de foco.
-- [x] Zoom 200% sem perda de conteúdo. **(auto)** — `webContents` 2x: barra 230×292 com título em 2 linhas e Settings 260×300 com título/abas/footer; zero overflow horizontal e conteúdo vertical rolável. O título compacto usa clamp/tooltip por limitação dos 230 px.
+- [x] Zoom 200% sem perda de conteúdo. **(auto)** — `webContents` 2x: expandida 230×292 com título em 2 linhas; recolhida 230×28 com uma linha e meta oculta; Settings 260×300 com título/abas/footer. Zero overflow; conteúdo vertical rolável; título completo em tooltip/ARIA.
 - [x] `prefers-reduced-motion` e `forced-colors` preservam leitura e foco. **(auto)** — emulação CDP: transição caiu de 0,14 s para 0 s; capturas em forced-colors mantiveram texto e foco de teclado visível (2 px solid).
 - [ ] Leitor de tela anuncia título, estado, timer, avisos e erros.
 
@@ -109,7 +109,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Bandeja: clique esquerdo alternou `visible → hidden → visible`; menu nativo expôs Mostrar/ocultar, Configurações e Sair; Sair encerrou com shutdown de 6,1 ms.
 - Janelas: quatro posições de taskbar, dois displays, add/remove de monitor, escala 1.5 e “somente uma expandida” cobertos por `display-layout`/`window-manager`; observação física multi-monitor continua recomendada.
 - Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
-- Zoom webContents 200%: sem overflow horizontal; barra com título em 2 linhas e Settings com título/abas/footer visíveis e conteúdo rolável. O título compacto usa clamp/tooltip.
+- Zoom webContents 200%: expandida sem overflow horizontal, barra com título em 2 linhas e Settings com conteúdo rolável; recolhida em 230×28 usa uma linha, oculta a meta e mantém timer/controles sem clipping.
 - Frames/plugin: `02`–`10` gerados sem fill e reexportados com alpha em 21/11/2026; amostras confirmaram `A=0` no entorno e `A=255` no card.
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
