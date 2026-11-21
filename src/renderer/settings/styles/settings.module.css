@@ -488,6 +488,118 @@
   margin-top: 8px;
 }
 
+@media (max-width: 340px) {
+  .settings {
+    padding: 12px;
+  }
+
+  .surface {
+    padding: 16px;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .closeButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tabs {
+    gap: 18px;
+    margin-top: 10px;
+  }
+
+  .tab {
+    min-height: 30px;
+    padding-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .content {
+    margin-top: 10px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 11px;
+  }
+
+  .footerMeta {
+    text-align: left;
+  }
+
+  .form {
+    gap: 12px;
+  }
+
+  .field {
+    gap: 6px;
+  }
+
+  .input,
+  .shortcutField {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .fieldHint {
+    font-size: 11px;
+  }
+
+  .formActions,
+  .actions {
+    gap: 12px;
+  }
+
+  .actionButton {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .statusBox {
+    padding: 12px;
+  }
+
+  .statusTitle {
+    font-size: 16px;
+  }
+
+  .statusSubtitle,
+  .note,
+  .preferenceText {
+    font-size: 12px;
+  }
+
+  .accountValue {
+    font-size: 14px;
+  }
+
+  .preferenceTitle {
+    font-size: 14px;
+  }
+
+  .preferenceBlock {
+    margin-bottom: 16px;
+  }
+
+  .warningBanner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .warningMessage {
+    font-size: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toggle,
   .toggleKnob {

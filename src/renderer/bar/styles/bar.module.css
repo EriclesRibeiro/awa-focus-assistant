@@ -591,6 +591,138 @@
   font-weight: 600;
 }
 
+@media (max-width: 340px) {
+  .compactBar {
+    gap: 5px;
+    padding: 0 8px;
+  }
+
+  .accent {
+    width: 2px;
+    height: 20px;
+  }
+
+  .compactBar .barIcon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .titleBlock {
+    gap: 1px;
+  }
+
+  .title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.15;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .meta {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .timer {
+    font-size: 11px;
+  }
+
+  .warningIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .panelHeader {
+    gap: 8px;
+  }
+
+  .panelTitle {
+    font-size: 20px;
+  }
+
+  .panelSubtitle {
+    font-size: 12px;
+  }
+
+  .closeButton {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tabs {
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .tab {
+    min-height: 30px;
+    font-size: 13px;
+  }
+
+  .warnings {
+    margin-top: 8px;
+  }
+
+  .banner {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .bannerText {
+    font-size: 12px;
+  }
+
+  .panelBody {
+    margin-top: 8px;
+  }
+
+  .taskRow {
+    gap: 8px;
+    padding: 6px 8px;
+  }
+
+  .rowTitle {
+    font-size: 14px;
+  }
+
+  .rowMeta,
+  .rowTotal {
+    font-size: 12px;
+  }
+
+  .panelFooter {
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+
+  .footerLink,
+  .footerStatus {
+    font-size: 12px;
+  }
+
+  .details {
+    gap: 16px;
+  }
+
+  .bodyText,
+  .criteriaList,
+  .detailsSession {
+    font-size: 12px;
+  }
+
+  .detailsActions {
+    gap: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chevron {
     transition: none;

@@ -80,7 +80,7 @@ export function CompactBar({
 
       {focus ? <TimerText focus={focus} ticks={ticks} /> : null}
 
-      <IconButton label="Abrir configurações" onClick={onOpenSettings}>
+      <IconButton label="Abrir configurações" className={styles.barIcon} onClick={onOpenSettings}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path
             d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"
@@ -96,6 +96,7 @@ export function CompactBar({
         label={expanded ? 'Recolher painel' : 'Expandir painel'}
         aria-expanded={expanded}
         aria-controls="awa-expanded-panel"
+        className={styles.barIcon}
         onClick={onToggleExpanded}
       >
         <svg
