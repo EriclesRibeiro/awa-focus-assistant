@@ -21,7 +21,7 @@ export class ElectronWindowFactory implements WindowFactory {
       ...toRect(bounds),
       title: 'AWA',
       frame: false,
-      transparent: false,
+      transparent: true,
       resizable: false,
       movable: false,
       skipTaskbar: true,
@@ -29,7 +29,7 @@ export class ElectronWindowFactory implements WindowFactory {
       hasShadow: true,
       thickFrame: false,
       show: false,
-      backgroundColor: '#0F141A',
+      backgroundColor: '#00000000',
       webPreferences: this.webPreferences(),
     });
     this.applyAlwaysOnTop(window);

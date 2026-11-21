@@ -46,6 +46,8 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 - [ ] Taskbar embaixo, no topo, à esquerda e à direita.
 - [ ] Barra centralizada e 20 DIP abaixo da workArea em cada tela.
+- [ ] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos.
+- [ ] Aba ativa com indicador reto sob o texto, sem arco/circularidade.
 - [ ] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena.
 - [ ] Título longo com ellipsis, sem overflow.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.

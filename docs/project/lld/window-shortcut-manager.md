@@ -206,7 +206,7 @@ classDiagram
 
 | Item | Decisão | Motivo |
 |---|---|---|
-| Barra | `frame: false`, `transparent: false`, `resizable: false`, `movable: false`, `skipTaskbar: true`, `alwaysOnTop: true`, `hasShadow: true`, `thickFrame: false` | Barra flutuante opaca; borda 1 px e sombra nativa sutil |
+| Barra | `frame: false`, `transparent: true`, `resizable: false`, `movable: false`, `skipTaskbar: true`, `alwaysOnTop: true`, `hasShadow: true`, `thickFrame: false` | Barra flutuante com cantos arredondados reais; `backgroundColor: '#00000000'` e body transparente deixam a workArea aparecer nos cantos e no gap do painel |
 | Sempre no topo | `setAlwaysOnTop(true, 'screen-saver')` | Fica acima da maioria das janelas; limitação em fullscreen exclusivo documentada |
 | Exibição | `showInactive()` | Não rouba foco do editor |
 | Altura compacta | `56` DIP | Título, estado, timer e botões do design aprovado |
