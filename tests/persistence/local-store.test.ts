@@ -122,6 +122,24 @@ describe('LocalStore', () => {
     expect(loaded.sessions).toHaveLength(1);
   });
 
+  it('round-trips accented cache content as UTF-8', async () => {
+    const harness = await setup();
+    await harness.store.load();
+    await harness.store.initialize(SCOPE, CONFIG);
+    const title =
+      'Autentica\u00e7\u00e3o do portal: valida\u00e7\u00e3o de token e mensagens de erro';
+    await harness.store.saveCache({
+      fetchedAtUtc: NOW,
+      items: [{ ...makeCachedItem(1234), title }],
+    });
+
+    const reloaded = await harness.reload();
+    const loaded = await reloaded.store.load();
+
+    expect(loaded.cache.items[0]?.title).toBe(title);
+    expect(loaded.cache.items[0]?.title).not.toContain('\uFFFD');
+  });
+
   it('keeps the outbox durable when the sessions append fails, then flushes it', async () => {
     const faulty = new FaultyFileSystem(new NodeFileSystem(), [
       { operation: 'write', pathIncludes: 'sessions.json', skip: 1, times: 1 },
