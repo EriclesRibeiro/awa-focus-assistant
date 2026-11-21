@@ -213,7 +213,8 @@ classDiagram
 | Altura expandida | `584` DIP (barra 56 + gap 8 + painel 520), clamp `[264, workArea.height − 20]` | Painel de lista/detalhes sem cobrir a tela inteira |
 | Largura | `460` DIP, centralizada | Barra flutuante discreta; não ocupa a largura do monitor |
 | Posição | `x = workArea.x + (workArea.width − 460) / 2`, `y = workArea.y + 20` | Centralizada, com respiro de 20 DIP no topo; respeita a taskbar |
-| Settings | `520 × 600`, frame próprio sem barra nativa, header arrastável e X de fechar, `resizable: false` | Janela compacta do design aprovado; conteúdo rola se necessário |
+| Settings | `520 × 600`, `frame: false`, `transparent: true`, `backgroundColor: '#00000000'`, `hasShadow: false`, frame próprio sem barra nativa, header arrastável e X de fechar, `resizable: false` | Card arredondado com sombra CSS; o entorno de 20 px é transparente, como a barra, sem retângulo sólido |
+| Posição do Settings | Centralizado abaixo da barra do display de origem, com `8` DIP de gap e clamp na `workArea` | Mantém o Settings próximo da barra, como o painel expandido; abre no monitor correto |
 | Renderer | `bar.html` e `settings.html`; `preload/index.js`; partição `awa-ui` | Dois bundles; Settings fora do renderer da barra |
 | Tema | Dark-only (`#080B0F` / `#0F141A` / `#141B23`, acento `#7CC7FF`) | Design aprovado para a V1; sem tema claro |
 | Partição | `awa-ui` (não persistente) | Sem cookies/cache remoto; isolamento do renderer |
@@ -645,11 +646,12 @@ sequenceDiagram
   participant W as WindowManager
   participant S as SettingsWindow
   participant I as IPC
-  T->>W: openSettings()
+  T->>W: openSettings(displayId)
+  W->>W: computeSettingsBounds(display)
   alt existe
-    W->>S: show()/focus()
+    W->>S: setBounds + show()/focus()
   else
-    W->>S: create(show:false)
+    W->>S: create(show:false) + setBounds
     W->>I: registry.register('settings')
     S->>S: load settings.html
     S->>S: show()
@@ -657,6 +659,8 @@ sequenceDiagram
   S->>I: settings:getState
   S->>W: closed → unregister + destroy
 ```
+
+- O Settings abre centralizado abaixo da barra do display de origem, com `SETTINGS_GAP_DIP` (8) e clamp na `workArea`.
 
 ### 8.7 Segunda instância
 

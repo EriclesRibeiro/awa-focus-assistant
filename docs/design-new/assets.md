@@ -22,6 +22,8 @@ Screenshots: **11** · Exports: **0** · Imagens: **0**
 | 10 / Settings — Preferences | [assets/screens/10-settings-preferences--29-608.png](assets/screens/10-settings-preferences--29-608.png) |
 <!-- fe:auto:end:screenshots -->
 
+> **Pendência de exportação:** os frames `02`–`10` passaram a ser gerados sem fill no plugin. Os PNGs atuais ainda têm o fundo `#080B0F` da exportação anterior; rode o plugin e reexporte com alpha.
+
 <!-- fe:auto:start:exports -->
 _Nenhum export gerado._
 <!-- fe:auto:end:exports -->

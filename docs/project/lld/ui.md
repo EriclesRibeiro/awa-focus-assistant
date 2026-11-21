@@ -71,7 +71,9 @@ Este documento cobre os dois renderers React do AWA: a **Bar UI** (compacta e ex
 - Sem `console.log` em produção; erros de desenvolvimento usam `console.error`.
 - **Design aprovado (V1):** página `AWA — New Concept` no Figma; dark-only; barra 460×56, painel 460×520 (total 584 DIP) e Settings 520×600. Tokens e componentes em [`docs/design-new`](../../design-new/README.md).
 - **Tipografia do design:** Inter + JetBrains Mono; labels 11 px uppercase, meta 12 px, corpo 14 px e timer mono 14 px.
-- **Cores do design:** `#080B0F` page, `#0F141A` surface, `#141B23` raised, `#7CC7FF` accent; success `#6FD3A2`, warning `#F2C36B`, danger `#FF8E8E`.
+- **Cores do design:** `#080B0F` page (fallback/estados internos), `#0F141A` surface, `#141B23` raised, `#7CC7FF` accent; success `#6FD3A2`, warning `#F2C36B`, danger `#FF8E8E`.
+- **Fundos das janelas:** barra e Settings são transparentes; o conteúdo visível é o card com `--color-surface`, borda `#222D39` e sombra. Não há retângulo `#080B0F` atrás da janela.
+- **Posição do Settings:** centralizado abaixo da barra do display que o abriu, com 8 DIP de gap e clamp na `workArea`.
 - **Composição da barra:** settings + chevron na compacta; abas Tasks/Detalhes no painel; não há botão de lista separado.
 
 ## 3. Estrutura de módulos

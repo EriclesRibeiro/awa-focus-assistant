@@ -87,6 +87,12 @@
     const section = (parent, label, x, y) =>
       txt(parent, label, label, F.semibold, 11, 14, H.textTertiary, x, y, 300, { upper: true, ls: 8 });
 
+    const screenFrame = (name, x, y, w, h) => {
+      const f = frame(page, name, x, y, w, h, null, null, 0);
+      f.fills = [];
+      return f;
+    };
+
     const divider = (parent, x, y, w) => frame(parent, 'Divider', x, y, w, 1, H.borderSubtle, null, 0);
 
     const iconAt = (parent, svg, x, y) => {
@@ -257,13 +263,13 @@
     removeIf('03 / Bar — Focused');
     removeIf('04 / Bar — Offline');
 
-    const barEmptyFrame = frame(page, '02 / Bar — Empty', 0, 800, 480, 96, H.page, null, 0);
+    const barEmptyFrame = screenFrame('02 / Bar — Empty', 0, 800, 480, 96);
     barInstance(barEmptyFrame, 10, 20, { title: 'Nenhuma task em foco', meta: 'Conecte-se para começar', timer: false, empty: true });
 
-    const barFocusedFrame = frame(page, '03 / Bar — Focused', 0, 920, 480, 96, H.page, null, 0);
+    const barFocusedFrame = screenFrame('03 / Bar — Focused', 0, 920, 480, 96);
     barInstance(barFocusedFrame, 10, 20, { title: 'Refatorar fluxo de autenticação', meta: '#4821 · Em andamento', timer: '24:32' });
 
-    const barOfflineFrame = frame(page, '04 / Bar — Offline', 0, 1040, 480, 96, H.page, null, 0);
+    const barOfflineFrame = screenFrame('04 / Bar — Offline', 0, 1040, 480, 96);
     barInstance(barOfflineFrame, 10, 20, { title: 'Refatorar fluxo de autenticação', meta: '#4821 · Em andamento', timer: '24:32', offline: true });
 
     // 4. Painéis
@@ -292,7 +298,7 @@
     };
 
     // Tasks
-    const tasksScreen = frame(page, '05 / Panel — Tasks', 560, 800, 480, 620, H.page, null, 0);
+    const tasksScreen = screenFrame('05 / Panel — Tasks', 560, 800, 480, 620);
     barInstance(tasksScreen, 10, 20, { title: 'Refatorar fluxo de autenticação', meta: '#4821 · Em andamento', timer: '24:32' });
     const tasksPanel = panelBase(tasksScreen);
     panelHeader(tasksPanel, 'Tasks', 'TechnoCloud · Portal');
@@ -306,7 +312,7 @@
     panelFooter(tasksPanel, 'Conectado', H.success);
 
     // Details
-    const detailsScreen = frame(page, '06 / Panel — Details', 560, 1444, 480, 620, H.page, null, 0);
+    const detailsScreen = screenFrame('06 / Panel — Details', 560, 1444, 480, 620);
     barInstance(detailsScreen, 10, 20, { title: 'Refatorar fluxo de autenticação', meta: '#4821 · Em andamento', timer: '24:32' });
     const detailsPanel = panelBase(detailsScreen);
     panelHeader(detailsPanel, 'Detalhes', '#4821 · Em andamento');
@@ -322,7 +328,7 @@
     button(detailsPanel, 180, 420, 'Ghost', 'Recolher');
 
     // Warning
-    const warningScreen = frame(page, '07 / Panel — Warning', 560, 2088, 480, 620, H.page, null, 0);
+    const warningScreen = screenFrame('07 / Panel — Warning', 560, 2088, 480, 620);
     barInstance(warningScreen, 10, 20, { title: 'Refatorar fluxo de autenticação', meta: '#4821 · Em andamento', timer: '24:32', offline: true });
     const warningPanel = panelBase(warningScreen);
     panelHeader(warningPanel, 'Tasks', 'TechnoCloud · Portal');
@@ -356,7 +362,7 @@
     };
 
     // Connection
-    const connectionScreen = frame(page, '08 / Settings — Connection', 0, 1180, 520, 600, H.page, null, 0);
+    const connectionScreen = screenFrame('08 / Settings — Connection', 0, 1180, 520, 600);
     const connectionPanel = settingsBase(connectionScreen);
     settingsHeader(connectionPanel, 'connection');
     field(connectionPanel, 24, 120, 'ORGANIZAÇÃO', 'technocloud');
@@ -370,7 +376,7 @@
     settingsFooter(connectionPanel, 'Não conectado', H.textTertiary);
 
     // Connected
-    const connectedScreen = frame(page, '09 / Settings — Connected', 0, 1804, 520, 600, H.page, null, 0);
+    const connectedScreen = screenFrame('09 / Settings — Connected', 0, 1804, 520, 600);
     const connectedPanel = settingsBase(connectedScreen);
     settingsHeader(connectedPanel, 'connection');
     const statusCard = frame(connectedPanel, 'StatusCard', 24, 120, 432, 64, H.raised, H.borderSubtle, 10);
@@ -391,7 +397,7 @@
     settingsFooter(connectedPanel, 'Conectado', H.success);
 
     // Preferences
-    const prefsScreen = frame(page, '10 / Settings — Preferences', 0, 2428, 520, 600, H.page, null, 0);
+    const prefsScreen = screenFrame('10 / Settings — Preferences', 0, 2428, 520, 600);
     const prefsPanel = settingsBase(prefsScreen);
     settingsHeader(prefsPanel, 'preferences');
     section(prefsPanel, 'Automação', 24, 120);

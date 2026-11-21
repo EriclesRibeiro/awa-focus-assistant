@@ -33,7 +33,7 @@ Não há acesso à rede, não há dependências e não há custo de MCP.
 
 ## Exportar os frames para a documentação
 
-Depois de rodar o plugin, exporte os seis frames para `docs/design-new/assets/screens/` em **PNG 2x**. Selecione o **frame** (não o grupo interno) e mantenha o fundo/margens do frame.
+Depois de rodar o plugin, exporte os seis frames para `docs/design-new/assets/screens/` em **PNG 2x**. Selecione o **frame** (não o grupo interno) e mantenha o fundo/margens do frame. Os frames `02`–`10` são criados **sem fill de fundo** (xadrez no Figma); exporte com transparência (PNG-24/alpha), mantendo apenas o card/barra e a sombra.
 
 | Frame | Arquivo esperado |
 |---|---|
@@ -44,7 +44,7 @@ Depois de rodar o plugin, exporte os seis frames para `docs/design-new/assets/sc
 | `09 / Settings — Connected` | `09-settings-connected--<node-id>.png` |
 | `10 / Settings — Preferences` | `10-settings-preferences--<node-id>.png` |
 
-O sufixo `--<node-id>` é opcional. Para obtê-lo, use **Copy link to selection** e troque `:` por `-` no nome. Os frames de painel têm 480×620 e os de Settings 520×600; em 2x, os PNGs ficam com 960×1240 e 1040×1200.
+O sufixo `--<node-id>` é opcional. Para obtê-lo, use **Copy link to selection** e troque `:` por `-` no nome. Os frames de painel têm 480×620 e os de Settings 520×600; em 2x, os PNGs ficam com 960×1240 e 1040×1200. Como os frames não têm fill, o PNG deve ter alpha 0 no entorno; o card/barra permanece opaco.
 
 ## Se o Figma reclamar do `id`
 
@@ -60,5 +60,6 @@ O `manifest.json` usa um `id` local. Se a sua versão do Figma recusar, crie um 
 - O header do painel deve mostrar título, escopo e X; a aba ativa usa uma linha reta.
 - O footer do painel deve mostrar link e status; Details mostra sessão/total e ações.
 - Settings deve abrir em Conexão com abas, formulário, footer `AWA … · Windows` e sem barra de rolagem em 520×600.
+- O entorno da barra/painel e do Settings deve ser transparente (xadrez no Figma), sem retângulo `#080B0F`; o card mantém `#0F141A`, borda e sombra.
 
 Se algo falhar, o plugin mostra a mensagem no canto inferior direito; copie a mensagem e me envie.
