@@ -4,7 +4,7 @@ import type { TickStore } from '../../shared/stores/tick-store';
 import { connectionLabel } from '../../shared/format/state';
 import type { StateTone } from '../../shared/format/state';
 import type { ConnectionStatus } from '@shared/domain/ado';
-import { StatusDot } from './status-dot';
+import { StatusDot } from '../../shared/components/status-dot';
 import { TimerText } from './timer-text';
 import styles from '../styles/bar.module.css';
 
@@ -53,7 +53,29 @@ export function CompactBar({
       <span className={styles.srOnly}>Conexão: {connectionLabel(connection)}</span>
 
       {hasWarnings ? (
-        <span className={styles.warningDot} role="img" aria-label="Há avisos" title="Há avisos" />
+        <svg
+          className={styles.warningIcon}
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          role="img"
+          aria-label="Há avisos"
+        >
+          <path
+            d="M12 3 22 21H2L12 3Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 9v5M12 17h.01"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
       ) : null}
 
       {focus ? <TimerText focus={focus} ticks={ticks} /> : null}

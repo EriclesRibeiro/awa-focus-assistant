@@ -3,10 +3,11 @@ import type { IpcResult } from '@shared/contracts/ipc';
 import type { WorkItemSummary } from '@shared/domain/ado';
 import type { FocusSnapshot } from '@shared/domain/focus';
 import { Button } from '../../shared/components/button';
-import { IconButton } from '../../shared/components/icon-button';
 import { InlineError } from '../../shared/components/inline-error';
+import { connectionLabel, connectionTone } from '../../shared/format/state';
 import type { DetailsEntry } from '../../shared/stores/bar-store';
 import type { TickStore } from '../../shared/stores/tick-store';
+import { StatusDot } from '../../shared/components/status-dot';
 import { TaskDetails } from './task-details';
 import { TaskList } from './task-list';
 import { WarningBanner } from './warning-banner';
@@ -29,11 +30,11 @@ export interface ExpandedPanelProps {
   onTab: (tab: PanelTab) => void;
   onShowMore: () => void;
   onSelect: (workItemId: number) => void;
-  onRefresh: () => void;
   onOpenSettings: () => void;
   onOpenWorkItem: (workItemId: number) => Promise<IpcResult<unknown>>;
   onRetryDetails: (workItemId: number) => void;
   onWarningAction: (warning: WarningView) => void;
+  onCollapse: () => void;
 }
 
 export function ExpandedPanel({
@@ -51,20 +52,77 @@ export function ExpandedPanel({
   onTab,
   onShowMore,
   onSelect,
-  onRefresh,
   onOpenSettings,
   onOpenWorkItem,
   onRetryDetails,
   onWarningAction,
+  onCollapse,
 }: ExpandedPanelProps) {
   const focusView = focus?.focus ?? null;
   const focusedTask = focusView
     ? tasks.find((task) => task.workItemId === focusView.workItemId)
     : undefined;
   const entry = focusView ? details.get(focusView.workItemId) : undefined;
+  const subtitle =
+    tab === 'details'
+      ? focusView
+        ? `#${focusView.workItemId} · ${focusedTask?.state ?? 'Em foco'}`
+        : 'Nenhuma task em foco'
+      : state.scope
+        ? `${state.scope.organization} · ${state.scope.project}`
+        : 'Sem conexão';
+  const connection = state.connection.status;
+  const hideFocused =
+    connection === 'expired' || connection === 'forbidden' || connection === 'missing-secret';
 
   return (
     <section id="awa-expanded-panel" className={styles.panel} aria-label="Painel da barra">
+      <header className={styles.panelHeader}>
+        <div>
+          <h1 className={styles.panelTitle}>{tab === 'tasks' ? 'Tasks' : 'Detalhes'}</h1>
+          <p className={styles.panelSubtitle}>{subtitle}</p>
+        </div>
+        <button
+          type="button"
+          className={styles.closeButton}
+          aria-label="Fechar painel"
+          onClick={onCollapse}
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path
+              d="m6 6 12 12M18 6 6 18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div className={styles.tabs} role="tablist" aria-label="Painel">
+        <Button
+          variant="ghost"
+          role="tab"
+          aria-selected={tab === 'tasks'}
+          className={styles.tab}
+          data-active={tab === 'tasks' ? 'true' : undefined}
+          onClick={() => onTab('tasks')}
+        >
+          Tasks
+        </Button>
+        <Button
+          variant="ghost"
+          role="tab"
+          aria-selected={tab === 'details'}
+          className={styles.tab}
+          data-active={tab === 'details' ? 'true' : undefined}
+          onClick={() => onTab('details')}
+        >
+          Detalhes
+        </Button>
+      </div>
+
       {state.warnings.length > 0 ? (
         <div className={styles.warnings}>
           {state.warnings.map((warning) => (
@@ -80,43 +138,6 @@ export function ExpandedPanel({
 
       {actionError ? <InlineError message={actionError} /> : null}
 
-      <div className={styles.panelToolbar}>
-        <div className={styles.tabs} role="tablist" aria-label="Painel">
-          <Button
-            variant="ghost"
-            role="tab"
-            aria-selected={tab === 'tasks'}
-            className={styles.tab}
-            data-active={tab === 'tasks' ? 'true' : undefined}
-            onClick={() => onTab('tasks')}
-          >
-            Tasks
-          </Button>
-          <Button
-            variant="ghost"
-            role="tab"
-            aria-selected={tab === 'details'}
-            className={styles.tab}
-            data-active={tab === 'details' ? 'true' : undefined}
-            onClick={() => onTab('details')}
-          >
-            Detalhes
-          </Button>
-        </div>
-        <IconButton label="Atualizar lista" onClick={onRefresh}>
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-            <path
-              d="M20 12a8 8 0 1 1-2.3-5.7M20 4v6h-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </IconButton>
-      </div>
-
       <div
         className={styles.panelBody}
         role="tabpanel"
@@ -131,6 +152,7 @@ export function ExpandedPanel({
             visibleCount={visibleCount}
             busyId={busyId}
             hasScope={state.scope !== null}
+            hideFocused={hideFocused}
             onShowMore={onShowMore}
             onSelect={onSelect}
             onOpenSettings={onOpenSettings}
@@ -138,13 +160,35 @@ export function ExpandedPanel({
         ) : (
           <TaskDetails
             focus={focusView}
-            task={focusedTask}
             entry={entry}
+            ticks={ticks}
             onOpenWorkItem={onOpenWorkItem}
             onRetry={onRetryDetails}
+            onCollapse={onCollapse}
           />
         )}
       </div>
+
+      {tab === 'tasks' ? (
+        <footer className={styles.panelFooter}>
+          <button
+            type="button"
+            className={styles.footerLink}
+            disabled={!focusView}
+            onClick={() => {
+              if (focusView) {
+                void onOpenWorkItem(focusView.workItemId);
+              }
+            }}
+          >
+            Abrir no Azure DevOps
+          </button>
+          <span className={styles.footerStatus}>
+            <StatusDot tone={connection === 'offline' ? 'danger' : connectionTone(connection)} />
+            <span>{connectionLabel(connection)}</span>
+          </span>
+        </footer>
+      ) : null}
     </section>
   );
 }

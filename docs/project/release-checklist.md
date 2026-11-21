@@ -8,8 +8,8 @@
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
-| Tipos, lint e 529 testes | `pnpm verify` | ✅ |
-| Cobertura | `pnpm test:coverage` — 93,8% linhas / 87,3% branches | ✅ |
+| Tipos, lint e 532 testes | `pnpm verify` | ✅ |
+| Cobertura | `pnpm test:coverage` — 94,0% linhas / 87,1% branches | ✅ |
 | Performance | `pnpm test:perf` — 5 testes; LocalStore com melhor de 3 rodadas no CI | ✅ |
 | Build | `pnpm build` | ✅ |
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
@@ -49,6 +49,9 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [ ] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos.
 - [ ] Aba ativa com indicador reto sob o texto, sem arco/circularidade.
 - [ ] Estado vazio sem timer; ponto de status na linha do metadado, alinhado ao título.
+- [ ] Painel Tasks com header, escopo, X, seções Em foco/Outras tasks e footer link/status.
+- [ ] Detalhes com critérios em bullets, sessão/total e ações Abrir/Recolher.
+- [ ] Settings em abas Conexão/Preferências, X no header, footer de status/versão e sem scrollbar em 520×600.
 - [ ] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena.
 - [ ] Título longo com ellipsis, sem overflow.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.
@@ -93,6 +96,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
 - `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
+- QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
 - Monitores/DPI: não executado — apenas 1 monitor em 100%.
 - Soak de 24 h: pendente.
 - Esta execução não substitui a matriz em máquina limpa.

@@ -160,7 +160,8 @@ export function ConnectionForm({
           error={errors.pat}
           autoComplete="new-password"
           disabled={pending}
-          hint="O PAT é enviado apenas para o processo principal e não é armazenado na interface."
+          hint="Armazenado com segurança neste dispositivo."
+          hintIcon
           onChange={(value) => {
             setPat(value);
             clearError('pat');
@@ -176,10 +177,20 @@ export function ConnectionForm({
       ) : null}
 
       <div className={styles.formActions}>
-        <Button type="submit" variant="primary" disabled={pending}>
+        <Button type="submit" variant="primary" className={styles.actionButton} disabled={pending}>
           {pending ? 'Validando…' : submitLabel(mode)}
         </Button>
-        {mode === 'connect' || mode === 'renew' ? (
+        {canCancel ? (
+          <Button
+            variant="ghost"
+            className={`${styles.actionButton} ${styles.textButton}`}
+            disabled={pending}
+            onClick={onCancel}
+          >
+            Cancelar
+          </Button>
+        ) : null}
+        {mode === 'renew' ? (
           <Button
             variant="ghost"
             disabled={pending || tokenPage.state.status === 'pending'}
@@ -190,12 +201,9 @@ export function ConnectionForm({
             Abrir página de tokens
           </Button>
         ) : null}
-        {canCancel ? (
-          <Button variant="ghost" disabled={pending} onClick={onCancel}>
-            Cancelar
-          </Button>
-        ) : null}
       </div>
+
+      <p className={styles.formNote}>A validação acontece antes de salvar o PAT.</p>
 
       <Modal
         open={confirm !== null}
@@ -236,6 +244,7 @@ function Field({
   value,
   error,
   hint,
+  hintIcon = false,
   type = 'text',
   autoComplete,
   disabled,
@@ -246,6 +255,7 @@ function Field({
   value: string;
   error?: string;
   hint?: string;
+  hintIcon?: boolean;
   type?: 'text' | 'password';
   autoComplete: string;
   disabled: boolean;
@@ -268,6 +278,17 @@ function Field({
       />
       {hint ? (
         <span id={`${id}-hint`} className={styles.fieldHint}>
+          {hintIcon ? (
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path
+                d="M7 10V8a5 5 0 0 1 10 0v2M5 10h14v10H5V10Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+            </svg>
+          ) : null}
           {hint}
         </span>
       ) : null}

@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import type { SettingsState } from '@shared/contracts/settings';
-import { Badge } from '../../shared/components/badge';
 import { Button } from '../../shared/components/button';
+import { StatusDot } from '../../shared/components/status-dot';
+import { formatRelativeTime } from '../../shared/format/relative-time';
 import { connectionLabel, connectionTone } from '../../shared/format/state';
 import type { SettingsStore } from '../../shared/stores/settings-store';
 import { ConnectionForm, type ConnectionMode } from './connection-form';
+import { WarningsList } from './warnings-list';
 import styles from '../styles/settings.module.css';
 
 export type ConnectionViewMode = ConnectionMode | 'idle';
@@ -18,42 +20,26 @@ export interface ConnectionCardProps {
 
 export function ConnectionCard({ state, store, mode, onMode }: ConnectionCardProps) {
   const [notice, setNotice] = useState<string | null>(null);
+  const [formKey, setFormKey] = useState(0);
   const status = state.connection.status;
-  const canCancel = state.scope !== null;
   const effectiveMode = mode === 'idle' && !state.scope ? 'connect' : mode;
+  const formMode: ConnectionMode = effectiveMode === 'idle' ? 'connect' : effectiveMode;
+  const connected = state.scope !== null;
+  const visibleWarnings = state.warnings.filter((warning) => {
+    const connectionNotice =
+      warning.code === 'ADO_MISSING_SECRET' ||
+      warning.code === 'ADO_NOT_CONNECTED' ||
+      warning.code === 'ADO_OFFLINE';
+    return !connectionNotice || (connected && state.connection.hasPat);
+  });
 
   return (
-    <section className={styles.card} aria-labelledby="settings-connection-title">
-      <header className={styles.cardHeader}>
-        <div>
-          <p className={styles.eyebrow}>Conexão</p>
-          <h2 id="settings-connection-title" className={styles.cardTitle}>
-            Azure DevOps
-          </h2>
-        </div>
-        <Badge tone={connectionTone(status)}>{connectionLabel(status)}</Badge>
-      </header>
-
-      {state.scope ? (
-        <dl className={styles.facts}>
-          <div className={styles.fact}>
-            <dt>Organização</dt>
-            <dd>{state.scope.organization}</dd>
-          </div>
-          <div className={styles.fact}>
-            <dt>Projeto</dt>
-            <dd>{state.scope.project}</dd>
-          </div>
-          <div className={styles.fact}>
-            <dt>PAT</dt>
-            <dd>{state.connection.hasPat ? 'Salvo no Credential Manager' : 'Ausente'}</dd>
-          </div>
-        </dl>
-      ) : (
-        <p className={styles.cardText}>
-          Nenhuma organização conectada. Informe os dados abaixo para começar.
-        </p>
-      )}
+    <section aria-label="Conexão">
+      <WarningsList
+        warnings={visibleWarnings}
+        onRenew={() => onMode('renew')}
+        onReconnect={() => onMode('connect')}
+      />
 
       {notice ? (
         <p className={styles.notice} role="status">
@@ -61,26 +47,66 @@ export function ConnectionCard({ state, store, mode, onMode }: ConnectionCardPro
         </p>
       ) : null}
 
-      {effectiveMode === 'idle' ? (
-        <div className={styles.actions}>
-          <Button variant="secondary" onClick={() => onMode('renew')}>
-            Renovar PAT
-          </Button>
-          <Button variant="ghost" onClick={() => onMode('change-project')}>
-            Alterar projeto
-          </Button>
-          <Button variant="ghost" onClick={() => onMode('change-organization')}>
+      {effectiveMode === 'idle' && connected ? (
+        <>
+          <div className={styles.statusBox} data-tone={status}>
+            <div className={styles.statusLine}>
+              <StatusDot tone={status === 'offline' ? 'danger' : connectionTone(status)} />
+              <span className={styles.statusTitle}>{connectionLabel(status)}</span>
+            </div>
+            <p className={styles.statusSubtitle}>
+              {status === 'connected'
+                ? `Última atualização ${formatRelativeTime(state.connection.lastRefreshAtUtc)}`
+                : 'Revise a conexão para voltar a atualizar.'}
+            </p>
+          </div>
+
+          <div className={styles.account}>
+            <p className={styles.groupLabel}>Conta</p>
+            <AccountField label="Organização" value={state.scope?.organization ?? '—'} />
+            <AccountField label="Projeto" value={state.scope?.project ?? '—'} />
+            <AccountField
+              label="Personal Access Token"
+              value={state.connection.hasPat ? 'Configurado' : 'Ausente'}
+              valueTone={state.connection.hasPat ? 'success' : 'danger'}
+            />
+          </div>
+
+          <div className={styles.actions}>
+            <Button
+              variant="secondary"
+              className={styles.actionButton}
+              onClick={() => onMode('renew')}
+            >
+              Renovar PAT
+            </Button>
+            <Button
+              variant="ghost"
+              className={styles.actionButton}
+              onClick={() => onMode('change-project')}
+            >
+              Trocar projeto
+            </Button>
+          </div>
+
+          <button
+            type="button"
+            className={styles.dangerLink}
+            onClick={() => onMode('change-organization')}
+          >
             Trocar organização
-          </Button>
-        </div>
+          </button>
+          <p className={styles.note}>Trocar a organização remove o histórico local.</p>
+        </>
       ) : (
         <ConnectionForm
-          key={effectiveMode}
-          mode={effectiveMode}
+          key={`${formMode}-${formKey}`}
+          mode={formMode}
           scope={state.scope}
           store={store}
-          canCancel={canCancel}
+          canCancel
           onCancel={() => {
+            setFormKey((value) => value + 1);
             onMode('idle');
             setNotice(null);
           }}
@@ -91,5 +117,24 @@ export function ConnectionCard({ state, store, mode, onMode }: ConnectionCardPro
         />
       )}
     </section>
+  );
+}
+
+function AccountField({
+  label,
+  value,
+  valueTone,
+}: {
+  label: string;
+  value: string;
+  valueTone?: 'success' | 'danger';
+}) {
+  return (
+    <div className={styles.accountField}>
+      <span className={styles.fieldLabel}>{label}</span>
+      <span className={styles.accountValue} data-tone={valueTone}>
+        {value}
+      </span>
+    </div>
   );
 }

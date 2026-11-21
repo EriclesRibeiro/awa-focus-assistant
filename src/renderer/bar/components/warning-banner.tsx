@@ -34,6 +34,28 @@ export function WarningBanner({
       data-severity={warning.severity}
       role={warning.severity === 'error' ? 'alert' : 'status'}
     >
+      <svg
+        className={styles.bannerIcon}
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 3 22 21H2L12 3Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 9v5M12 17h.01"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
       <div className={styles.bannerText}>
         <span>{warning.message}</span>
         {warning.workItemId ? (

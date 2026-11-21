@@ -163,7 +163,7 @@ function connectionWarnings(status: ConnectionView['status']): WarningView[] {
       {
         id: 'ADO_UNAUTHORIZED',
         code: 'ADO_UNAUTHORIZED',
-        severity: 'warn',
+        severity: 'error',
         message: errorMessage('ADO_UNAUTHORIZED'),
         action: 'renew-pat',
       },
@@ -174,7 +174,7 @@ function connectionWarnings(status: ConnectionView['status']): WarningView[] {
       {
         id: 'ADO_FORBIDDEN',
         code: 'ADO_FORBIDDEN',
-        severity: 'warn',
+        severity: 'error',
         message: errorMessage('ADO_FORBIDDEN'),
         action: 'open-settings',
       },
@@ -185,7 +185,7 @@ function connectionWarnings(status: ConnectionView['status']): WarningView[] {
       {
         id: 'ADO_MISSING_SECRET',
         code: 'ADO_MISSING_SECRET',
-        severity: 'warn',
+        severity: 'error',
         message: errorMessage('ADO_MISSING_SECRET'),
         action: 'reconnect',
       },

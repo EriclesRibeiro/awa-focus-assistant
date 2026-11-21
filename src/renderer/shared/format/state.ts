@@ -34,7 +34,7 @@ export function connectionLabel(status: ConnectionStatus): string {
     case 'missing-secret':
       return 'Sem PAT';
     default:
-      return 'Desconectado';
+      return 'Não conectado';
   }
 }
 
@@ -48,6 +48,7 @@ export function connectionTone(status: ConnectionStatus): StateTone {
       return 'warning';
     case 'expired':
     case 'forbidden':
+    case 'missing-secret':
       return 'danger';
     default:
       return 'muted';

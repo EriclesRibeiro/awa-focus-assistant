@@ -157,13 +157,18 @@ export class RefreshCoordinator {
 
   private statusWarning(status: string): AdoWarning {
     if (status === 'expired') {
-      return warning('ADO_UNAUTHORIZED', errorMessage('ADO_UNAUTHORIZED'), 'renew-pat');
+      return warning('ADO_UNAUTHORIZED', errorMessage('ADO_UNAUTHORIZED'), 'renew-pat', 'error');
     }
     if (status === 'forbidden') {
-      return warning('ADO_FORBIDDEN', errorMessage('ADO_FORBIDDEN'), 'open-settings');
+      return warning('ADO_FORBIDDEN', errorMessage('ADO_FORBIDDEN'), 'open-settings', 'error');
     }
     if (status === 'missing-secret') {
-      return warning('ADO_MISSING_SECRET', errorMessage('ADO_MISSING_SECRET'), 'reconnect');
+      return warning(
+        'ADO_MISSING_SECRET',
+        errorMessage('ADO_MISSING_SECRET'),
+        'reconnect',
+        'error',
+      );
     }
     return warning('ADO_NOT_CONNECTED', errorMessage('ADO_NOT_CONNECTED'), 'reconnect', 'info');
   }

@@ -3,7 +3,7 @@
 > Conteúdo entre marcadores `fe:auto` é gerado e sobrescrito. Escreva análises em **Análise** e notas livres em **Anotações**.
 
 <!-- fe:auto:start:summary -->
-Screenshots: **5** · Exports: **0** · Imagens: **0**
+Screenshots: **11** · Exports: **0** · Imagens: **0**
 <!-- fe:auto:end:summary -->
 
 <!-- fe:auto:start:screenshots -->
@@ -14,6 +14,12 @@ Screenshots: **5** · Exports: **0** · Imagens: **0**
 | 02 / Bar — Empty | [assets/screens/02-bar-empty--27-252.png](assets/screens/02-bar-empty--27-252.png) |
 | 03 / Bar — Focused | [assets/screens/03-bar-focused--27-271.png](assets/screens/03-bar-focused--27-271.png) |
 | 04 / Bar — Offline | [assets/screens/04-bar-offline--27-290.png](assets/screens/04-bar-offline--27-290.png) |
+| 05 / Panel — Tasks | [assets/screens/05-panel-tasks--29-369.png](assets/screens/05-panel-tasks--29-369.png) |
+| 06 / Panel — Details | [assets/screens/06-panel-details--29-434.png](assets/screens/06-panel-details--29-434.png) |
+| 07 / Panel — Warning | [assets/screens/07-panel-warning--29-475.png](assets/screens/07-panel-warning--29-475.png) |
+| 08 / Settings — Connection | [assets/screens/08-settings-connection--29-544.png](assets/screens/08-settings-connection--29-544.png) |
+| 09 / Settings — Connected | [assets/screens/09-settings-connected--29-578.png](assets/screens/09-settings-connected--29-578.png) |
+| 10 / Settings — Preferences | [assets/screens/10-settings-preferences--29-608.png](assets/screens/10-settings-preferences--29-608.png) |
 <!-- fe:auto:end:screenshots -->
 
 <!-- fe:auto:start:exports -->

@@ -31,6 +31,21 @@ Ele **não toca** em `00 / Foundations` nem no título da página. É idempotent
 
 Não há acesso à rede, não há dependências e não há custo de MCP.
 
+## Exportar os frames para a documentação
+
+Depois de rodar o plugin, exporte os seis frames para `docs/design-new/assets/screens/` em **PNG 2x**. Selecione o **frame** (não o grupo interno) e mantenha o fundo/margens do frame.
+
+| Frame | Arquivo esperado |
+|---|---|
+| `05 / Panel — Tasks` | `05-panel-tasks--<node-id>.png` |
+| `06 / Panel — Details` | `06-panel-details--<node-id>.png` |
+| `07 / Panel — Warning` | `07-panel-warning--<node-id>.png` |
+| `08 / Settings — Connection` | `08-settings-connection--<node-id>.png` |
+| `09 / Settings — Connected` | `09-settings-connected--<node-id>.png` |
+| `10 / Settings — Preferences` | `10-settings-preferences--<node-id>.png` |
+
+O sufixo `--<node-id>` é opcional. Para obtê-lo, use **Copy link to selection** e troque `:` por `-` no nome. Os frames de painel têm 480×620 e os de Settings 520×600; em 2x, os PNGs ficam com 960×1240 e 1040×1200.
+
 ## Se o Figma reclamar do `id`
 
 O `manifest.json` usa um `id` local. Se a sua versão do Figma recusar, crie um plugin em branco em **Plugins → Development → New Plugin**, substitua o `code.js` gerado pelo arquivo desta pasta e rode. O código não depende do id.
@@ -42,5 +57,8 @@ O `manifest.json` usa um `id` local. Se a sua versão do Figma recusar, crie um 
 - As linhas de task devem mostrar o total completo (`1:24:10`, `3:12:04`).
 - O board `01 / Components` não deve ter nada cortado na borda inferior/direita.
 - Os painéis devem abrir com a barra em cima e o painel abaixo, sem sobreposição.
+- O header do painel deve mostrar título, escopo e X; a aba ativa usa uma linha reta.
+- O footer do painel deve mostrar link e status; Details mostra sessão/total e ações.
+- Settings deve abrir em Conexão com abas, formulário, footer `AWA … · Windows` e sem barra de rolagem em 520×600.
 
 Se algo falhar, o plugin mostra a mensagem no canto inferior direito; copie a mensagem e me envie.

@@ -8,6 +8,7 @@ import {
 import { newCommandId } from '@renderer/shared/format/command-id';
 import { formatDuration } from '@renderer/shared/format/duration';
 import { messageFor, messageForCode } from '@renderer/shared/format/errors';
+import { formatRelativeTime, platformLabel } from '@renderer/shared/format/relative-time';
 import { connectionLabel, connectionTone, stateTone } from '@renderer/shared/format/state';
 
 describe('formatDuration', () => {
@@ -45,11 +46,13 @@ describe('state helpers', () => {
     expect(connectionLabel('expired')).toBe('PAT expirado');
     expect(connectionLabel('forbidden')).toBe('Sem permissão');
     expect(connectionLabel('missing-secret')).toBe('Sem PAT');
-    expect(connectionLabel('disconnected')).toBe('Desconectado');
+    expect(connectionLabel('disconnected')).toBe('Não conectado');
 
     expect(connectionTone('connected')).toBe('success');
     expect(connectionTone('offline')).toBe('warning');
     expect(connectionTone('expired')).toBe('danger');
+    expect(connectionTone('forbidden')).toBe('danger');
+    expect(connectionTone('missing-secret')).toBe('danger');
     expect(connectionTone('disconnected')).toBe('muted');
   });
 });
@@ -146,5 +149,24 @@ describe('accelerator helpers', () => {
     expect(second).toMatch(/^ui-/);
     expect(first).not.toBe(second);
     expect(newCommandId('test')).toMatch(/^test-/);
+  });
+});
+
+describe('relative time', () => {
+  const now = Date.parse('2026-11-21T12:00:00.000Z');
+
+  it('formats minutes, hours and days', () => {
+    expect(formatRelativeTime(null, now)).toBe('nunca');
+    expect(formatRelativeTime('invalid', now)).toBe('nunca');
+    expect(formatRelativeTime('2026-11-21T11:59:30.000Z', now)).toBe('agora');
+    expect(formatRelativeTime('2026-11-21T11:58:00.000Z', now)).toBe('há 2 min');
+    expect(formatRelativeTime('2026-11-21T09:00:00.000Z', now)).toBe('há 3 h');
+    expect(formatRelativeTime('2026-11-19T12:00:00.000Z', now)).toBe('há 2 d');
+  });
+
+  it('maps platform names', () => {
+    expect(platformLabel('win32')).toBe('Windows');
+    expect(platformLabel('darwin')).toBe('macOS');
+    expect(platformLabel('linux')).toBe('linux');
   });
 });

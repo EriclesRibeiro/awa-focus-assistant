@@ -85,4 +85,22 @@ describe('WarningCollector', () => {
       'Aviso do armazenamento local.',
     );
   });
+
+  it('does not add a colon to warnings without a work item', () => {
+    const collector = new WarningCollector();
+    collector.push([
+      {
+        code: 'ADO_MISSING_SECRET',
+        severity: 'error',
+        message: 'sem PAT',
+        action: 'reconnect',
+      },
+    ]);
+
+    expect(collector.list()[0]).toMatchObject({
+      id: 'ADO_MISSING_SECRET',
+      code: 'ADO_MISSING_SECRET',
+      action: 'reconnect',
+    });
+  });
 });

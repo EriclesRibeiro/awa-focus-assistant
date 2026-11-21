@@ -123,6 +123,31 @@
   color: var(--color-text-muted);
 }
 
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.statusDot[data-tone='accent'] {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(124 199 255 / 12%);
+}
+
+.statusDot[data-tone='warning'] {
+  background: var(--color-warning);
+}
+
+.statusDot[data-tone='success'] {
+  background: var(--color-success);
+}
+
+.statusDot[data-tone='danger'] {
+  background: var(--color-danger);
+}
+
 .spinner {
   display: inline-flex;
   gap: 4px;

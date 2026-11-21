@@ -42,13 +42,14 @@ export class ElectronWindowFactory implements WindowFactory {
       height,
       useContentSize: true,
       title: 'AWA — Settings',
+      frame: false,
       resizable: false,
       minimizable: false,
       maximizable: false,
       fullscreenable: false,
+      hasShadow: true,
       show: false,
       backgroundColor: '#080B0F',
-      autoHideMenuBar: true,
       webPreferences: this.webPreferences(),
     });
     return new ElectronWindowHandle(window, this.options, 'settings');

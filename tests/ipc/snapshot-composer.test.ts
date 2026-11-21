@@ -125,6 +125,7 @@ describe('SnapshotComposer', () => {
     harness.setConnection({ ...CONNECTED, status: 'expired' });
     expect(harness.composer.composeBar().warnings[0]).toMatchObject({
       code: 'ADO_UNAUTHORIZED',
+      severity: 'error',
       action: 'renew-pat',
     });
 

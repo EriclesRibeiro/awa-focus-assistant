@@ -119,14 +119,8 @@ export function BarApp({ store }: { store?: BarStore }) {
     [bar, focus?.workItemId],
   );
 
-  const refresh = useCallback(() => {
-    setActionError(null);
-    void bar.refresh('manual').then((result) => {
-      if (!result.ok) {
-        setActionError(messageFor(result.error));
-      }
-      return undefined;
-    });
+  const collapse = useCallback(() => {
+    void bar.setExpanded(false);
   }, [bar]);
 
   const onWarningAction = useCallback(
@@ -235,7 +229,7 @@ export function BarApp({ store }: { store?: BarStore }) {
             onSelect={(workItemId) => {
               void selectTask(workItemId);
             }}
-            onRefresh={refresh}
+            onCollapse={collapse}
             onOpenSettings={openSettings}
             onOpenWorkItem={openWorkItem}
             onRetryDetails={retryDetails}

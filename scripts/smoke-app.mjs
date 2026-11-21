@@ -54,7 +54,13 @@ try {
   if (settingsTitle.trim() !== 'Configurações') {
     throw new Error(`Título de Settings inesperado: ${settingsTitle}`);
   }
+  await evaluate(settings, 'document.querySelector(\'[role="tab"]:nth-child(2)\')?.click()');
   await waitForSelector(settings, '[aria-label="Atalho global"]');
+  await evaluate(
+    settings,
+    'document.querySelector(\'[aria-label="Fechar configurações"]\')?.click()',
+  );
+  await waitForTargetGone('/settings.html');
 
   const second = spawn(exePath, [], {
     stdio: 'ignore',
@@ -139,6 +145,18 @@ async function waitForTarget(fragment, timeoutMs = 10_000) {
     await sleep(200);
   }
   throw new Error(`Janela não encontrada: ${fragment}`);
+}
+
+async function waitForTargetGone(fragment, timeoutMs = 5_000) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    const target = (await getTargets()).find((item) => item.url.includes(fragment));
+    if (!target) {
+      return;
+    }
+    await sleep(200);
+  }
+  throw new Error(`Janela não fechou: ${fragment}`);
 }
 
 async function waitForSelector(target, selector, timeoutMs = 10_000) {

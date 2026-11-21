@@ -35,7 +35,7 @@ export class WarningCollector {
 function toWarningView(warning: AdoWarning | FocusWarning | StoreWarning): WarningView {
   if ('action' in warning) {
     return {
-      id: `${warning.code}:${warning.workItemId ?? ''}`,
+      id: warning.workItemId !== undefined ? `${warning.code}:${warning.workItemId}` : warning.code,
       code: warning.code,
       severity: warning.severity,
       message: warning.message,

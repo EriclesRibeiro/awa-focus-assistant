@@ -106,7 +106,8 @@ describe('BarApp', () => {
       expect(fake.selectTask).toHaveBeenCalledWith(4822, expect.stringMatching(/^ui-/));
     });
     expect(await screen.findByText('Descrição da task.')).toBeTruthy();
-    expect(screen.getByText(/Critério 1\s+Critério 2/)).toBeTruthy();
+    expect(screen.getByText('Critério 1')).toBeTruthy();
+    expect(screen.getByText('Critério 2')).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Detalhes' }).getAttribute('aria-selected')).toBe(
       'true',
     );

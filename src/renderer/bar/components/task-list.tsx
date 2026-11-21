@@ -14,6 +14,7 @@ export interface TaskListProps {
   visibleCount: number;
   busyId: number | null;
   hasScope: boolean;
+  hideFocused?: boolean;
   onShowMore: () => void;
   onSelect: (workItemId: number) => void;
   onOpenSettings: () => void;
@@ -27,6 +28,7 @@ export function TaskList({
   visibleCount,
   busyId,
   hasScope,
+  hideFocused = false,
   onShowMore,
   onSelect,
   onOpenSettings,
@@ -47,37 +49,59 @@ export function TaskList({
     );
   }
 
-  const visible = tasks.slice(0, visibleCount);
-  const remaining = tasks.length - visible.length;
+  const focusedTask =
+    focus && !hideFocused ? tasks.find((task) => task.workItemId === focus.workItemId) : undefined;
+  const others = tasks.filter((task) => task.workItemId !== focus?.workItemId);
+  const maxOthers = Math.max(0, visibleCount - (focusedTask ? 1 : 0));
+  const visibleOthers = others.slice(0, maxOthers);
+  const remaining = others.length - visibleOthers.length;
+
+  const totalFor = (task: WorkItemSummary): number =>
+    task.workItemId === focus?.workItemId
+      ? (focus?.totalMs ?? totals.get(task.workItemId) ?? 0)
+      : (totals.get(task.workItemId) ?? 0);
 
   return (
     <div className={styles.listWrap}>
-      <ul className={styles.taskList} aria-label="Tasks">
-        {visible.map((task) => {
-          const focused = focus?.workItemId === task.workItemId;
-          const totalMs = focused
-            ? (focus?.totalMs ?? totals.get(task.workItemId) ?? 0)
-            : (totals.get(task.workItemId) ?? 0);
-
-          return (
+      {focusedTask ? (
+        <section>
+          <h2 className={styles.sectionLabel}>Em foco</h2>
+          <ul className={styles.taskList} aria-label="Task em foco">
             <TaskRow
-              key={task.workItemId}
-              task={task}
-              focused={focused}
-              totalMs={totalMs}
+              task={focusedTask}
+              focused
+              totalMs={totalFor(focusedTask)}
               sessionId={focus?.sessionId ?? null}
               ticks={ticks}
               busy={busyId !== null}
               onSelect={onSelect}
             />
-          );
-        })}
-      </ul>
-      {remaining > 0 ? (
-        <Button variant="ghost" onClick={onShowMore}>
-          Mostrar mais ({remaining})
-        </Button>
+          </ul>
+        </section>
       ) : null}
+
+      <section>
+        <h2 className={styles.sectionLabel}>{focus ? 'Outras tasks' : 'Tasks'}</h2>
+        <ul className={styles.taskList} aria-label="Tasks">
+          {visibleOthers.map((task) => (
+            <TaskRow
+              key={task.workItemId}
+              task={task}
+              focused={false}
+              totalMs={totalFor(task)}
+              sessionId={focus?.sessionId ?? null}
+              ticks={ticks}
+              busy={busyId !== null}
+              onSelect={onSelect}
+            />
+          ))}
+        </ul>
+        {remaining > 0 ? (
+          <Button variant="ghost" onClick={onShowMore}>
+            Mostrar mais ({remaining})
+          </Button>
+        ) : null}
+      </section>
     </div>
   );
 }

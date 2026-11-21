@@ -112,8 +112,7 @@ src/renderer/
 │   │   ├── preferences-card.tsx
 │   │   ├── shortcut-recorder.tsx
 │   │   ├── warnings-list.tsx
-│   │   ├── confirm-dialog.tsx
-│   │   └── about-card.tsx
+│   │   └── settings-footer.tsx
 │   ├── hooks/
 │   │   ├── use-settings-state.ts
 │   │   └── use-settings-forms.ts
@@ -162,11 +161,10 @@ flowchart TD
   SettingsMain[settings/main.tsx] --> SettingsApp[SettingsApp]
   SettingsApp --> ConnectionCard
   SettingsApp --> PreferencesCard
-  SettingsApp --> WarningsList
-  SettingsApp --> AboutCard
+  SettingsApp --> SettingsFooter
+  ConnectionCard --> WarningsList
   ConnectionCard --> ConnectionForm
   ConnectionForm --> PatField
-  ConnectionCard --> ConnectionStatus
   PreferencesCard --> ShortcutRecorder
   SettingsApp --> SettingsStore[createSettingsStore]
   SettingsStore --> PreloadSettings[window.awa.settings]
@@ -185,6 +183,7 @@ flowchart TD
 | `SettingsApp` | Composição de Settings | Container | FR-10 |
 | `ConnectionCard`/`ConnectionForm`/`PatField` | Conexão, renovação e PAT transitório | Form | FR-1, FR-6, FR-10 |
 | `PreferencesCard`/`ShortcutRecorder` | Automação e atalho | Form | FR-5, FR-10 |
+| `SettingsFooter` | Status da conexão e versão/plataforma | Presentational | FR-10 |
 | `ConfirmDialog` | Confirmação de troca de escopo | Modal | FR-10, NFR-5 |
 | `createBarStore`/`createSettingsStore` | Estado revisado e assinaturas | External store | NFR-1, NFR-9 |
 | `useCommand` | Invoke com pending/erro/guard | Command hook | FR-4, FR-8 |

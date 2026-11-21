@@ -1,5 +1,4 @@
 import type { WarningView } from '@shared/contracts/bar';
-import { Button } from '../../shared/components/button';
 import styles from '../styles/settings.module.css';
 
 export function WarningsList({
@@ -11,48 +10,54 @@ export function WarningsList({
   onRenew: () => void;
   onReconnect: () => void;
 }) {
-  return (
-    <section className={styles.card} aria-labelledby="settings-warnings-title">
-      <header className={styles.cardHeader}>
-        <div>
-          <p className={styles.eyebrow}>Avisos</p>
-          <h2 id="settings-warnings-title" className={styles.cardTitle}>
-            Pendências
-          </h2>
-        </div>
-      </header>
+  if (warnings.length === 0) {
+    return null;
+  }
 
-      {warnings.length === 0 ? (
-        <p className={styles.cardText}>Nenhum aviso no momento.</p>
-      ) : (
-        <ul className={styles.warningList}>
-          {warnings.map((warning) => (
-            <li
-              key={warning.id}
-              className={styles.warningItem}
-              data-severity={warning.severity}
-              role={warning.severity === 'error' ? 'alert' : undefined}
-            >
-              <div>
-                <p className={styles.warningMessage}>{warning.message}</p>
-                {warning.workItemId ? (
-                  <p className={styles.warningMeta}>#{warning.workItemId}</p>
-                ) : null}
-              </div>
-              {warning.action === 'renew-pat' ? (
-                <Button variant="ghost" onClick={onRenew}>
-                  Renovar PAT
-                </Button>
-              ) : null}
-              {warning.action === 'reconnect' ? (
-                <Button variant="ghost" onClick={onReconnect}>
-                  Reconectar
-                </Button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+  return (
+    <div className={styles.warnings}>
+      {warnings.map((warning) => (
+        <div
+          key={warning.id}
+          className={styles.warningBanner}
+          data-severity={warning.severity}
+          role={warning.severity === 'error' ? 'alert' : 'status'}
+        >
+          <svg
+            className={styles.warningIcon}
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 3 22 21H2L12 3Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12 9v5M12 17h.01"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className={styles.warningMessage}>{warning.message}</span>
+          {warning.action === 'renew-pat' ? (
+            <button type="button" className={styles.warningAction} onClick={onRenew}>
+              Renovar PAT
+            </button>
+          ) : null}
+          {warning.action === 'reconnect' ? (
+            <button type="button" className={styles.warningAction} onClick={onReconnect}>
+              Reconectar
+            </button>
+          ) : null}
+        </div>
+      ))}
+    </div>
   );
 }

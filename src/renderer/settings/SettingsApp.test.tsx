@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { SettingsState } from '@shared/contracts/settings';
 import { createFakeAwa, createSettingsState, type FakeAwa } from '../../../tests/helpers/fake-awa';
@@ -25,24 +25,42 @@ function withoutScope(overrides: Partial<SettingsState> = {}): SettingsState {
   });
 }
 
+async function openPreferences(): Promise<void> {
+  fireEvent.click(screen.getByRole('tab', { name: 'Preferências' }));
+  await screen.findByText('Mover para Em andamento ao fixar');
+}
+
 afterEach(cleanup);
 
 describe('SettingsApp', () => {
-  it('renders the connected scope, PAT state and app info', async () => {
+  it('renders the connected account and footer info', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
 
     expect(await screen.findByText('Contoso')).toBeTruthy();
     expect(screen.getByText('Portal')).toBeTruthy();
-    expect(screen.getByText('Conectado')).toBeTruthy();
-    expect(screen.getByText('Salvo no Credential Manager')).toBeTruthy();
+    expect(screen.getByText('Configurado')).toBeTruthy();
+    expect(screen.getAllByText('Conectado').length).toBeGreaterThan(0);
     await waitFor(() => {
-      expect(screen.getByText('0.1.0')).toBeTruthy();
+      expect(screen.getByText('AWA 0.1.0 · Windows')).toBeTruthy();
     });
-    expect(screen.getByText('win32')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Conexão' }).getAttribute('aria-selected')).toBe('true');
   });
 
-  it('connects with organization, project and PAT, then clears the PAT', async () => {
+  it('switches between Conexão and Preferências', async () => {
+    const fake = createFakeAwa();
+    renderSettings(fake);
+    await screen.findByText('Contoso');
+
+    await openPreferences();
+
+    expect(screen.getByRole('tab', { name: 'Preferências' }).getAttribute('aria-selected')).toBe(
+      'true',
+    );
+    expect(screen.getByText('A transição é feita uma vez, sem reverter.')).toBeTruthy();
+  });
+
+  it('connects with organization, project and PAT, then clears the form', async () => {
     const fake = createFakeAwa({ settingsState: withoutScope() });
     renderSettings(fake);
 
@@ -99,7 +117,7 @@ describe('SettingsApp', () => {
   it('renews the PAT without pre-filling the field', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
-    await screen.findByText('Salvo no Credential Manager');
+    await screen.findByText('Configurado');
 
     fireEvent.click(screen.getByRole('button', { name: 'Renovar PAT' }));
 
@@ -121,7 +139,7 @@ describe('SettingsApp', () => {
     renderSettings(fake);
     await screen.findByText('Portal');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar projeto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trocar projeto' }));
     fireEvent.change(await screen.findByLabelText(/Projeto/), {
       target: { value: 'Novo Projeto' },
     });
@@ -178,7 +196,7 @@ describe('SettingsApp', () => {
     renderSettings(fake);
     await screen.findByText('Portal');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar projeto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trocar projeto' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Continuar' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
 
@@ -190,27 +208,29 @@ describe('SettingsApp', () => {
     expect(fake.changeProject).not.toHaveBeenCalled();
   });
 
-  it('saves the automation preference', async () => {
+  it('saves the automation preference explicitly', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
-    const toggle = await screen.findByRole('switch', {
-      name: 'Automação ativa',
-    });
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    await screen.findByText('Contoso');
+    await openPreferences();
 
+    const toggle = screen.getByRole('switch', { name: 'Automação ativa' });
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
     fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    expect(fake.settingsSave).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar preferências' }));
 
     await waitFor(() => {
       expect(fake.settingsSave).toHaveBeenCalledWith(
         expect.objectContaining({ automationEnabled: false }),
       );
     });
-    await waitFor(() => {
-      expect(toggle.getAttribute('aria-checked')).toBe('false');
-    });
+    expect(await screen.findByText('Preferências salvas.')).toBeTruthy();
   });
 
-  it('reverts the automation toggle when the store rejects the change', async () => {
+  it('reverts unsaved preferences on reset and failed save', async () => {
     const fake = createFakeAwa();
     fake.settingsSave.mockResolvedValueOnce({
       ok: false,
@@ -221,52 +241,52 @@ describe('SettingsApp', () => {
       },
     });
     renderSettings(fake);
-    const toggle = await screen.findByRole('switch', {
-      name: 'Automação ativa',
-    });
+    await screen.findByText('Contoso');
+    await openPreferences();
 
+    const toggle = screen.getByRole('switch', { name: 'Automação ativa' });
     fireEvent.click(toggle);
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar preferências' }));
 
     expect(await screen.findByText('Não foi possível gravar a configuração.')).toBeTruthy();
     expect(toggle.getAttribute('aria-checked')).toBe('true');
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('false');
+    fireEvent.click(screen.getByRole('button', { name: 'Redefinir' }));
+    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(fake.settingsSave).toHaveBeenCalledOnce();
   });
 
-  it('shows an app info error in the About card', async () => {
-    const fake = createFakeAwa();
-    fake.getInfo.mockResolvedValueOnce({
-      ok: false,
-      error: {
-        code: 'IPC_INTERNAL',
-        message: 'info failed',
-        retryable: false,
-      },
-    });
-    renderSettings(fake);
-
-    expect(await screen.findByText('info failed')).toBeTruthy();
-  });
-
-  it('records, validates and saves a shortcut', async () => {
+  it('records a shortcut locally and saves it with the preferences', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
-    await screen.findByText('Salvo no Credential Manager');
+    await screen.findByText('Contoso');
+    await openPreferences();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Atalho global' }));
     fireEvent.keyDown(window, {
       key: 'F2',
       ctrlKey: true,
       shiftKey: true,
     });
+    expect(screen.getByRole('button', { name: 'Atalho global' }).textContent).toBe(
+      'Ctrl + Shift + F2',
+    );
+    expect(fake.settingsSave).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar preferências' }));
 
     await waitFor(() => {
       expect(fake.settingsSave).toHaveBeenCalledWith(
-        expect.objectContaining({ globalShortcut: 'CommandOrControl+Shift+F2' }),
+        expect.objectContaining({
+          globalShortcut: 'CommandOrControl+Shift+F2',
+        }),
       );
     });
-    expect(await screen.findByText('Ctrl + Shift + F2')).toBeTruthy();
   });
 
-  it('keeps the previous shortcut when the new one is taken', async () => {
+  it('reverts the shortcut when the new one is taken', async () => {
     const fake = createFakeAwa();
     fake.settingsSave.mockResolvedValueOnce({
       ok: false,
@@ -277,10 +297,12 @@ describe('SettingsApp', () => {
       },
     });
     renderSettings(fake);
-    await screen.findByText('Salvo no Credential Manager');
+    await screen.findByText('Contoso');
+    await openPreferences();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Atalho global' }));
     fireEvent.keyDown(window, { key: 'F2', ctrlKey: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar preferências' }));
 
     expect(await screen.findByText('Esse atalho já está em uso.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Atalho global' }).textContent).toBe(
@@ -291,9 +313,10 @@ describe('SettingsApp', () => {
   it('rejects an invalid shortcut locally without IPC', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
-    await screen.findByText('Salvo no Credential Manager');
+    await screen.findByText('Contoso');
+    await openPreferences();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Atalho global' }));
     fireEvent.keyDown(window, { key: 'A' });
 
     expect(
@@ -305,9 +328,10 @@ describe('SettingsApp', () => {
   it('cancels shortcut recording with Escape', async () => {
     const fake = createFakeAwa();
     renderSettings(fake);
-    await screen.findByText('Salvo no Credential Manager');
+    await screen.findByText('Contoso');
+    await openPreferences();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Alterar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Atalho global' }));
     expect(screen.getByRole('button', { name: 'Atalho global' }).getAttribute('aria-pressed')).toBe(
       'true',
     );
@@ -336,9 +360,8 @@ describe('SettingsApp', () => {
     renderSettings(fake);
     await screen.findByText('PAT expirado.');
 
-    const section = screen.getByRole('heading', { name: 'Pendências' }).closest('section');
-    expect(section).not.toBeNull();
-    fireEvent.click(within(section as HTMLElement).getByRole('button', { name: 'Renovar PAT' }));
+    const buttons = screen.getAllByRole('button', { name: 'Renovar PAT' });
+    fireEvent.click(buttons[0]!);
 
     expect(await screen.findByLabelText(/Personal Access Token/)).toBeTruthy();
   });

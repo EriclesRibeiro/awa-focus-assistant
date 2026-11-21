@@ -1,12 +1,15 @@
 import type { IpcResult } from '@shared/contracts/ipc';
-import type { WorkItemSummary } from '@shared/domain/ado';
+import type { WorkItemDetails } from '@shared/domain/ado';
 import type { FocusSnapshot } from '@shared/domain/focus';
 import { Button } from '../../shared/components/button';
 import { InlineError } from '../../shared/components/inline-error';
 import { Spinner } from '../../shared/components/spinner';
 import type { DetailsEntry } from '../../shared/stores/bar-store';
+import type { TickStore } from '../../shared/stores/tick-store';
+import { formatDuration } from '../../shared/format/duration';
 import { messageFor } from '../../shared/format/errors';
 import { useCommand } from '../../shared/hooks/use-command';
+import { useTick } from '../../shared/hooks/use-stores';
 import { EmptyState } from './empty-state';
 import styles from '../styles/bar.module.css';
 
@@ -14,14 +17,23 @@ const MAX_RENDER_CHARS = 64_000;
 
 export interface TaskDetailsProps {
   focus: FocusSnapshot['focus'];
-  task: WorkItemSummary | undefined;
   entry: DetailsEntry | undefined;
+  ticks: TickStore;
   onOpenWorkItem: (workItemId: number) => Promise<IpcResult<unknown>>;
   onRetry: (workItemId: number) => void;
+  onCollapse: () => void;
 }
 
-export function TaskDetails({ focus, task, entry, onOpenWorkItem, onRetry }: TaskDetailsProps) {
+export function TaskDetails({
+  focus,
+  entry,
+  ticks,
+  onOpenWorkItem,
+  onRetry,
+  onCollapse,
+}: TaskDetailsProps) {
   const open = useCommand(onOpenWorkItem);
+  const tick = useTick(ticks);
 
   if (!focus) {
     return (
@@ -31,6 +43,9 @@ export function TaskDetails({ focus, task, entry, onOpenWorkItem, onRetry }: Tas
       />
     );
   }
+
+  const elapsedMs = tick?.sessionId === focus.sessionId ? tick.elapsedMs : focus.elapsedMs;
+  const totalMs = tick?.sessionId === focus.sessionId ? tick.totalMs : focus.totalMs;
 
   if (!entry || entry.status === 'loading') {
     return (
@@ -57,38 +72,12 @@ export function TaskDetails({ focus, task, entry, onOpenWorkItem, onRetry }: Tas
 
   return (
     <div className={styles.details}>
-      <header className={styles.detailsHeader}>
-        <div>
-          <p className={styles.detailsEyebrow}>Task em foco</p>
-          <h2 className={styles.detailsTitle} title={task?.title}>
-            {task?.title ?? `#${focus.workItemId}`}
-          </h2>
-          <p className={styles.detailsMeta}>
-            #{focus.workItemId}
-            {task ? ` · ${task.state}` : ''}
-          </p>
-        </div>
-        <Button
-          variant="secondary"
-          disabled={open.state.status === 'pending'}
-          onClick={() => {
-            void open.run(focus.workItemId);
-          }}
-        >
-          {open.state.status === 'pending' ? 'Abrindo…' : 'Abrir no Azure DevOps'}
-        </Button>
-      </header>
-
-      {open.state.status === 'error' ? (
-        <InlineError message={messageFor(open.state.error)} />
-      ) : null}
-
       {stale ? (
         <p className={styles.cacheNote}>Conteúdo em cache; atualize quando possível.</p>
       ) : null}
 
       {details ? (
-        <div className={styles.detailsBody}>
+        <>
           <section aria-labelledby="awa-details-description">
             <h3 id="awa-details-description" className={styles.sectionLabel}>
               Descrição
@@ -101,15 +90,55 @@ export function TaskDetails({ focus, task, entry, onOpenWorkItem, onRetry }: Tas
             <h3 id="awa-details-acceptance" className={styles.sectionLabel}>
               Critérios de aceite
             </h3>
-            <p className={styles.bodyText}>
-              {truncate(details.acceptanceCriteriaText) || 'Sem critérios.'}
-            </p>
+            <CriteriaList details={details} />
           </section>
-        </div>
+        </>
       ) : (
         <p className={styles.bodyText}>Não foi possível carregar os detalhes.</p>
       )}
+
+      <p className={styles.detailsSession}>
+        Sessão atual {formatDuration(elapsedMs)} · Total {formatDuration(totalMs)}
+      </p>
+
+      <div className={styles.detailsActions}>
+        <Button
+          variant="primary"
+          disabled={open.state.status === 'pending'}
+          onClick={() => {
+            void open.run(focus.workItemId);
+          }}
+        >
+          {open.state.status === 'pending' ? 'Abrindo…' : 'Abrir no Azure DevOps'}
+        </Button>
+        <Button variant="ghost" onClick={onCollapse}>
+          Recolher
+        </Button>
+      </div>
+
+      {open.state.status === 'error' ? (
+        <InlineError message={messageFor(open.state.error)} />
+      ) : null}
     </div>
+  );
+}
+
+function CriteriaList({ details }: { details: WorkItemDetails }) {
+  const lines = details.acceptanceCriteriaText
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  if (lines.length === 0) {
+    return <p className={styles.bodyText}>Sem critérios.</p>;
+  }
+
+  return (
+    <ul className={styles.criteriaList}>
+      {lines.map((line, index) => (
+        <li key={`${index}-${line}`}>{truncate(line)}</li>
+      ))}
+    </ul>
   );
 }
 
