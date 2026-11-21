@@ -831,7 +831,8 @@ export function createFakeAwa(): AwaApi & { emitSnapshot(...); emitTick(...); em
 **Acessibilidade:**
 
 - `axe-core` em dev/test para violações básicas (roles, labels, contraste não é coberto em jsdom).
-- Verificação manual de contraste, foco visível, ordem de tabulação, zoom 200%, `prefers-reduced-motion` e `forced-colors`.
+- Verificação manual de contraste, foco visível e ordem de tabulação; `prefers-reduced-motion` e `forced-colors` cobertos no gate empacotado.
+- Zoom 200%: breakpoint `max-width: 340px` reduz paddings/tipografia; a barra usa título em duas linhas e o Settings rola internamente, sem overflow horizontal.
 
 **Manual:** a matriz do [Window & Shortcut Manager §14](./window-shortcut-manager.md#14-testabilidade) cobre DPI/monitores; adicionar título longo, 100+ tasks, PAT expirado, offline, pendência e atalho em conflito.
 
