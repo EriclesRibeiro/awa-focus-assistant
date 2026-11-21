@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeBarBounds,
+  computeSettingsBounds,
   DEFAULT_BAR_LAYOUT,
   diffDisplays,
   sortDisplays,
@@ -59,6 +60,32 @@ describe('display layout', () => {
     );
 
     expect(bounds).toEqual({ x: 0, y: 30, width: 320, height: 64 });
+  });
+
+  it('positions Settings centered below the bar with an 8 DIP gap', () => {
+    expect(computeSettingsBounds(display('1'), 520, 600)).toEqual({
+      x: 700,
+      y: 84,
+      width: 520,
+      height: 600,
+    });
+  });
+
+  it('clamps Settings to a small work area', () => {
+    expect(
+      computeSettingsBounds(
+        display('small', {
+          workArea: { x: 100, y: 50, width: 800, height: 500 },
+        }),
+        520,
+        600,
+      ),
+    ).toEqual({
+      x: 240,
+      y: 50,
+      width: 520,
+      height: 500,
+    });
   });
 
   it('sorts primary first and then by geometry and id', () => {

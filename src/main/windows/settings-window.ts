@@ -1,4 +1,5 @@
 import type { Logger } from '@shared/contracts/logging';
+import type { WindowBounds } from '@shared/domain/window';
 import { WindowError } from './errors';
 import type { WindowFactory, WindowHandle } from './ports';
 
@@ -21,8 +22,11 @@ export class SettingsWindow {
     return this.handle !== null && !this.destroyed;
   }
 
-  openOrFocus(): void {
+  openOrFocus(bounds?: WindowBounds): void {
     if (this.handle && !this.destroyed) {
+      if (bounds) {
+        this.handle.setBounds(bounds);
+      }
       if (this.handle.isMinimized()) {
         this.handle.show();
       }
@@ -41,6 +45,9 @@ export class SettingsWindow {
 
     this.destroyed = false;
     const handle = this.handle;
+    if (bounds) {
+      handle.setBounds(bounds);
+    }
     this.options.onCreated(handle);
     handle.on('closed', () => {
       if (this.destroyed) {

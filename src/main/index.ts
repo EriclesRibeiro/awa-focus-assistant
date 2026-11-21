@@ -102,11 +102,11 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     clock,
     env: process.env,
     devRendererUrl: process.env['ELECTRON_RENDERER_URL'] ?? null,
-    openSettings: () => {
+    openSettings: (displayId) => {
       if (!windowManager) {
         throw new WindowError('WINDOW_SETTINGS_FAILED', 'Gerenciador de janelas indisponível.');
       }
-      windowManager.openSettings();
+      windowManager.openSettings(displayId);
     },
     openExternal: async (url) => {
       await shell.openExternal(url);

@@ -2,7 +2,7 @@ import type { BarEntry, DisplayInfo, ShortcutState, WindowBounds } from '@shared
 import { BarWindow } from './bar-window';
 import { createBarMenuItems } from './app-menu';
 import type { BarLayoutConfig } from './display-layout';
-import { computeBarBounds, sortDisplays } from './display-layout';
+import { computeBarBounds, computeSettingsBounds, sortDisplays } from './display-layout';
 import { WindowError } from './errors';
 import type { WindowManagerPorts } from './ports';
 import { SettingsWindow } from './settings-window';
@@ -150,12 +150,21 @@ export class WindowManager {
     await this.shortcutManager.change(accelerator ?? this.options.defaultShortcut);
   }
 
-  openSettings(): void {
+  openSettings(displayId?: string | null): void {
     if (!this.started || this.quitting) {
       return;
     }
     const settings = this.ensureSettings();
-    settings.openOrFocus();
+    const display = this.resolveDisplay(displayId);
+    const bounds = display
+      ? computeSettingsBounds(
+          display,
+          this.options.settingsWidth,
+          this.options.settingsHeight,
+          this.options.layout,
+        )
+      : undefined;
+    settings.openOrFocus(bounds);
   }
 
   onSecondInstance(): void {
@@ -283,7 +292,7 @@ export class WindowManager {
     bar.setContextMenu(
       createBarMenuItems({
         toggleBars: () => this.toggleBars(),
-        openSettings: () => this.openSettings(),
+        openSettings: () => this.openSettings(display.id),
         quit: this.options.onQuit,
       }),
     );
@@ -386,6 +395,16 @@ export class WindowManager {
     }
     this.barsVisible = false;
     this.options.onBarsVisibilityChanged();
+  }
+
+  private resolveDisplay(displayId?: string | null): DisplayInfo | null {
+    if (displayId) {
+      const display = this.displays.get(displayId);
+      if (display) {
+        return display;
+      }
+    }
+    return this.displays.values().next().value ?? null;
   }
 
   private displayOf(displayId: string): DisplayInfo {

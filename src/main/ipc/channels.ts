@@ -80,7 +80,7 @@ export interface ChannelDeps {
   secret: { deletePat(scope: SecretScope): Promise<boolean> };
   composer: SnapshotComposerPort;
   warnings: WarningSink;
-  openSettings: () => void;
+  openSettings: (displayId: string | null) => void;
   openExternal: (url: string) => Promise<void>;
   getVersion: () => string;
   getPlatform: () => string;
@@ -245,8 +245,8 @@ export function createChannelDefinitions(
       roles: ['bar'],
       schema: empty,
       rateClass: 'read',
-      handler: () => {
-        deps.openSettings();
+      handler: (context) => {
+        deps.openSettings(context.displayId);
         return Promise.resolve({ opened: true });
       },
     },

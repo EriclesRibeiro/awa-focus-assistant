@@ -16,6 +16,8 @@ export const DEFAULT_BAR_LAYOUT: BarLayoutConfig = {
   topOffset: 20,
 };
 
+export const SETTINGS_GAP_DIP = 8;
+
 export function computeBarBounds(
   display: DisplayInfo,
   expanded: boolean,
@@ -35,6 +37,28 @@ export function computeBarBounds(
   } else {
     height = Math.min(Math.max(config.expandedHeight, config.minExpandedHeight), maxHeight);
   }
+
+  return { x, y, width, height };
+}
+
+export function computeSettingsBounds(
+  display: DisplayInfo,
+  settingsWidth: number,
+  settingsHeight: number,
+  config: BarLayoutConfig = DEFAULT_BAR_LAYOUT,
+): WindowBounds {
+  const { workArea } = display;
+  const width = Math.max(1, Math.min(settingsWidth, workArea.width));
+  const height = Math.max(1, Math.min(settingsHeight, workArea.height));
+  const bar = computeBarBounds(display, false, config);
+  const maxX = workArea.x + workArea.width - width;
+  const x = Math.min(
+    Math.max(workArea.x + Math.floor((workArea.width - width) / 2), workArea.x),
+    Math.max(workArea.x, maxX),
+  );
+  const maxY = workArea.y + workArea.height - height;
+  const belowBar = bar.y + bar.height + SETTINGS_GAP_DIP;
+  const y = Math.min(Math.max(belowBar, workArea.y), Math.max(workArea.y, maxY));
 
   return { x, y, width, height };
 }

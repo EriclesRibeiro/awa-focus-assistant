@@ -47,9 +47,10 @@ export class ElectronWindowFactory implements WindowFactory {
       minimizable: false,
       maximizable: false,
       fullscreenable: false,
-      hasShadow: true,
+      transparent: true,
+      hasShadow: false,
       show: false,
-      backgroundColor: '#080B0F',
+      backgroundColor: '#00000000',
       webPreferences: this.webPreferences(),
     });
     return new ElectronWindowHandle(window, this.options, 'settings');

@@ -42,7 +42,7 @@ export interface CreateIpcBridgeOptions {
   clock: Clock;
   env: NodeJS.ProcessEnv;
   devRendererUrl: string | null;
-  openSettings: () => void;
+  openSettings: (displayId: string | null) => void;
   openExternal: (url: string) => Promise<void>;
   getVersion: () => string;
   getPlatform: () => string;

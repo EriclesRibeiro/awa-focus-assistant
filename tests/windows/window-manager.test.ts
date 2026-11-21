@@ -316,8 +316,8 @@ describe('WindowManager', () => {
     expect(harness.factory.settings).toHaveLength(1);
     expect(harness.factory.settings[0]?.focused).toBe(true);
     expect(harness.factory.settings[0]?.bounds).toEqual({
-      x: 0,
-      y: 0,
+      x: 700,
+      y: 84,
       width: 520,
       height: 600,
     });
@@ -330,6 +330,24 @@ describe('WindowManager', () => {
 
     harness.manager.openSettings();
     expect(harness.factory.settings).toHaveLength(2);
+  });
+
+  it('positions Settings on the display that opened it', async () => {
+    const second = display('2', {
+      primary: false,
+      workArea: { x: 1920, y: 0, width: 1920, height: 1040 },
+    });
+    const harness = createHarness([display('1'), second]);
+    await harness.manager.start(null);
+
+    harness.manager.openSettings('2');
+
+    expect(harness.factory.settings[0]?.bounds).toEqual({
+      x: 2620,
+      y: 84,
+      width: 520,
+      height: 600,
+    });
   });
 
   it('shows the bars and focuses Settings on a second instance', async () => {
