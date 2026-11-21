@@ -47,7 +47,7 @@ describe('BarApp', () => {
     expect(await screen.findByText(FAKE_TASKS[0]!.title)).toBeTruthy();
     expect(screen.getByText('#4821 · Em andamento')).toBeTruthy();
     expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
-    expect(screen.getByLabelText('Conexão: Conectado')).toBeTruthy();
+    expect(screen.getByText('Conexão: Conectado')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Expandir painel' })).toBeTruthy();
   });
 
@@ -61,7 +61,7 @@ describe('BarApp', () => {
 
     expect(await screen.findByText('Nenhuma task em foco')).toBeTruthy();
     expect(screen.getByText('Escolha uma task na lista')).toBeTruthy();
-    expect(screen.getByLabelText('Tempo acumulado 0:00')).toBeTruthy();
+    expect(screen.queryByLabelText(/Tempo acumulado/)).toBeNull();
   });
 
   it('asks the main process to expand and renders the panel after the resize', async () => {
@@ -196,7 +196,7 @@ describe('BarApp', () => {
       await screen.findByRole('button', { name: /Refatorar fluxo de autenticação/ }),
     ).toBeTruthy();
     expect(screen.getByText('Sem conexão. Exibindo a última lista carregada.')).toBeTruthy();
-    expect(screen.getByLabelText('Conexão: Offline')).toBeTruthy();
+    expect(screen.getByText('Conexão: Offline')).toBeTruthy();
   });
 
   it('renders hostile work item content as text, never as HTML', async () => {

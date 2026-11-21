@@ -29,7 +29,7 @@
 .accent {
   flex: none;
   width: 3px;
-  height: 28px;
+  height: 24px;
   background: var(--color-text-muted);
   border-radius: 2px;
 }
@@ -77,12 +77,44 @@
 }
 
 .meta {
-  overflow: hidden;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
   color: var(--color-text-secondary);
   font-size: 12px;
   line-height: 1.2;
+}
+
+.metaText {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.statusDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.statusDot[data-tone='accent'] {
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(124 199 255 / 12%);
+}
+
+.statusDot[data-tone='warning'] {
+  background: var(--color-warning);
+}
+
+.statusDot[data-tone='success'] {
+  background: var(--color-success);
+}
+
+.statusDot[data-tone='danger'] {
+  background: var(--color-danger);
 }
 
 .timer {
@@ -97,37 +129,6 @@
 
 .timer[data-suspended='true'] {
   color: var(--color-text-muted);
-}
-
-.connection {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-}
-
-.connectionDot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--color-text-muted);
-  border-radius: 50%;
-}
-
-.connectionDot[data-tone='accent'] {
-  background: var(--color-accent);
-  box-shadow: 0 0 0 3px rgb(124 199 255 / 12%);
-}
-
-.connectionDot[data-tone='success'] {
-  background: var(--color-success);
-}
-
-.connectionDot[data-tone='warning'] {
-  background: var(--color-warning);
-}
-
-.connectionDot[data-tone='danger'] {
-  background: var(--color-danger);
 }
 
 .warningDot {

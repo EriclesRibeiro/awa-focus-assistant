@@ -2,15 +2,16 @@ import type { FocusSnapshot } from '@shared/domain/focus';
 import { IconButton } from '../../shared/components/icon-button';
 import type { TickStore } from '../../shared/stores/tick-store';
 import { connectionLabel } from '../../shared/format/state';
+import type { StateTone } from '../../shared/format/state';
 import type { ConnectionStatus } from '@shared/domain/ado';
-import { ConnectionDot } from './connection-dot';
+import { StatusDot } from './status-dot';
 import { TimerText } from './timer-text';
 import styles from '../styles/bar.module.css';
 
 export interface CompactBarProps {
   title: string;
   meta: string;
-  tone: 'neutral' | 'accent' | 'warning' | 'success' | 'danger' | 'muted';
+  tone: StateTone;
   focus: FocusSnapshot['focus'];
   ticks: TickStore;
   connection: ConnectionStatus;
@@ -41,21 +42,21 @@ export function CompactBar({
         <span className={styles.title} data-loading={loading ? 'true' : undefined} title={title}>
           {title}
         </span>
-        <span className={styles.meta} title={meta}>
-          {meta}
+        <span className={styles.meta}>
+          <StatusDot tone={tone} />
+          <span className={styles.metaText} title={meta}>
+            {meta}
+          </span>
         </span>
       </div>
+
+      <span className={styles.srOnly}>Conexão: {connectionLabel(connection)}</span>
 
       {hasWarnings ? (
         <span className={styles.warningDot} role="img" aria-label="Há avisos" title="Há avisos" />
       ) : null}
 
-      <TimerText focus={focus} ticks={ticks} />
-
-      <span className={styles.connection}>
-        <ConnectionDot status={connection} />
-        <span className={styles.srOnly}>{connectionLabel(connection)}</span>
-      </span>
+      {focus ? <TimerText focus={focus} ticks={ticks} /> : null}
 
       <IconButton label="Abrir configurações" onClick={onOpenSettings}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">

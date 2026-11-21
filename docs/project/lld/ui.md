@@ -90,7 +90,7 @@ src/renderer/
 │   │   ├── task-details.tsx
 │   │   ├── timer-text.tsx
 │   │   ├── warning-banner.tsx
-│   │   ├── connection-dot.tsx
+│   │   ├── status-dot.tsx
 │   │   └── empty-state.tsx
 │   ├── hooks/
 │   │   ├── use-bar-bootstrap.ts
@@ -147,7 +147,7 @@ flowchart TD
   BarApp --> CompactBar
   BarApp --> ExpandedPanel
   CompactBar --> TimerText
-  CompactBar --> ConnectionDot
+  CompactBar --> StatusDot
   CompactBar --> WarningDot
   ExpandedPanel --> WarningBanner
   ExpandedPanel --> TaskList
@@ -181,7 +181,7 @@ flowchart TD
 | `TaskDetails` | Descrição/critérios como texto e link | Presentational | FR-3, NFR-5 |
 | `TimerText`/`LiveTotal` | Assinatura isolada do tick | Observer | FR-4, NFR-2 |
 | `WarningBanner`/`WarningDot` | Avisos persistentes e ações | Presentational | FR-8 |
-| `ConnectionDot` | Status visual da conexão | Presentational | FR-7, FR-8 |
+| `StatusDot` | Status visual da categoria da task em foco | Presentational | FR-3 |
 | `SettingsApp` | Composição de Settings | Container | FR-10 |
 | `ConnectionCard`/`ConnectionForm`/`PatField` | Conexão, renovação e PAT transitório | Form | FR-1, FR-6, FR-10 |
 | `PreferencesCard`/`ShortcutRecorder` | Automação e atalho | Form | FR-5, FR-10 |
@@ -844,7 +844,7 @@ export function createFakeAwa(): AwaApi & { emitSnapshot(...); emitTick(...); em
 | FR-5 — transição/pendência | `WarningBanner` | `bar:retryTransition` | Bar 10 |
 | FR-6 — PAT sem leitura | `ConnectionCard`, `PatField` | `settings:getState/connect` | Settings 1, 13 |
 | FR-7 — cache/refresh | `TaskList`, `BarApp` | `bar:getState/refresh` | Bar 4, 11 |
-| FR-8 — avisos e ações | `WarningBanner`, `ConnectionDot` | `bar:openSettings`, refresh/retry | Bar 9–11 |
+| FR-8 — avisos e ações | `WarningBanner`, refresh/retry | `bar:openSettings`, refresh/retry | Bar 9–11 |
 | FR-10 — configuração/troca | `SettingsApp`, formulários | `settings:*` | Settings 2–12 |
 | NFR-1 — atualização rápida | store revisado + push | `focus:snapshot`/`bar:state` | Bar 2, 3 |
 | NFR-2 — memória/CPU | assinaturas isoladas; paginação; Settings sob demanda | — | Performance |

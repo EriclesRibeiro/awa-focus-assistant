@@ -48,6 +48,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [ ] Barra centralizada e 20 DIP abaixo da workArea em cada tela.
 - [ ] Barra e painel com cantos arredondados reais; sem fundo preto no gap ou nos cantos.
 - [ ] Aba ativa com indicador reto sob o texto, sem arco/circularidade.
+- [ ] Estado vazio sem timer; ponto de status na linha do metadado, alinhado ao título.
 - [ ] Barra compacta 56 DIP; expandida 584 DIP ou clampada quando a workArea é pequena.
 - [ ] Título longo com ellipsis, sem overflow.
 - [ ] Expandir A e depois B: A recolhe; somente uma expandida.
