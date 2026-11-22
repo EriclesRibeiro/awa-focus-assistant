@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="awa-opt3-icon-title awa-opt3-icon-desc">
+  <title id="awa-opt3-icon-title">Ícone AWA — Opção 03, Uma de muitas</title>
+  <desc id="awa-opt3-icon-desc">Ícone quadrado com a lista de tasks em cascata e uma única task ativa em azul-gelo e âmbar.</desc>
+  <defs>
+    <linearGradient id="awa-opt3-bg" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2430"/>
+      <stop offset="1" stop-color="#0B1016"/>
+    </linearGradient>
+    <linearGradient id="awa-opt3-edge" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7B2BE" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#A7B2BE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#awa-opt3-bg)"/>
+  <rect x="32.75" y="32.75" width="446.5" height="446.5" rx="111.25" stroke="url(#awa-opt3-edge)" stroke-width="1.5"/>
+  <g transform="translate(64 64) scale(3)">
+    <rect x="12" y="20" width="104" height="16" rx="8" fill="#7CC7FF"/>
+    <circle cx="102" cy="28" r="7" fill="#F2C36B"/>
+    <rect x="24" y="52" width="80" height="12" rx="6" fill="#334251"/>
+    <rect x="30" y="74" width="80" height="12" rx="6" fill="#334251"/>
+    <rect x="36" y="96" width="80" height="12" rx="6" fill="#334251"/>
+  </g>
+</svg>

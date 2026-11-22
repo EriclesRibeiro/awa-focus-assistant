@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" fill="none" role="img" aria-labelledby="awa-opt2-title awa-opt2-desc">
+  <title id="awa-opt2-title">AWA — Opção 02, Pino</title>
+  <desc id="awa-opt2-desc">Lockup do símbolo Pino — ponto âmbar, haste e barra — com o wordmark AWA.</desc>
+  <g id="awa-opt2-symbol" transform="translate(49 16)">
+    <rect x="4" y="82" width="120" height="14" rx="7" fill="#7CC7FF"/>
+    <rect x="60.5" y="48" width="7" height="34" rx="3.5" fill="#F4F7FA"/>
+    <circle cx="64" cy="42" r="10" fill="#F2C36B"/>
+  </g>
+  <g id="awa-opt2-wordmark" transform="translate(205 110)" stroke="#F4F7FA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0L23 -60L46 0"/>
+    <path d="M11 -19H35"/>
+    <path d="M68 -60L87.5 0L107 -60L126.5 0L146 -60"/>
+    <path d="M168 0L191 -60L214 0"/>
+    <path d="M179 -19H203"/>
+  </g>
+</svg>

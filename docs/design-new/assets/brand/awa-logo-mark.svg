@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="awa-opt3-mark-title awa-opt3-mark-desc">
+  <title id="awa-opt3-mark-title">AWA — símbolo Uma de muitas</title>
+  <desc id="awa-opt3-mark-desc">Trilha ativa azul-gelo com ponto âmbar sobre três trilhas inativas deslocadas em cascata.</desc>
+  <rect id="awa-opt3-active" x="12" y="20" width="104" height="16" rx="8" fill="#7CC7FF"/>
+  <circle id="awa-opt3-focus" cx="102" cy="28" r="7" fill="#F2C36B"/>
+  <rect id="awa-opt3-row-1" x="24" y="52" width="80" height="12" rx="6" fill="#334251"/>
+  <rect id="awa-opt3-row-2" x="30" y="74" width="80" height="12" rx="6" fill="#334251"/>
+  <rect id="awa-opt3-row-3" x="36" y="96" width="80" height="12" rx="6" fill="#334251"/>
+</svg>

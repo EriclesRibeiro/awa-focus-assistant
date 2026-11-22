@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="awa-tray-title awa-tray-desc">
+  <title id="awa-tray-title">Ícone de bandeja do AWA</title>
+  <desc id="awa-tray-desc">Variante full-bleed da marca Uma de muitas para a bandeja do Windows, com trilhas inativas mais claras.</desc>
+  <rect width="512" height="512" rx="96" fill="#141B23"/>
+  <g transform="translate(25.6 25.6) scale(3.6)">
+    <rect x="12" y="20" width="104" height="16" rx="8" fill="#7CC7FF"/>
+    <circle cx="102" cy="28" r="7" fill="#F2C36B"/>
+    <rect x="24" y="52" width="80" height="12" rx="6" fill="#6E7B88"/>
+    <rect x="30" y="74" width="80" height="12" rx="6" fill="#6E7B88"/>
+    <rect x="36" y="96" width="80" height="12" rx="6" fill="#6E7B88"/>
+  </g>
+</svg>

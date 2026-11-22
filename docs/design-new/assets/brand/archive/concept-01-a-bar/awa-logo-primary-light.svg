@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" fill="none" role="img" aria-labelledby="awa-light-title awa-light-desc">
+  <title id="awa-light-title">AWA — versão para fundos claros</title>
+  <desc id="awa-light-desc">Lockup horizontal do AWA em tinta escura, com a barra de foco em azul profundo e o ponto âmbar da task.</desc>
+  <g id="awa-light-symbol" transform="translate(49 16)">
+    <path d="M22 112L64 16L106 112" stroke="#0F141A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="56" r="8" fill="#F2C36B"/>
+    <rect x="26" y="70" width="76" height="12" rx="4" fill="#2F5F7F"/>
+  </g>
+  <g id="awa-light-wordmark" transform="translate(199 110)" stroke="#0F141A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0L23 -60L46 0"/>
+    <path d="M11 -19H35"/>
+    <path d="M68 -60L87.5 0L107 -60L126.5 0L146 -60"/>
+    <path d="M168 0L191 -60L214 0"/>
+    <path d="M179 -19H203"/>
+  </g>
+</svg>

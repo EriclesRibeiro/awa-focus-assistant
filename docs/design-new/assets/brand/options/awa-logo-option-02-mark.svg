@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="awa-opt2-mark-title awa-opt2-mark-desc">
+  <title id="awa-opt2-mark-title">AWA — símbolo Pino</title>
+  <desc id="awa-opt2-mark-desc">Pino com ponto âmbar pregado na barra azul-gelo.</desc>
+  <rect id="awa-opt2-rail" x="4" y="82" width="120" height="14" rx="7" fill="#7CC7FF"/>
+  <rect id="awa-opt2-stem" x="60.5" y="48" width="7" height="34" rx="3.5" fill="#F4F7FA"/>
+  <circle id="awa-opt2-focus" cx="64" cy="42" r="10" fill="#F2C36B"/>
+</svg>

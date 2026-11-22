@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" fill="none" role="img" aria-labelledby="awa-logo-title awa-logo-desc">
+  <title id="awa-logo-title">AWA — Azure Work Assistant</title>
+  <desc id="awa-logo-desc">Lockup horizontal do símbolo AWA com o monograma A, a barra de foco azul-gelo, o ponto âmbar da task e o wordmark AWA.</desc>
+  <g id="awa-symbol" transform="translate(49 16)">
+    <path id="awa-symbol-a" d="M22 112L64 16L106 112" stroke="#F4F7FA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="awa-symbol-focus" cx="64" cy="56" r="8" fill="#F2C36B"/>
+    <rect id="awa-symbol-rail" x="26" y="70" width="76" height="12" rx="4" fill="#7CC7FF"/>
+  </g>
+  <g id="awa-wordmark" transform="translate(199 110)" stroke="#F4F7FA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path id="awa-letter-a-1" d="M0 0L23 -60L46 0"/>
+    <path id="awa-letter-a-1-bar" d="M11 -19H35"/>
+    <path id="awa-letter-w" d="M68 -60L87.5 0L107 -60L126.5 0L146 -60"/>
+    <path id="awa-letter-a-2" d="M168 0L191 -60L214 0"/>
+    <path id="awa-letter-a-2-bar" d="M179 -19H203"/>
+  </g>
+</svg>

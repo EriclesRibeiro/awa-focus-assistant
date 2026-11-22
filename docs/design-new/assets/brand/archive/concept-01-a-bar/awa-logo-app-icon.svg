@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="awa-icon-title awa-icon-desc">
+  <title id="awa-icon-title">Ícone do AWA</title>
+  <desc id="awa-icon-desc">Ícone quadrado do AWA com o símbolo A, a barra azul-gelo e o ponto âmbar.</desc>
+  <defs>
+    <linearGradient id="awa-icon-bg" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2430"/>
+      <stop offset="1" stop-color="#0B1016"/>
+    </linearGradient>
+    <linearGradient id="awa-icon-edge" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7B2BE" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#A7B2BE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#awa-icon-bg)"/>
+  <rect x="32.75" y="32.75" width="446.5" height="446.5" rx="111.25" stroke="url(#awa-icon-edge)" stroke-width="1.5"/>
+  <g transform="translate(80 80) scale(2.75)">
+    <path d="M22 112L64 16L106 112" stroke="#F4F7FA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="56" r="8" fill="#F2C36B"/>
+    <rect x="26" y="70" width="76" height="12" rx="4" fill="#7CC7FF"/>
+  </g>
+</svg>

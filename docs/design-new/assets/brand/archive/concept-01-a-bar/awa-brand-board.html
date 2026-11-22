@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — identidade visual</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0F141A;
+    --surface: #141B23;
+    --surface-2: #10161D;
+    --line: #1B2430;
+    --line-strong: #334251;
+    --text: #F4F7FA;
+    --meta: #A7B2BE;
+    --muted: #6E7B88;
+    --focus: #7CC7FF;
+    --task: #F2C36B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1920px; height: 1200px; overflow: hidden; position: relative;
+    background: var(--page); color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(167,178,190,.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(167,178,190,.055) 1px, transparent 1px);
+    background-size: 96px 96px;
+    -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 34%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(ellipse 78% 70% at 50% 34%, #000 0%, transparent 78%);
+  }
+  body::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 54% 42% at 50% 25%, rgba(124,199,255,.12), transparent 70%),
+      radial-gradient(ellipse 32% 28% at 86% 88%, rgba(242,195,107,.06), transparent 70%);
+  }
+  .frame { position: absolute; inset: 0; z-index: 1; }
+  .header {
+    position: absolute; top: 46px; left: 96px; right: 96px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brandline { display: flex; align-items: center; gap: 16px; }
+  .brandline img { width: 30px; height: 30px; display: block; }
+  .brandline .rule { width: 1px; height: 16px; background: var(--line-strong); }
+  .brandline .name { font-size: 11px; font-weight: 600; letter-spacing: .22em; color: var(--text); }
+  .brandline .descriptor { font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 9px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+  .header .meta { font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 9px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; display: flex; gap: 22px; align-items: center; }
+  .header .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--focus); }
+
+  .hero { position: absolute; top: 138px; left: 0; right: 0; text-align: center; }
+  .eyebrow { font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 10px; letter-spacing: .32em; color: var(--focus); text-transform: uppercase; }
+  .hero .logo { display: block; width: 820px; height: auto; margin: 40px auto 0; }
+  .hero h1 { margin: 52px 0 0; font-size: 34px; line-height: 1.15; font-weight: 500; letter-spacing: -.025em; color: var(--text); }
+  .hero p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--meta); letter-spacing: .005em; }
+
+  .grid {
+    position: absolute; top: 742px; left: 96px; right: 96px;
+    display: grid; grid-template-columns: 1.08fr 1fr 1.08fr; gap: 56px;
+  }
+  .column { border-top: 1px solid var(--line); padding-top: 22px; }
+  .column-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 30px; }
+  .column-head .index { font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 9px; letter-spacing: .16em; color: var(--focus); }
+  .column-head .name { font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 9px; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+  .column-head .line { flex: 1; height: 1px; background: var(--line); margin-left: 4px; }
+  .specimen { display: flex; align-items: center; gap: 30px; min-height: 132px; }
+  .specimen img { display: block; }
+  .specimen .mark { width: 132px; height: 132px; }
+  .specimen .icon { width: 128px; height: 128px; }
+  .note { max-width: 250px; }
+  .note strong { display: block; font-size: 12px; font-weight: 500; color: var(--meta); line-height: 1.55; margin-bottom: 8px; }
+  .note span { display: block; font-size: 11px; line-height: 1.65; color: var(--muted); }
+  .palette { display: flex; gap: 12px; }
+  .swatch { width: 84px; }
+  .swatch .chip { width: 84px; height: 84px; border-radius: 10px; border: 1px solid rgba(244,247,250,.14); }
+  .swatch .label { margin-top: 10px; font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 8.5px; letter-spacing: .10em; color: var(--muted); text-transform: uppercase; }
+  .swatch .hex { margin-top: 3px; font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 9.5px; letter-spacing: .06em; color: var(--text); }
+  .palette-note { margin-top: 22px; font-size: 11px; line-height: 1.65; color: var(--muted); max-width: 430px; }
+
+  .footer {
+    position: absolute; left: 96px; right: 96px; bottom: 42px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: "JetBrains Mono", "Cascadia Mono", monospace; font-size: 8.5px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase;
+  }
+  .footer .left { display: flex; align-items: center; gap: 14px; }
+  .footer .pulse { width: 5px; height: 5px; border-radius: 50%; background: var(--task); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <header class="header">
+      <div class="brandline">
+        <img src="awa-logo-mark.svg" alt="">
+        <div class="rule"></div>
+        <div class="name">AWA</div>
+        <div class="descriptor">Identidade visual</div>
+      </div>
+      <div class="meta">
+        <span>Conceito 01</span>
+        <span class="dot"></span>
+        <span>2026</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Azure Work Assistant</div>
+      <img class="logo" src="awa-logo-primary.svg" alt="AWA — Azure Work Assistant">
+      <h1>Uma task em foco. O resto em silêncio.</h1>
+      <p>O contexto do seu dia, ancorado no topo da tela.</p>
+    </section>
+
+    <section class="grid">
+      <div class="column">
+        <div class="column-head"><span class="index">01</span><span class="name">Símbolo</span><span class="line"></span></div>
+        <div class="specimen">
+          <img class="mark" src="awa-logo-mark.svg" alt="Símbolo AWA">
+          <div class="note">
+            <strong>A barra vira a travessa do A.</strong>
+            <span>O ponto âmbar é a única task em foco — o resto do dia fica em silêncio.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="column-head"><span class="index">02</span><span class="name">Ícone</span><span class="line"></span></div>
+        <div class="specimen">
+          <img class="icon" src="awa-logo-app-icon.svg" alt="Ícone do AWA">
+          <div class="note">
+            <strong>Feito para 32 px.</strong>
+            <span>Traço monoline, barra contida e ponto preservado na bandeja do Windows.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="column-head"><span class="index">03</span><span class="name">Cor</span><span class="line"></span></div>
+        <div class="palette">
+          <div class="swatch">
+            <div class="chip" style="background:#0F141A"></div>
+            <div class="label">Page</div>
+            <div class="hex">#0F141A</div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#141B23"></div>
+            <div class="label">Surface</div>
+            <div class="hex">#141B23</div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#7CC7FF"></div>
+            <div class="label">Focus</div>
+            <div class="hex">#7CC7FF</div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#F4F7FA"></div>
+            <div class="label">Ink</div>
+            <div class="hex">#F4F7FA</div>
+          </div>
+          <div class="swatch">
+            <div class="chip" style="background:#F2C36B"></div>
+            <div class="label">Task</div>
+            <div class="hex">#F2C36B</div>
+          </div>
+        </div>
+        <div class="palette-note">Charcoal como base; azul-gelo para o foco; âmbar para a única task. Nenhuma outra cor compete.</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="left"><span class="pulse"></span><span>AWA · Identidade visual · Conceito 01</span></div>
+      <div>Inter + JetBrains Mono</div>
+    </footer>
+  </div>
+</body>
+</html>

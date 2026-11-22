@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="awa-mark-title awa-mark-desc">
+  <title id="awa-mark-title">Símbolo AWA</title>
+  <desc id="awa-mark-desc">Monograma A com a barra de foco em azul-gelo e um ponto âmbar representando a task em foco.</desc>
+  <g id="awa-mark">
+    <path id="awa-mark-a" d="M22 112L64 16L106 112" stroke="#F4F7FA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="awa-mark-focus" cx="64" cy="56" r="8" fill="#F2C36B"/>
+    <rect id="awa-mark-rail" x="26" y="70" width="76" height="12" rx="4" fill="#7CC7FF"/>
+  </g>
+</svg>

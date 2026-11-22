@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AWA — export</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { overflow: hidden; }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+</style>
+</head>
+<body>
+  <img id="asset" alt="">
+  <script>
+    const params = new URLSearchParams(location.search);
+    const asset = params.get('asset') || 'awa-logo-primary.svg';
+    const width = params.get('w') || '960';
+    const height = params.get('h') || '320';
+    document.body.style.width = width + 'px';
+    document.body.style.height = height + 'px';
+    const image = document.getElementById('asset');
+    image.src = asset;
+    image.width = Number(width);
+    image.height = Number(height);
+    image.alt = asset;
+  </script>
+</body>
+</html>

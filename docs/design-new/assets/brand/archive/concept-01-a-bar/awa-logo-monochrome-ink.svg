@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160" fill="none" role="img" aria-labelledby="awa-mono-ink-title awa-mono-ink-desc">
+  <title id="awa-mono-ink-title">AWA — monocromático em tinta</title>
+  <desc id="awa-mono-ink-desc">Lockup horizontal do símbolo e wordmark AWA em uma única cor escura, para fundos claros.</desc>
+  <g id="awa-mono-ink-symbol" transform="translate(49 16)">
+    <path d="M22 112L64 16L106 112" stroke="#0F141A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="56" r="8" fill="#0F141A"/>
+    <rect x="26" y="70" width="76" height="12" rx="4" fill="#0F141A"/>
+  </g>
+  <g id="awa-mono-ink-wordmark" transform="translate(199 110)" stroke="#0F141A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0L23 -60L46 0"/>
+    <path d="M11 -19H35"/>
+    <path d="M68 -60L87.5 0L107 -60L126.5 0L146 -60"/>
+    <path d="M168 0L191 -60L214 0"/>
+    <path d="M179 -19H203"/>
+  </g>
+</svg>

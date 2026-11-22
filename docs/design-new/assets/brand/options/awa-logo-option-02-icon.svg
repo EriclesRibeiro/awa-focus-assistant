@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="awa-opt2-icon-title awa-opt2-icon-desc">
+  <title id="awa-opt2-icon-title">Ícone AWA — Opção 02, Pino</title>
+  <desc id="awa-opt2-icon-desc">Ícone quadrado com o pino âmbar pregado na barra azul-gelo.</desc>
+  <defs>
+    <linearGradient id="awa-opt2-bg" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2430"/>
+      <stop offset="1" stop-color="#0B1016"/>
+    </linearGradient>
+    <linearGradient id="awa-opt2-edge" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7B2BE" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#A7B2BE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#awa-opt2-bg)"/>
+  <rect x="32.75" y="32.75" width="446.5" height="446.5" rx="111.25" stroke="url(#awa-opt2-edge)" stroke-width="1.5"/>
+  <g transform="translate(51.2 49.6) scale(3.2)">
+    <rect x="4" y="82" width="120" height="14" rx="7" fill="#7CC7FF"/>
+    <rect x="60.5" y="48" width="7" height="34" rx="3.5" fill="#F4F7FA"/>
+    <circle cx="64" cy="42" r="10" fill="#F2C36B"/>
+  </g>
+</svg>
