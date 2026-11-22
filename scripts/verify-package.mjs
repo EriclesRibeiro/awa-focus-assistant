@@ -41,6 +41,7 @@ requirePath(join(appDir, 'AWA.exe'), 'packaged executable');
 requirePath(join(resourcesDir, 'app.asar'), 'app.asar');
 requirePath(join(resourcesDir, 'app.ico'), 'app.ico resource');
 requirePath(join(resourcesDir, 'tray.ico'), 'tray.ico resource');
+requirePath(join(resourcesDir, 'tray.png'), 'tray.png resource');
 requirePath(installer, 'NSIS installer');
 
 if (
