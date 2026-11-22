@@ -1,7 +1,7 @@
 # HARNESS DO PROJETO — AWA
 
-> **Status:** implementação concluída - harness etapas 1–3, fases 1–3 do LLD (Focus/Persistence, Secret Store/Logger/Gateway/IPC e Window/Shortcut + Bar/Settings UI) implementadas; matriz manual de DPI/monitores pendente como gate de release
-> **Data:** 2026-11-20
+> **Status:** implementação concluída - harness etapas 1–3, fases 1–3 do LLD (Focus/Persistence, Secret Store/Logger/Gateway/IPC e Window/Shortcut + Bar/Settings UI) implementadas; checklist de release concluído em 22/11/2026 com ressalvas (1 monitor, soak 8 h/1 monitor e matriz física multi-monitor não executada)
+> **Data:** 2026-11-22
 > **Autor:** Ericles Ribeiro
 > **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
 
@@ -335,7 +335,7 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 A definição de pronto de tarefas, o fluxo de commits e o release estão em [`workflow.md`](./workflow.md).
 
-**Gate da fase 3 (2026-11-20):** automatizado e verde — CSP/XSS com conteúdo hostil, foco/teclado/aria, PAT transitório, revisões, atalho com conflito/rollback, instância única, shutdown coordenado, smoke do keyring empacotado e smoke CDP da barra/painel/Settings. Pendente de verificação manual: matriz de 1–3 monitores e DPI 100–200%, hot-plug, clique/menu da bandeja e soak de 24 h de CPU/memória.
+**Gate da fase 3 (2026-11-22):** automatizado e verde — CSP/XSS com conteúdo hostil, foco/teclado/aria, PAT transitório, revisões, atalho com conflito/rollback, instância única, shutdown coordenado, smoke do keyring empacotado e smoke CDP da barra/painel/Settings. Validação manual concluída em 1 monitor a 100% (bandeja, atalho, Settings, energia e Narrator). Ressalvas aprovadas: soak de 8 h/1 monitor no lugar de 24 h/2 monitores e matriz física de 2/3 monitores não executada.
 
 ## 12. Ordem de execução
 
@@ -350,7 +350,7 @@ A definição de pronto de tarefas, o fluxo de commits e o release estão em [`w
 
 Cada etapa é um PR pequeno; o walking skeleton não implementa features reais.
 
-**Status em 2026-11-20:** etapas 0–3 e fases 1–3 implementadas. Focus/Persistence, Secret Store, Logger, Gateway, IPC Bridge, Window & Shortcut Manager e Bar/Settings UI estão implementados, testados e ligados ao bootstrap; o app empacotado abre a barra, expande o painel, abre Settings e encerra de forma coordenada. A matriz manual de DPI/monitores continua pendente.
+**Status em 2026-11-22:** etapas 0–3 e fases 1–3 implementadas. Focus/Persistence, Secret Store, Logger, Gateway, IPC Bridge, Window & Shortcut Manager e Bar/Settings UI estão implementados, testados e ligados ao bootstrap; o app empacotado abre a barra, expande o painel, abre Settings e encerra de forma coordenada. Checklist de release concluído com ressalvas registradas; matriz física multi-monitor não executada.
 
 ## 13. Riscos e pendências
 

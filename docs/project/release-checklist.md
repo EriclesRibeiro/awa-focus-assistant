@@ -2,9 +2,9 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** checklist concluído com ressalvas: soak de 8 h/1 monitor (waiver) e matriz física de 2/3 monitores não executada. Aguardando aprovação explícita para a tag.
+> **Status:** checklist concluído e aprovado em 22/11/2026, com ressalvas: soak de 8 h/1 monitor (waiver) e matriz física de 2/3 monitores não executada. Tag `v0.1.0` autorizada.
 
-## 1. Gate automatizado (2026-11-20)
+## 1. Gate automatizado (2026-11-22)
 
 | Verificação | Comando/evidência | Status |
 |---|---|---|
@@ -15,13 +15,13 @@
 | Pacote NSIS + verificação | `pnpm package` + `pnpm verify:package` | ✅ |
 | Keyring no Node e empacotado | `pnpm secret:smoke` + `pnpm secret:smoke:packaged` | ✅ |
 | Smoke do app empacotado | `pnpm smoke:app` — barra, bandeja, atalho global, painel, Settings, instância única e shutdown | ✅ |
-| CI Windows | [run 44926688213](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/44926688213) | ✅ |
+| CI Windows | [run 45025700757](https://github.com/EriclesRibeiro/awa-focus-assistant/actions/runs/45025700757) | ✅ |
 | CSP/XSS e conteúdo hostil | testes de segurança + tests/renderer | ✅ |
 | Teclado, foco, aria e modal | tests/renderer/accessibility + UI tests | ✅ |
 | Axe WCAG A/AA | tests/renderer/axe.test — barra compacta, painel e Settings | ✅ |
 | PAT transitório e `hasPat` | testes de Settings e privacidade | ✅ |
 
-## 2. Matriz manual pendente
+## 2. Matriz manual de release
 
 Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidência. Marcar cada item como `ok`, `falhou` ou `n/a`. Itens com **(auto)** foram validados no app empacotado ou por teste automatizado nesta rodada; os demais continuam exigindo conferência manual.
 
@@ -99,12 +99,12 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Gate extra no app empacotado: Settings único, X de Settings, `Esc` recolhendo com retorno de foco, troca para `Ctrl+Shift+F2` e toggle global funcionando.
 - Instalação NSIS: `/S` retornou 0; barra pronta em 362 ms; uma barra e tray criados; atalhos de desktop e Start Menu presentes.
 - Reabertura: duas execuções restauraram foco, cache e configuração; desinstalação removeu binários/atalhos/registro e preservou `userData` e Credential Manager.
-- Ressalva: a instalação foi validada no perfil atual sem AWA instalado, não em um perfil Windows novo; repetir em máquina limpa antes da tag.
+- Ressalva: a instalação foi validada no perfil atual sem AWA instalado, não em um perfil Windows novo; registrada para a release.
 - Conflito de atalho no startup: `RegisterHotKey` externo ocupou `Ctrl+Alt+A`; o app continuou, exibiu o aviso persistente e o botão abriu Settings.
 - Conflito de atalho: validado com `RegisterHotKey` externo; app logou `WINDOW_SHORTCUT_CONFLICT`, manteve a barra e continuou.
 - Shutdown: `window.shutdown.completed` com `persisted: true`, `timedOut: false` (~8 ms).
 - `secret:smoke:packaged`: OK.
-- `pnpm soak:app`: script validado em execução de 2 min (p95 ~214 MB privados, CPU ~0%, 5 processos); o soak de 24 h continua pendente.
+- `pnpm soak:app`: gate de 24 h substituído por soak de 8 h em 1 monitor (ressalva aprovada); resultado detalhado abaixo.
 - QA visual: frames `05`–`10` exportados em 2x e comparados; painel e Settings alinhados em 21/11/2026.
 - Settings transparente: captura nativa mostrou o card flutuante sem retângulo; CDP mediu alpha 0 no entorno e `#0F141A` no card.
 - Settings posicionado abaixo da barra: `x = 700`, `y = 84` em 1920×1040 (barra em `y = 20`, altura 56, gap 8); testes cobrem display secundário e clamp.
@@ -122,13 +122,13 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Encoding: 319 arquivos de texto válidos em UTF-8, sem U+FFFD ou mojibake; título com `ç/ã/õ` round-trip exato no DOM do app e em Settings (`Configurações`, `Conexão`, `Preferências`).
 - Teclado: barra/painel (10), Conexão (6) e Preferências (7) percorridos por `Tab`/`Shift+Tab`, com foco visível em todos os controles.
 - Mídia: `prefers-reduced-motion` desativou a transição do chevron (0,14 s → 0 s); `forced-colors` manteve texto legível e foco de teclado com outline sólido de 2 px.
-- Monitores/DPI: não executado — apenas 1 monitor em 100%.
-- Soak de 24 h: pendente.
-- Esta execução não substitui a matriz em máquina limpa.
+- Monitores/DPI: 1 monitor 1920×1080 a 100%; 2/3/mistos não executados (hardware indisponível).
+- Soak de 24 h: waived — 8 h/1 monitor; p95 181,9 MB, CPU 0%, 4 processos estáveis.
+- Esta execução não substitui a matriz física em máquina limpa; ressalvas registradas e aprovadas.
 
 ### 3.2 Preenchimento para a tag
 
-Preencher no PR/tag de release:
+Preenchido para a tag `v0.1.0` em 22/11/2026:
 
 - Máquina/perfil: Windows 11 Pro, perfil atual de teste (limpo após remoção do PAT).
 - Versão do Windows: 10.0.26200.
@@ -137,6 +137,6 @@ Preencher no PR/tag de release:
 - Log de shutdown: `window.shutdown.completed` em 16,5 ms, `persisted: true`, sem timeout.
 - Memória/CPU após 24 h: 8 h/1 monitor (waiver) — p95 181,9 MB, CPU 0%, 4 processos.
 - Itens com falha e issue aberta: nenhum; ressalvas de soak 8 h/1 monitor e matriz multi-monitor não executada.
-- Aprovação: pendente; ressalva de soak aceita em 22/11/2026.
+- Aprovação: aprovado em 22/11/2026 com ressalvas; tag `v0.1.0` autorizada.
 
 O release só é publicado após este checklist e aprovação explícita, conforme [workflow.md](./workflow.md) §6.

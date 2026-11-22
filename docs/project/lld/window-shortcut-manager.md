@@ -922,6 +922,8 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 
 **Matriz manual (gate da fase 3):**
 
+> **Status em 22/11/2026:** itens automatizáveis cobertos por testes e pelo app empacotado; 1 monitor a 100% validado. Matriz física de 2/3 monitores e soak de 24 h/2 monitores substituídos por ressalvas aprovadas (8 h/1 monitor).
+
 - Windows 10 21H2 x64 e Windows 11 x64.
 - 1, 2 e 3 monitores; 100%, 125%, 150% e 200% de DPI; monitores mistos.
 - Taskbar em baixo, topo, esquerda e direita.

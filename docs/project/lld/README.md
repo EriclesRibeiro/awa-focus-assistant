@@ -70,7 +70,7 @@ A ordem de leitura da fase 2 segue as dependências: [Secret Store](./secret-sto
 7. **PAT transitório no formulário.** O campo nunca é pré-preenchido, não vai para storage e é limpo após sucesso; Settings só conhece `hasPat`. Detalhe em [ui.md §8.6](./ui.md#86-settings-conexão).
 8. **`bar:openSettings` é uma adição aditiva à IPC v1.1.** A barra abre Settings a partir de um aviso; nenhum contrato existente muda. Detalhe em [ipc-bridge.md §5.10.1](./ipc-bridge.md#5101-baropensettings-abrir-configurações).
 
-A fase 3 depende da matriz manual de monitores/DPI como gate de release. O smoke do Credential Manager no app empacotado, o shutdown coordenado, a instância única e os testes automatizados de CSP/XSS já passaram.
+A fase 3 foi concluída. O checklist de release foi fechado em 22/11/2026 com ressalvas aprovadas: matriz física executada em 1 monitor a 100%; soak de 8 h/1 monitor no lugar de 24 h/2 monitores; e matriz física de 2/3 monitores não executada. O smoke do Credential Manager no app empacotado, o shutdown coordenado, a instância única, a bandeja, o Narrator e os testes de CSP/XSS passaram.
 
 ## 2. Baseline compartilhado
 
@@ -248,6 +248,8 @@ export interface Logger {
 | 1 | Suíte de focus e persistence verde; matriz de crash dos três arquivos; simulação de 24 h e de suspensão; teste de performance com 10 mil sessões; varredura de privacidade; nenhuma questão aberta bloqueante |
 | 2 | Contract tests do Gateway com API mockada; testes de autorização por janela na IPC; smoke test do binding do Credential Manager no app empacotado; teste de redação de logs; testes de HTML hostil convertido para texto; CSP de produção verificada; nenhuma chamada de rede no main bloqueando o timer |
 | 3 | Matriz manual de monitores e DPI; hot-plug; conflito e troca de atalho global; bandeja e menu de contexto; instância única; shutdown e suspensão; 24 h de CPU e memória; CSP e testes de XSS com conteúdo hostil; acessibilidade e teclado; teste do campo de PAT e das confirmações de troca de escopo |
+
+> **Status em 22/11/2026:** fases 1–3 concluídas. O gate da fase 3 foi validado com as ressalvas registradas no [release checklist](../release-checklist.md): 1 monitor a 100%, soak de 8 h/1 monitor e matriz física multi-monitor não executada.
 
 ## 5. Rastreabilidade macro
 

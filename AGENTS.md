@@ -19,13 +19,13 @@ Guia de entrada para agentes de código. Leia antes de editar.
 - O repositório contém documentação, o plugin local do Figma e o harness nas etapas 1–3 (walking skeleton, test harness/CI e packaging/keyring).
 - A fase 1 do LLD (**Focus & Timer + Persistence**) está implementada, testada e ligada ao bootstrap.
 - A fase 2 está concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.
-- A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. A matriz manual de DPI/monitores permanece como gate de release.
+- A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. O checklist de release foi concluído em 22/11/2026 com ressalvas registradas: 1 monitor a 100%, soak de 8 h/1 monitor e matriz física de 2/3 monitores não executada.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 - A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-new/assets/brand`](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
 
 ## Comandos
 
-Disponíveis na etapa 1:
+Disponíveis no projeto:
 
 ```powershell
 pnpm install --frozen-lockfile
