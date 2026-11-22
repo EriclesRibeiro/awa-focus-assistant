@@ -32,4 +32,3 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 2. **Fechar as ressalvas:** matriz física de 2/3 monitores e DPI e soak de 24 h com 2 monitores quando o hardware estiver disponível.
 3. **Triagem pós-release:** bug reproduzível → `/fix` e `v0.1.1`; melhoria/feature → `/plan` → aprovação → `/feature` → próxima minor.
 4. **Segurança de distribuição:** code signing, `pnpm audit`/SBOM, secret scanning e instalação limpa automatizada antes de ampliar a distribuição.
-
