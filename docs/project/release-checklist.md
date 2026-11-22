@@ -2,7 +2,7 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; resta o leitor de tela. O gate de 24 h/2 monitores foi substituído por ressalva aprovada (8 h/1 monitor).
+> **Status:** checklist concluído com ressalvas: soak de 8 h/1 monitor (waiver) e matriz física de 2/3 monitores não executada. Aguardando aprovação explícita para a tag.
 
 ## 1. Gate automatizado (2026-11-20)
 
@@ -39,10 +39,12 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 | Cenário | 100% | 125% | 150% | 200% |
 |---|---|---|---|---|
-| 1 monitor | [ ] | [ ] | [ ] | [ ] |
+| 1 monitor | [x] | [ ] | [ ] | [ ] |
 | 2 monitores | [ ] | [ ] | [ ] | [ ] |
 | 3 monitores | [ ] | [ ] | [ ] | [ ] |
 | Monitores mistos | [ ] | [ ] | [ ] | [ ] |
+
+> Matriz física de 2/3 monitores e DPI mistos não executada: hardware indisponível. A lógica de `workArea`/DPI está coberta por testes e o soak foi feito em 1 monitor (waiver).
 
 - [x] Taskbar embaixo, no topo, à esquerda e à direita. **(auto)** — `display-layout` cobre as quatro `workArea`; a barra mantém centro e 20 DIP.
 - [x] Barra centralizada e 20 DIP abaixo da workArea em cada tela. **(auto)** — testes por display + bounds nativos `730,20` em 1920×1040.
@@ -87,7 +89,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Diálogos prendem o foco; `Esc` cancela; foco retorna ao botão de origem. **(auto)** — `accessibility.test` cobre Tab/Shift+Tab, Escape e retorno de foco.
 - [x] Zoom 200% sem perda de conteúdo. **(auto)** — `webContents` 2x: expandida 230×292 com título em 2 linhas; recolhida 230×28 com uma linha e meta oculta; Settings 260×300 com título/abas/footer. Zero overflow; conteúdo vertical rolável; título completo em tooltip/ARIA.
 - [x] `prefers-reduced-motion` e `forced-colors` preservam leitura e foco. **(auto)** — emulação CDP: transição caiu de 0,14 s para 0 s; capturas em forced-colors mantiveram texto e foco de teclado visível (2 px solid).
-- [ ] Leitor de tela anuncia título, estado, timer, avisos e erros.
+- [x] Leitor de tela anuncia título, estado, timer, avisos e erros. **(manual)** — teste com Narrator confirmado pelo usuário no app empacotado.
 
 ## 3. Evidência
 
@@ -110,6 +112,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Janelas: quatro posições de taskbar, dois displays, add/remove de monitor, escala 1.5 e “somente uma expandida” cobertos por `display-layout`/`window-manager`; observação física multi-monitor continua recomendada.
 - Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
 - Soak: 480 min, 478 amostras, 4 processos estáveis; p95 privado 181,9 MB, pico 182 MB, CPU 0%; budgets de 250 MB/1% atendidos. Waiver 1 monitor/8 h registrado.
+- Leitor de tela: Narrator confirmou título, estado, timer, aviso de PAT e navegação do painel/Settings no app empacotado.
 - Zoom webContents 200%: expandida sem overflow horizontal, barra com título em 2 linhas e Settings com conteúdo rolável; recolhida em 230×28 usa uma linha, oculta a meta e mantém timer/controles sem clipping.
 - Avisos de conexão: `ADO_NOT_CONNECTED`/`ADO_MISSING_SECRET`/offline/auth antigos são suprimidos quando o status atual não corresponde; evita alerta obsoleto após conectar.
 - Azure real: reteste do usuário com PAT válido aprovado; conexão e fluxo de task confirmados.
@@ -127,13 +130,13 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 
 Preencher no PR/tag de release:
 
-- Máquina/perfil:
-- Versão do Windows:
-- Monitores/DPI:
-- Resultado do `pnpm smoke:app`:
-- Log de shutdown:
+- Máquina/perfil: Windows 11 Pro, perfil atual de teste (limpo após remoção do PAT).
+- Versão do Windows: 10.0.26200.
+- Monitores/DPI: 1 monitor 1920×1080 a 100%; 2/3/mistos não executados (hardware indisponível).
+- Resultado do `pnpm smoke:app`: OK em 22/11/2026 com o build da marca AWA 03.
+- Log de shutdown: `window.shutdown.completed` em 16,5 ms, `persisted: true`, sem timeout.
 - Memória/CPU após 24 h: 8 h/1 monitor (waiver) — p95 181,9 MB, CPU 0%, 4 processos.
-- Itens com falha e issue aberta:
+- Itens com falha e issue aberta: nenhum; ressalvas de soak 8 h/1 monitor e matriz multi-monitor não executada.
 - Aprovação: pendente; ressalva de soak aceita em 22/11/2026.
 
 O release só é publicado após este checklist e aprovação explícita, conforme [workflow.md](./workflow.md) §6.
