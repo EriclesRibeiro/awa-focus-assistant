@@ -20,6 +20,7 @@ Guia de entrada para agentes de código. Leia antes de editar.
 - A fase 1 do LLD (**Focus & Timer + Persistence**) está implementada, testada e ligada ao bootstrap.
 - A fase 2 está concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.
 - A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. O checklist de release foi concluído em 22/11/2026 com ressalvas registradas: 1 monitor a 100%, soak de 8 h/1 monitor e matriz física de 2/3 monitores não executada.
+- A versão **v0.1.0** foi publicada em 22/11/2026 como instalador NSIS x64, sem assinatura e sem auto-update.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 - A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-new/assets/brand`](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
 
