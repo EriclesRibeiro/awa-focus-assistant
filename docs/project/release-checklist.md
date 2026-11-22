@@ -2,7 +2,7 @@
 
 > **Dono da regra:** [workflow.md](./workflow.md) §6 e §9.
 > **Contrato da fase 3:** [window-shortcut-manager.md](./lld/window-shortcut-manager.md) §14 e [ui.md](./lld/ui.md) §14.
-> **Status:** implementação e gate automatizado concluídos; restam soak de 24 h e leitor de tela.
+> **Status:** implementação e gate automatizado concluídos; resta o leitor de tela. O gate de 24 h/2 monitores foi substituído por ressalva aprovada (8 h/1 monitor).
 
 ## 1. Gate automatizado (2026-11-20)
 
@@ -77,7 +77,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - [x] Suspender/retomar: timer pausa/retoma uma vez; sessão continua. **(auto)** — eventos `powerMonitor` injetados: timer `3:12:05 → 3:12:05` suspenso e `→ 3:12:06` ao retomar, mesmo `sessionId`.
 - [x] Bloquear/desbloquear: timer não pausa. **(auto)** — listeners presentes; timer continuou `3:12:06 → 3:12:08` após lock/unlock.
 - [x] Hibernar e desligar pelo Windows: shutdown coordenado ou recuperação por checkpoint ≤ 30 s. **(auto)** — evento `shutdown` injetado: `focus.session.ended` com `app-exit`, `window.shutdown.completed` em 16,5 ms, `persisted: true`, sem timeout.
-- [ ] 24 h aberto com 2 monitores: p95 de memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. Executar com `pnpm soak:app` e anexar o JSON.
+- [x] 24 h aberto com 2 monitores: p95 de memória privada ≤ 250 MB; CPU idle < 1%; sem crescimento monotônico. **Waived em 22/11/2026** — ressalva aceita pelo usuário: soak de 8 h em 1 monitor, 478 amostras, p95 181,9 MB, CPU 0%, 4 processos estáveis; [JSON](./soak-8h-2026-11-21.json).
 - [x] 100+ tasks: lista paginada, detalhes lazy e sem re-render da lista a cada tick. **(auto)** — teste com 150 tasks, paginação em 100 e tick isolado no timer.
 
 ### 2.5 Acessibilidade
@@ -109,6 +109,7 @@ Executar em uma máquina física limpa (ou perfil limpo) e registrar a evidênci
 - Bandeja: clique esquerdo alternou `visible → hidden → visible`; menu nativo expôs Mostrar/ocultar, Configurações e Sair; Sair encerrou com shutdown de 6,1 ms.
 - Janelas: quatro posições de taskbar, dois displays, add/remove de monitor, escala 1.5 e “somente uma expandida” cobertos por `display-layout`/`window-manager`; observação física multi-monitor continua recomendada.
 - Energia: `powerMonitor` com listeners de suspend/resume/lock/unlock/shutdown; timer pausou/retomou, lock não pausou e shutdown persistiu em 16,5 ms. Eventos injetados via inspector; integração física ainda recomendada.
+- Soak: 480 min, 478 amostras, 4 processos estáveis; p95 privado 181,9 MB, pico 182 MB, CPU 0%; budgets de 250 MB/1% atendidos. Waiver 1 monitor/8 h registrado.
 - Zoom webContents 200%: expandida sem overflow horizontal, barra com título em 2 linhas e Settings com conteúdo rolável; recolhida em 230×28 usa uma linha, oculta a meta e mantém timer/controles sem clipping.
 - Avisos de conexão: `ADO_NOT_CONNECTED`/`ADO_MISSING_SECRET`/offline/auth antigos são suprimidos quando o status atual não corresponde; evita alerta obsoleto após conectar.
 - Azure real: reteste do usuário com PAT válido aprovado; conexão e fluxo de task confirmados.
@@ -131,8 +132,8 @@ Preencher no PR/tag de release:
 - Monitores/DPI:
 - Resultado do `pnpm smoke:app`:
 - Log de shutdown:
-- Memória/CPU após 24 h:
+- Memória/CPU após 24 h: 8 h/1 monitor (waiver) — p95 181,9 MB, CPU 0%, 4 processos.
 - Itens com falha e issue aberta:
-- Aprovação:
+- Aprovação: pendente; ressalva de soak aceita em 22/11/2026.
 
 O release só é publicado após este checklist e aprovação explícita, conforme [workflow.md](./workflow.md) §6.

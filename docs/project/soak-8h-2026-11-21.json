@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "durationMinutes": 480,
+  "intervalMs": 60000,
+  "warmupMs": 60000,
+  "cores": 12,
+  "samples": 478,
+  "processes": 4,
+  "maxProcesses": 4,
+  "p95PrivateMemoryMb": 181.9,
+  "maxPrivateMemoryMb": 182,
+  "p95WorkingSetMb": 353.1,
+  "maxWorkingSetMb": 354.1,
+  "avgCpuPercent": 0,
+  "budgets": {
+    "p95PrivateMemoryMb": 250,
+    "maxCpuPercent": 1
+  }
+}
