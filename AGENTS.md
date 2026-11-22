@@ -65,7 +65,7 @@ pnpm clean
 
 As regras detalhadas ficam em [`docs/project/workflow.md`](docs/project/workflow.md): branches, Conventional Commits, PR, definição de pronto, release e Figma. O toolchain, os testes e o CI ficam em [`docs/project/harness.md`](docs/project/harness.md). Não duplique regras aqui; atualize o documento dono.
 
-Skills locais em `.opencode/`: `/commit` (skill `commit`), `/review` (skill `code-review`), `/release` (skill `release`), `/fix` (skill `fix`), `/feature` (skill `feature`) e `/refactor` (skill `refactor`). Elas executam este fluxo e o DoD; não substituem CI, lint ou testes.
+Skills locais em `.opencode/`: `/commit` (skill `commit`), `/review` (skill `code-review`), `/plan` (skill `plan`), `/release` (skill `release`), `/fix` (skill `fix`), `/feature` (skill `feature`) e `/refactor` (skill `refactor`). Elas executam este fluxo e o DoD; não substituem CI, lint ou testes.
 
 ## Quando houver dúvida
 
