@@ -311,7 +311,7 @@ export interface ShortcutManager {
 | “Sair” | `app.quit()` | Passa pelo shutdown coordenado |
 | Menu de contexto da barra | Configurações / Mostrar-ocultar / Sair | Fallback se a bandeja falhar |
 
-- **Ícone:** `resources/tray.ico` (16/32 px multi-resolução); fallback para `tray.png`; se ambos falharem, `WINDOW_TRAY_FAILED` e o menu de contexto da barra continua disponível.
+- **Ícone:** `resources/tray.ico` (16–256 px, PNG dentro de ICO); fallback para `tray.png`; se ambos falharem, `WINDOW_TRAY_FAILED` e o menu de contexto da barra continua disponível.
   No app empacotado, o ícone é incluído em `extraResources` e resolvido por `process.resourcesPath`; em dev, pelo caminho do repositório. O `electron-builder` deve falhar o build se o ícone não existir.
 - **Menu da aplicação:** `Menu.setApplicationMenu(null)`; a barra e Settings não têm menu nativo.
 - **Labels:** pt-BR; sem títulos de work item.
@@ -957,7 +957,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 
 - O default `CommandOrControl+Alt+A` foi escolhido no LLD; se colidir com a IDE do usuário, o Settings permite trocar. O aviso de conflito é explícito.
 - Desktops virtuais do Windows não são fixados pelo Electron; testar e documentar como limitação da v1.
-- O ícone da bandeja (`resources/tray.ico`) precisa ser produzido no design/build; o fallback PNG cobre o desenvolvimento.
+- O ícone da bandeja (`resources/tray.ico`) é gerado a partir de `docs/design-new/assets/brand/awa-logo-tray-icon.svg`; o fallback `tray.png` cobre o desenvolvimento.
 - O tema é dark-only, conforme o design aprovado para a V1; tema claro fica para uma versão futura.
 - O comportamento em tela cheia exclusiva/UAC é limitação conhecida do Windows, não um bug do app.
 

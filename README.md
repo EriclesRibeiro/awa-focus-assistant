@@ -19,6 +19,7 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 ## Estado
 
 - LLD das fases 1–3 concluído; design V1 aprovado.
+- Marca **AWA 03 — Uma de muitas** documentada em [docs/design-new/assets/brand](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app e bandeja.
 - Harness etapas 1–3 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS), test harness com CI e packaging com keyring/ícones.
 - Fase 1 do LLD concluída: **Focus & Timer + Persistence** implementados, testados e ligados ao bootstrap.
 - Fase 2 concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.

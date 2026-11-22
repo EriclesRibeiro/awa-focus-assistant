@@ -40,6 +40,8 @@ A direção **dark neutral com acento ice blue** foi aprovada para a V1. A pági
 
 A extração numérica é um snapshot anterior ao plugin; depois que o Figma permitir nova leitura, rode `fetch`/`build` para atualizar contagens e screenshots. Os seis frames criados pelo plugin já foram exportados manualmente para `assets/screens/` em 2x. Os frames `02`–`10` foram reexportados com alpha em 21/11/2026, refletindo o entorno transparente do app.
 
+A identidade visual aprovada é a **03 — Uma de muitas**, documentada em [`assets/brand/`](./assets/brand/README.md), com os ícones de app e bandeja em `resources/`. O comparativo histórico está em [`assets/brand/options/`](./assets/brand/options/README.md); o Conceito 01 fica arquivado.
+
 ## Anotações
 
 _(livre — não é sobrescrito)_

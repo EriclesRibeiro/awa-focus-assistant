@@ -59,7 +59,7 @@ O harness cobre cinco camadas:
 │   │   └── lld/
 │   ├── adr/
 │   └── design-new/
-├── resources/                  # app.ico, tray.ico
+├── resources/                  # app.ico, tray.ico, tray.png
 ├── src/
 │   ├── main/
 │   │   ├── bootstrap/          # SystemClock, NodeTimerPort, composição de logger e cofre
@@ -162,7 +162,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 - `productName: AWA`.
 - `files`: `out/**`, `package.json`; `asar: true`.
 - `asarUnpack: ["**/*.node"]` para `@napi-rs/keyring`; o binário `win32-x64` fica em `app.asar.unpacked` e é validado por `verify:package`.
-- `win.icon: resources/app.ico` e `nsis.installerIcon`/`uninstallerIcon`; `extraResources` copia `app.ico` e `tray.ico` para `resources/`.
+- `win.icon: resources/app.ico` e `nsis.installerIcon`/`uninstallerIcon`; `extraResources` copia `app.ico`, `tray.ico` e `tray.png` para `resources/`.
 - `win.target: nsis`, x64, `perMachine: false`, instalação por usuário.
 - Sem assinatura, sem auto-update e sem publish; `electron-builder` roda com `--publish never`.
 - `artifactName` com versão e arquitetura.
@@ -302,11 +302,11 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 
 ## 9. Release harness
 
-- `electron-builder.yml` com NSIS x64 por usuário, `asarUnpack` para `.node`, `win.icon` e `extraResources` para `app.ico`/`tray.ico`.
+- `electron-builder.yml` com NSIS x64 por usuário, `asarUnpack` para `.node`, `win.icon` e `extraResources` para `app.ico`/`tray.ico`/`tray.png`.
 - `pnpm package` gera o instalador e roda `verify:package` no fim.
 - `scripts/verify-package.mjs`:
   - confirma `app.asar.unpacked` com o binário do keyring;
-  - confirma `tray.ico`/`app.ico` nos recursos;
+  - confirma `tray.ico`/`tray.png`/`app.ico` nos recursos;
   - confirma que `out/renderer/bar.html` e `settings.html` existem;
   - confirma o executável e o instalador NSIS.
 - `pnpm secret:smoke` valida o keyring no Node; `pnpm secret:smoke:packaged` valida dentro do app empacotado.

@@ -21,6 +21,7 @@ Guia de entrada para agentes de código. Leia antes de editar.
 - A fase 2 está concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.
 - A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. A matriz manual de DPI/monitores permanece como gate de release.
 - O design aprovado está na página `AWA — New Concept` do Figma.
+- A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-new/assets/brand`](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
 
 ## Comandos
 
