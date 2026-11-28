@@ -31,11 +31,15 @@ export function resolveWindowConfig(
 ): WindowConfig {
   return {
     layout: {
-      width: readInt(env, 'AWA_BAR_WIDTH_DIP', 460, 100),
-      compactHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 56, 24),
-      expandedHeight: readInt(env, 'AWA_BAR_EXPANDED_HEIGHT_DIP', 584, 100),
-      minExpandedHeight: readInt(env, 'AWA_BAR_MIN_EXPANDED_HEIGHT_DIP', 264, 56),
+      anchor: 'top',
+      signalWidth: readInt(env, 'AWA_BAR_WIDTH_DIP', 460, 100),
+      signalHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 56, 24),
+      panelWidth: readInt(env, 'AWA_BAR_PANEL_WIDTH_DIP', 460, 100),
+      panelHeight: readInt(env, 'AWA_BAR_EXPANDED_HEIGHT_DIP', 584, 100),
+      minPanelHeight: readInt(env, 'AWA_BAR_MIN_EXPANDED_HEIGHT_DIP', 264, 56),
       topOffset: readInt(env, 'AWA_BAR_TOP_OFFSET_DIP', 20, 0),
+      edgeOffset: readInt(env, 'AWA_BAR_EDGE_OFFSET_DIP', 4, 0),
+      rightInset: readInt(env, 'AWA_BAR_RIGHT_INSET_DIP', 18, 0),
     },
     alwaysOnTopLevel: readString(env, 'AWA_BAR_ALWAYS_ON_TOP_LEVEL', 'screen-saver'),
     defaultShortcut: readString(env, 'AWA_DEFAULT_SHORTCUT', DEFAULT_SHORTCUT),

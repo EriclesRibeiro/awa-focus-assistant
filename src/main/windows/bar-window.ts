@@ -58,7 +58,7 @@ export class BarWindow {
 
   create(): void {
     try {
-      const bounds = computeBarBounds(this.displayInfo, false, this.options.layout);
+      const bounds = computeBarBounds(this.displayInfo, 'signal', this.options.layout);
       this.handle = this.options.factory.createBar(this.displayInfo, bounds);
     } catch (error) {
       throw new WindowError('WINDOW_CREATE_FAILED', 'Não foi possível criar a barra.', {
@@ -110,7 +110,7 @@ export class BarWindow {
     this.wantVisible = false;
     this.visible = false;
     if (this.expanded) {
-      this.handle?.setBounds(computeBarBounds(this.displayInfo, false, this.options.layout));
+      this.handle?.setBounds(computeBarBounds(this.displayInfo, 'signal', this.options.layout));
       this.expanded = false;
     }
     this.handle?.hide();
@@ -135,7 +135,11 @@ export class BarWindow {
   getBounds(): WindowBounds {
     return (
       this.handle?.getBounds() ??
-      computeBarBounds(this.displayInfo, this.expanded, this.options.layout)
+      computeBarBounds(
+        this.displayInfo,
+        this.expanded ? 'panel' : 'signal',
+        this.options.layout,
+      )
     );
   }
 

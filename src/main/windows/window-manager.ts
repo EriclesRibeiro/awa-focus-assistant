@@ -126,7 +126,7 @@ export class WindowManager {
     }
 
     const display = this.displayOf(displayId);
-    const bounds = computeBarBounds(display, true, this.options.layout);
+    const bounds = computeBarBounds(display, 'panel', this.options.layout);
     try {
       bar.setExpanded(true, bounds);
     } catch {
@@ -220,7 +220,11 @@ export class WindowManager {
       }
 
       bar.updateDisplay(display);
-      const bounds = computeBarBounds(display, bar.isExpanded, this.options.layout);
+      const bounds = computeBarBounds(
+        display,
+        bar.isExpanded ? 'panel' : 'signal',
+        this.options.layout,
+      );
       this.safeSetBounds(bar, bounds);
       this.options.logger.debug('window.display.metrics', {
         displayId: display.id,
@@ -306,7 +310,7 @@ export class WindowManager {
     this.options.logger.debug('window.bar.created', {
       displayId: display.id,
       scaleFactor: display.scaleFactor,
-      bounds: boundsField(computeBarBounds(display, false, this.options.layout)),
+      bounds: boundsField(computeBarBounds(display, 'signal', this.options.layout)),
     });
 
     if (show && this.barsVisible) {
@@ -371,7 +375,7 @@ export class WindowManager {
   private collapseBar(bar: BarWindow): void {
     const display = this.displays.get(bar.displayId);
     const bounds = display
-      ? computeBarBounds(display, false, this.options.layout)
+      ? computeBarBounds(display, 'signal', this.options.layout)
       : bar.getBounds();
     bar.setExpanded(false, bounds);
     if (this.expandedDisplayId === bar.displayId) {
