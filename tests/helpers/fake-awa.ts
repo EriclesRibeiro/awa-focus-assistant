@@ -176,6 +176,7 @@ export interface FakeAwa {
   refresh: Mock<(reason: 'open' | 'expand' | 'manual') => Promise<IpcResult<RefreshResult>>>;
   getDetails: Mock<(workItemId: number) => Promise<IpcResult<DetailsResult>>>;
   setMode: Mock<(mode: BarMode) => Promise<IpcResult<{ mode: BarMode }>>>;
+  setPaused: Mock<(paused: boolean) => Promise<IpcResult<{ paused: boolean }>>>;
   retryTransition: Mock<() => Promise<IpcResult<{ attempted: boolean }>>>;
   openWorkItem: Mock<(workItemId: number) => Promise<IpcResult<{ opened: boolean }>>>;
   settingsGetState: Mock<() => Promise<IpcResult<SettingsState>>>;
@@ -269,6 +270,9 @@ export function createFakeAwa(
   const setMode = vi
     .fn<(mode: BarMode) => Promise<IpcResult<{ mode: BarMode }>>>()
     .mockImplementation((mode) => Promise.resolve({ ok: true, value: { mode } }));
+  const setPaused = vi
+    .fn<(paused: boolean) => Promise<IpcResult<{ paused: boolean }>>>()
+    .mockImplementation((paused) => Promise.resolve({ ok: true, value: { paused } }));
   const retryTransition = vi
     .fn<() => Promise<IpcResult<{ attempted: boolean }>>>()
     .mockResolvedValue({ ok: true, value: { attempted: true } });
@@ -360,6 +364,7 @@ export function createFakeAwa(
       refresh,
       getDetails,
       setMode,
+      setPaused,
       retryTransition,
       openWorkItem,
       openSettings,
@@ -393,6 +398,7 @@ export function createFakeAwa(
     refresh,
     getDetails,
     setMode,
+    setPaused,
     retryTransition,
     openWorkItem,
     settingsGetState,

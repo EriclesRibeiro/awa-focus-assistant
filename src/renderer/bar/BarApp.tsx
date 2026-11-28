@@ -40,6 +40,7 @@ export function BarApp({ store }: { store?: BarStore }) {
   const [busyId, setBusyId] = useState<number | null>(null);
   const [warningBusyId, setWarningBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [pauseBusy, setPauseBusy] = useState(false);
   const restoreBarFocus = useRef(false);
 
   const focusedTask = focus
@@ -109,6 +110,14 @@ export function BarApp({ store }: { store?: BarStore }) {
   const toggleExpanded = useCallback(() => {
     void bar.setMode(expanded ? 'signal' : 'panel');
   }, [bar, expanded]);
+
+  const togglePause = useCallback(() => {
+    const paused = !(focus?.suspended ?? false);
+    setPauseBusy(true);
+    void bar.setPaused(paused).finally(() => {
+      setPauseBusy(false);
+    });
+  }, [bar, focus?.suspended]);
 
   const openSettings = useCallback(() => {
     void bar.openSettings();
@@ -225,6 +234,8 @@ export function BarApp({ store }: { store?: BarStore }) {
             totals={snapshot.totals}
             ticks={bar.ticks}
             tab={tab}
+            onTogglePause={togglePause}
+            pauseBusy={pauseBusy}
             visibleCount={visibleCount}
             busyId={busyId}
             warningBusyId={warningBusyId}

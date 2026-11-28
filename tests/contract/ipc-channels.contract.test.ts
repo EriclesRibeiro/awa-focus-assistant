@@ -62,6 +62,7 @@ function createDeps(): ChannelDeps {
     getVersion: vi.fn(() => '0.1.0'),
     getPlatform: vi.fn(() => 'win32'),
     onMode: vi.fn(),
+    onSetPaused: vi.fn().mockResolvedValue(undefined),
     onAnchorChange: vi.fn(),
     onShortcutChange: vi.fn().mockResolvedValue(undefined),
     logger: new RecordingLogger(),

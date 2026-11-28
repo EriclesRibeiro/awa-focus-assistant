@@ -101,6 +101,16 @@ describe('BarApp', () => {
     });
   });
 
+  it('toggles pause from the panel header', async () => {
+    const fake = createFakeAwa();
+    renderBar(fake, 584);
+    const pause = await screen.findByRole('button', { name: 'Pausar sessão' });
+
+    fireEvent.click(pause);
+
+    expect(fake.setPaused).toHaveBeenCalledWith(true);
+  });
+
   it('marks the shell with the anchor from state', async () => {
     const fake = createFakeAwa({
       bootstrap: createBootstrap({

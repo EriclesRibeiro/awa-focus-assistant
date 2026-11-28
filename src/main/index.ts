@@ -91,6 +91,9 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
   });
 
   let windowManager: WindowManager | null = null;
+  // Pausa do usuário não é a mesma coisa que suspensão do sistema: o resume do powerMonitor
+  // não deve despausar uma sessão que o usuário pausou de propósito.
+  let userPaused = false;
 
   const ipcBridge = createIpcBridge({
     ipcMain,
@@ -122,6 +125,14 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     },
     onAnchorChange: (anchor) => {
       windowManager?.setAnchor(anchor);
+    },
+    onSetPaused: async (paused) => {
+      userPaused = paused;
+      if (paused) {
+        await engine.suspend();
+      } else {
+        await engine.resume();
+      }
     },
     onShortcutChange: async (accelerator) => {
       if (!windowManager) {
@@ -169,6 +180,9 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     });
   });
   powerMonitor.on('resume', () => {
+    if (userPaused) {
+      return;
+    }
     void engine.resume().catch((error: unknown) => {
       logger.error('focus.resume.failed', { error: errorMessage(error) });
     });

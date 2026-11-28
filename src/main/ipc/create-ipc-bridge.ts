@@ -48,6 +48,7 @@ export interface CreateIpcBridgeOptions {
   getVersion: () => string;
   getPlatform: () => string;
   onMode?: (displayId: string | null, mode: BarMode) => void;
+  onSetPaused?: (paused: boolean) => Promise<void>;
   onAnchorChange?: (anchor: BarAnchor) => void;
   onShortcutChange?: (accelerator: string | null) => Promise<void>;
   getShortcutStatus?: () => ShortcutStatus;
@@ -107,6 +108,7 @@ export function createIpcBridge(options: CreateIpcBridgeOptions): IpcBridge {
     getVersion: options.getVersion,
     getPlatform: options.getPlatform,
     onMode: options.onMode ?? (() => undefined),
+    onSetPaused: options.onSetPaused ?? (() => Promise.resolve()),
     onAnchorChange: options.onAnchorChange ?? (() => undefined),
     onShortcutChange: options.onShortcutChange ?? (() => Promise.resolve()),
     logger,

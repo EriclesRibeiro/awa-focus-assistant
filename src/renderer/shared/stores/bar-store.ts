@@ -198,6 +198,14 @@ export class BarStore {
     }
   }
 
+  async setPaused(paused: boolean): Promise<IpcResult<unknown>> {
+    try {
+      return await this.api.setPaused(paused);
+    } catch {
+      return { ok: false, error: internalError() };
+    }
+  }
+
   async setMode(mode: BarMode): Promise<IpcResult<unknown>> {
     try {
       return await this.api.setMode(mode);
