@@ -146,7 +146,7 @@ Cada fatia é um item de trabalho independente, na ordem abaixo. Nenhuma entrega
 | F1 | Geometria com modos | `signal`/`panel` e `anchor` em `computeBarBounds`; sem sessão, janela oculta | `windows/display-layout.ts`, `windows/config.ts` | testes unitários das 3 âncoras × 2 modos; nenhuma mudança visual | baixo |
 | F2 | Contrato de modo | `setMode` substitui `setExpanded`; clique, Esc, clique-fora | `shared/contracts/awa-api.ts`, `main/ipc/*`, `bar-window.ts` | contrato testado; nenhum evento de mouse cruza o IPC; política de IPC inalterada | médio |
 | F3 | Sinal mínimo | ponto + fio, respiração, cores de estado | `renderer/bar/components/*`, `bar.module.css` | `transform` só; `prefers-reduced-motion`; axe limpo | baixo |
-| F4 | Hit-test por forma | `setIgnoreMouseEvents` alternado pela área visível | `windows/electron-window-factory.ts`, `bar-window.ts` | clique atravessa o transparente; checklist manual em 1 monitor | médio |
+| F4 | Hit-test por forma | **Resolvido pela geometria**: a janela é a forma visível, então não há área transparente capturando clique | — | `computeBarBounds('signal')` = 64×28 = bounds da janela; teste em `windows.test` | fechado |
 | F5 | Superfície única | painel contínuo, contador 22 px, halo, pausa, banner; lista em largura total e detalhes em aba própria | `bar.module.css`, `compact-bar.tsx`, `expanded-panel.tsx`, `task-details.tsx` | sem mudança de contrato; screenshots antes/depois | baixo |
 | F6 | Âncora + Preferências | campo `barAnchor`, validação, persistência, seletor | `shared/contracts/settings.ts`, `main/persistence/*`, `renderer/settings/*` | migração de schema; teste de persistência; troca sem reiniciar | médio |
 | F7 | Personagem (opcional) | cascata ao trocar, burst ao concluir, piscada ociosa | renderer | CPU ociosa < 1%; pausa com janela oculta; sem loop em 120 Hz | alto |
@@ -166,7 +166,8 @@ Dois registros precisam existir **antes** do código correspondente:
   (`signal`, `panel`) mais a janela oculta sem sessão, define quem calcula bounds e por que o renderer
   não envia eventos de ponteiro.
 - **ADR-0011 — Âncora e hit-test da barra.** Fixa a âncora configurável, o recuo da borda direita e a
-  estratégia de `setIgnoreMouseEvents`, além de registrar por que AppBar foi rejeitado.
+  estratégia de `setIgnoreMouseEvents`, além de registrar por que AppBar foi rejeitado. Com a janela do
+  tamanho da forma visível, a estratégia virou desnecessária e fica registrada como não usada.
 
 A decisão D-01 (repouso sem contador) é de produto: cabe em [`brief.md`](../project/brief.md) ou num ADR
 de UX, se o time quiser rastreabilidade.
