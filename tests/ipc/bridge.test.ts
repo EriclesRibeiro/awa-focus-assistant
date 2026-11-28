@@ -80,7 +80,7 @@ interface BridgeHarness {
   secret: { deletePat: ReturnType<typeof vi.fn> };
   openSettings: ReturnType<typeof vi.fn>;
   openExternal: ReturnType<typeof vi.fn>;
-  onExpanded: ReturnType<typeof vi.fn>;
+  onMode: ReturnType<typeof vi.fn>;
   onShortcutChange: ReturnType<typeof vi.fn>;
   logger: RecordingLogger;
   clock: FakeClock;
@@ -185,7 +185,7 @@ function createFakeFocus() {
 }
 
 function createHarness(
-  options: { onExpanded?: boolean; onShortcutChange?: boolean } = {},
+  options: { onMode?: boolean; onShortcutChange?: boolean } = {},
 ): BridgeHarness {
   const handlers = new Map<
     string,
@@ -205,7 +205,7 @@ function createHarness(
   const secret = { deletePat: vi.fn().mockResolvedValue(true) };
   const openSettings = vi.fn();
   const openExternal = vi.fn().mockResolvedValue(undefined);
-  const onExpanded = vi.fn();
+  const onMode = vi.fn();
   const onShortcutChange = vi.fn().mockResolvedValue(undefined);
   const logger = new RecordingLogger();
   const clock = new FakeClock();
@@ -224,7 +224,7 @@ function createHarness(
     openExternal,
     getVersion: () => '0.1.0',
     getPlatform: () => 'win32',
-    ...(options.onExpanded === false ? {} : { onExpanded }),
+    ...(options.onMode === false ? {} : { onMode }),
     ...(options.onShortcutChange === false ? {} : { onShortcutChange }),
   });
 
@@ -258,7 +258,7 @@ function createHarness(
     secret,
     openSettings,
     openExternal,
-    onExpanded,
+    onMode,
     onShortcutChange,
     logger,
     clock,
@@ -625,11 +625,11 @@ describe('IPC bridge', () => {
       ok: true,
     });
 
-    await expect(harness.invoke('bar:setExpanded', { expanded: true })).resolves.toEqual({
+    await expect(harness.invoke('bar:setMode', { mode: 'panel' })).resolves.toEqual({
       ok: true,
-      value: { expanded: true },
+      value: { mode: 'panel' },
     });
-    expect(harness.onExpanded).toHaveBeenCalledWith('display-1', true);
+    expect(harness.onMode).toHaveBeenCalledWith('display-1', 'panel');
     expect(harness.gateway.onUserInteraction).toHaveBeenCalledWith('expand');
 
     await expect(harness.invoke('warning:retryTransition', {})).resolves.toEqual({
@@ -870,12 +870,12 @@ describe('IPC bridge', () => {
     harness.bridge.shutdown();
   });
 
-  it('accepts setExpanded without an onExpanded port', async () => {
-    const harness = createHarness({ onExpanded: false });
+  it('accepts setMode without an onMode port', async () => {
+    const harness = createHarness({ onMode: false });
 
-    await expect(harness.invoke('bar:setExpanded', { expanded: true })).resolves.toEqual({
+    await expect(harness.invoke('bar:setMode', { mode: 'panel' })).resolves.toEqual({
       ok: true,
-      value: { expanded: true },
+      value: { mode: 'panel' },
     });
   });
 

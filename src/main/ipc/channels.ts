@@ -3,6 +3,7 @@ import type { AppInfo } from '@shared/contracts/app';
 import type { BarBootstrap } from '@shared/contracts/bar';
 import type { Logger } from '@shared/contracts/logging';
 import type { SettingsState } from '@shared/contracts/settings';
+import type { BarMode } from '@shared/domain/window';
 import type {
   CacheView,
   ConnectionView,
@@ -84,7 +85,7 @@ export interface ChannelDeps {
   openExternal: (url: string) => Promise<void>;
   getVersion: () => string;
   getPlatform: () => string;
-  onExpanded: (displayId: string | null, expanded: boolean) => void;
+  onMode: (displayId: string | null, mode: BarMode) => void;
   onShortcutChange: (accelerator: string | null) => Promise<void>;
   logger: Logger;
 }
@@ -101,7 +102,7 @@ export const CHANNEL_NAMES = [
   'focus:totals',
   'cache:refresh',
   'details:get',
-  'bar:setExpanded',
+  'bar:setMode',
   'warning:retryTransition',
   'workitem:open',
   'bar:openSettings',
@@ -199,16 +200,16 @@ export function createChannelDefinitions(
       },
     },
     {
-      name: 'bar:setExpanded',
+      name: 'bar:setMode',
       roles: ['bar'],
-      schema: z.strictObject({ expanded: z.boolean() }),
+      schema: z.strictObject({ mode: z.enum(['signal', 'panel']) }),
       rateClass: 'mutating',
       handler: async (context, request) => {
-        const input = request as { expanded: boolean };
-        deps.onExpanded(context.displayId, input.expanded);
+        const input = request as { mode: BarMode };
+        deps.onMode(context.displayId, input.mode);
         await deps.gateway.onUserInteraction('expand');
         void deps.gateway.refreshCache('expand').catch(() => undefined);
-        return { expanded: input.expanded };
+        return { mode: input.mode };
       },
     },
     {

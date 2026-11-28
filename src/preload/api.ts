@@ -2,6 +2,7 @@ import type { AppInfo } from '@shared/contracts/app';
 import type { AwaApi } from '@shared/contracts/awa-api';
 import type { BarBootstrap, BarState } from '@shared/contracts/bar';
 import type { IpcResult } from '@shared/contracts/ipc';
+import type { BarMode } from '@shared/domain/window';
 import type {
   SettingsChangeProjectInput,
   SettingsConnectInput,
@@ -24,7 +25,7 @@ export const PRELOAD_CHANNELS = {
   focusTotals: 'focus:totals',
   cacheRefresh: 'cache:refresh',
   detailsGet: 'details:get',
-  barSetExpanded: 'bar:setExpanded',
+  barSetMode: 'bar:setMode',
   retryTransition: 'warning:retryTransition',
   workItemOpen: 'workitem:open',
   barOpenSettings: 'bar:openSettings',
@@ -74,9 +75,9 @@ export function createAwaApi(ipcRenderer: AwaIpcInvoker): AwaApi {
       invoke<RefreshResult>(PRELOAD_CHANNELS.cacheRefresh, { reason }),
     getDetails: (workItemId: number) =>
       invoke<DetailsResult>(PRELOAD_CHANNELS.detailsGet, { workItemId }),
-    setExpanded: (expanded: boolean) =>
-      invoke<{ expanded: boolean }>(PRELOAD_CHANNELS.barSetExpanded, {
-        expanded,
+    setMode: (mode: BarMode) =>
+      invoke<{ mode: BarMode }>(PRELOAD_CHANNELS.barSetMode, {
+        mode,
       }),
     retryTransition: () => invoke<{ attempted: boolean }>(PRELOAD_CHANNELS.retryTransition),
     openWorkItem: (workItemId: number) =>

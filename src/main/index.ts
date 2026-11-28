@@ -114,11 +114,11 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     getVersion: () => app.getVersion(),
     getPlatform: () => process.platform,
     getShortcutStatus: () => windowManager?.shortcutState().status ?? 'unregistered',
-    onExpanded: (displayId, expanded) => {
+    onMode: (displayId, mode) => {
       if (!displayId || !windowManager) {
         throw new WindowError('WINDOW_NOT_FOUND', 'Barra não encontrada.');
       }
-      windowManager.setExpanded(displayId, expanded);
+      windowManager.setExpanded(displayId, mode === 'panel');
     },
     onShortcutChange: async (accelerator) => {
       if (!windowManager) {

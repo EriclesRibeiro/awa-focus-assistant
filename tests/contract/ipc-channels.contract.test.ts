@@ -60,7 +60,7 @@ function createDeps(): ChannelDeps {
     openExternal: vi.fn(),
     getVersion: vi.fn(() => '0.1.0'),
     getPlatform: vi.fn(() => 'win32'),
-    onExpanded: vi.fn(),
+    onMode: vi.fn(),
     onShortcutChange: vi.fn().mockResolvedValue(undefined),
     logger: new RecordingLogger(),
   };

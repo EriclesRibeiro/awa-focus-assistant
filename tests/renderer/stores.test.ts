@@ -170,8 +170,8 @@ describe('BarStore', () => {
       error: { code: 'IPC_INTERNAL' },
     });
 
-    fake.setExpanded.mockRejectedValueOnce(new Error('boom'));
-    await expect(store.setExpanded(true)).resolves.toMatchObject({
+    fake.setMode.mockRejectedValueOnce(new Error('boom'));
+    await expect(store.setMode('panel')).resolves.toMatchObject({
       ok: false,
     });
 

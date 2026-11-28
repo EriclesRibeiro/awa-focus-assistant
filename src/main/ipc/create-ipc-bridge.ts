@@ -6,6 +6,7 @@ import type { AdoWarning } from '@shared/domain/ado';
 import type { FocusSnapshot, FocusTick, FocusWarning, StoreWarning } from '@shared/domain/focus';
 import type { SecretScope } from '@shared/domain/secret';
 import type { ShortcutStatus } from '@shared/domain/window';
+import type { BarMode } from '@shared/domain/window';
 import {
   CHANNEL_NAMES,
   createChannelDefinitions,
@@ -46,7 +47,7 @@ export interface CreateIpcBridgeOptions {
   openExternal: (url: string) => Promise<void>;
   getVersion: () => string;
   getPlatform: () => string;
-  onExpanded?: (displayId: string | null, expanded: boolean) => void;
+  onMode?: (displayId: string | null, mode: BarMode) => void;
   onShortcutChange?: (accelerator: string | null) => Promise<void>;
   getShortcutStatus?: () => ShortcutStatus;
 }
@@ -104,7 +105,7 @@ export function createIpcBridge(options: CreateIpcBridgeOptions): IpcBridge {
     openExternal: options.openExternal,
     getVersion: options.getVersion,
     getPlatform: options.getPlatform,
-    onExpanded: options.onExpanded ?? (() => undefined),
+    onMode: options.onMode ?? (() => undefined),
     onShortcutChange: options.onShortcutChange ?? (() => Promise.resolve()),
     logger,
   };

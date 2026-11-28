@@ -9,6 +9,7 @@ import type {
 import type { AppInfo } from './app';
 import type { BarBootstrap, BarState } from './bar';
 import type { IpcResult } from './ipc';
+import type { BarMode } from '../domain/window';
 import type {
   SettingsChangeProjectInput,
   SettingsConnectInput,
@@ -28,7 +29,7 @@ export interface AwaApi {
     ): Promise<IpcResult<{ revision: number; totals: WorkItemTotal[] }>>;
     refresh(reason: 'open' | 'expand' | 'manual'): Promise<IpcResult<RefreshResult>>;
     getDetails(workItemId: number): Promise<IpcResult<DetailsResult>>;
-    setExpanded(expanded: boolean): Promise<IpcResult<{ expanded: boolean }>>;
+    setMode(mode: BarMode): Promise<IpcResult<{ mode: BarMode }>>;
     retryTransition(): Promise<IpcResult<{ attempted: boolean }>>;
     openWorkItem(workItemId: number): Promise<IpcResult<{ opened: boolean }>>;
     openSettings(): Promise<IpcResult<{ opened: boolean }>>;

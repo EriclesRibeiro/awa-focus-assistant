@@ -1,7 +1,6 @@
-import type { DisplayInfo, WindowBounds } from '@shared/domain/window';
+import type { BarMode, DisplayInfo, WindowBounds } from '@shared/domain/window';
 
-/** Estado geométrico da janela da barra. "Oculta" é visibilidade, não geometria. */
-export type BarMode = 'signal' | 'panel';
+export type { BarMode };
 
 /** Borda da tela onde a barra encosta. */
 export type BarAnchor = 'top' | 'left' | 'right';

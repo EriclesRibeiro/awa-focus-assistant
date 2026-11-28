@@ -70,7 +70,7 @@ describe('BarApp', () => {
     await screen.findByText(FAKE_TASKS[0]!.title);
 
     fireEvent.click(screen.getByRole('button', { name: 'Expandir painel' }));
-    expect(fake.setExpanded).toHaveBeenCalledWith(true);
+    expect(fake.setMode).toHaveBeenCalledWith('panel');
 
     setHeight(584);
     fireEvent(window, new Event('resize'));
@@ -92,7 +92,7 @@ describe('BarApp', () => {
 
     fireEvent.keyDown(window, { key: 'Escape' });
 
-    expect(fake.setExpanded).toHaveBeenCalledWith(false);
+    expect(fake.setMode).toHaveBeenCalledWith('signal');
 
     setHeight(56);
     fireEvent(window, new Event('resize'));
@@ -373,7 +373,7 @@ describe('BarApp', () => {
 
     await waitFor(() => {
       expect(fake.openWorkItem).toHaveBeenCalledWith(4821);
-      expect(fake.setExpanded).toHaveBeenLastCalledWith(false);
+      expect(fake.setMode).toHaveBeenLastCalledWith('signal');
     });
   });
 
