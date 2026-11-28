@@ -29,6 +29,8 @@ export class WindowManager {
   private readonly trayManager: TrayManager;
   private expandedDisplayId: string | null = null;
   private barsVisible = false;
+  /** Otimista até o primeiro snapshot; o bootstrap corrige antes de mostrar a janela. */
+  private sessionActive = true;
   private started = false;
   private quitting = false;
   private displayTimer: ReturnType<typeof setTimeout> | null = null;
@@ -92,6 +94,15 @@ export class WindowManager {
       return;
     }
     const startedAt = this.options.clock.nowMonoMs();
+    if (!this.sessionActive) {
+      this.togglePanelWithoutSession();
+      this.options.logger.info('window.bars.toggled', {
+        visible: this.barsVisible,
+        count: this.bars.size,
+        durationMs: this.options.clock.nowMonoMs() - startedAt,
+      });
+      return;
+    }
     if (this.barsVisible) {
       this.hideAll();
     } else {
@@ -102,6 +113,14 @@ export class WindowManager {
       count: this.bars.size,
       durationMs: this.options.clock.nowMonoMs() - startedAt,
     });
+  }
+
+  setSessionActive(active: boolean): void {
+    if (this.sessionActive === active) {
+      return;
+    }
+    this.sessionActive = active;
+    this.reconcileVisibility();
   }
 
   setExpanded(displayId: string, expanded: boolean): void {
@@ -115,6 +134,7 @@ export class WindowManager {
 
     if (!expanded) {
       this.collapseBar(bar);
+      this.reconcileVisibility();
       return;
     }
 
@@ -137,6 +157,7 @@ export class WindowManager {
       return;
     }
     this.expandedDisplayId = displayId;
+    this.reconcileVisibility();
     this.options.logger.debug('window.bar.expanded', {
       displayId,
       height: bounds.height,
@@ -313,7 +334,7 @@ export class WindowManager {
       bounds: boundsField(computeBarBounds(display, 'signal', this.options.layout)),
     });
 
-    if (show && this.barsVisible) {
+    if (show && this.barsVisible && this.sessionActive) {
       bar.showInactive();
       this.options.registry.setWindowVisible(bar.windowId, true);
     }
@@ -391,11 +412,66 @@ export class WindowManager {
       return;
     }
     this.barsVisible = true;
+    this.reconcileVisibility();
+  }
+
+  /**
+   * Visível quando o usuário quer a barra e existe sessão — ou quando o painel está aberto, que é o
+   * caminho para escolher uma task sem sessão (D-18).
+   */
+  private reconcileVisibility(): void {
+    if (!this.started || this.quitting) {
+      return;
+    }
     for (const bar of this.bars.values()) {
-      bar.showInactive();
-      this.options.registry.setWindowVisible(bar.windowId, true);
+      if (bar.isDestroyed) {
+        continue;
+      }
+      const shouldShow =
+        this.barsVisible && (this.sessionActive || this.expandedDisplayId === bar.displayId);
+      if (shouldShow) {
+        if (!bar.isVisible) {
+          bar.showInactive();
+          this.options.registry.setWindowVisible(bar.windowId, true);
+        }
+      } else {
+        // Chama hide mesmo quando `isVisible` ainda é falso: a janela pode estar querendo aparecer
+        // (showInactive antes do ready-to-show) e precisa ter o desejo cancelado.
+        bar.hide();
+        this.options.registry.setWindowVisible(bar.windowId, false);
+      }
     }
     this.options.onBarsVisibilityChanged();
+  }
+
+  private togglePanelWithoutSession(): void {
+    if (this.expandedDisplayId) {
+      this.setExpanded(this.expandedDisplayId, false);
+      return;
+    }
+    const display = this.primaryDisplay();
+    if (!display) {
+      return;
+    }
+    this.barsVisible = true;
+    try {
+      this.setExpanded(display.id, true);
+    } catch {
+      this.options.logger.warn('window.display.unavailable', {
+        displayId: display.id,
+        code: 'WINDOW_DISPLAY_UNAVAILABLE',
+      });
+    }
+  }
+
+  private primaryDisplay(): DisplayInfo | null {
+    for (const candidate of this.displays.values()) {
+      if (candidate.primary) {
+        return candidate;
+      }
+    }
+    const first = this.displays.values().next();
+    return first.done ? null : first.value;
   }
 
   private hideAll(): void {
