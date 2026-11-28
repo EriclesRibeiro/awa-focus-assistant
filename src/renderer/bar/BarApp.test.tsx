@@ -77,6 +77,8 @@ describe('BarApp', () => {
     expect(await screen.findByRole('tab', { name: 'Tasks' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Detalhes' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Fechar painel' })).toBeTruthy();
+    expect(screen.getAllByText('Em foco').length).toBeGreaterThan(0);
+    expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Tasks' }).getAttribute('aria-selected')).toBe('true');
     expect(await screen.findByText(FAKE_TASKS[1]!.title)).toBeTruthy();
     expect(fake.refresh).toHaveBeenCalledWith('expand');
@@ -293,7 +295,7 @@ describe('BarApp', () => {
     act(() => {
       fake.emitTick(otherSession);
     });
-    expect(screen.getByText('32:00')).toBeTruthy();
+    expect(screen.getAllByText('32:00').length).toBeGreaterThan(0);
 
     const newerFocus: FocusSnapshot = createFocusSnapshot({
       revision: 5,
@@ -328,7 +330,7 @@ describe('BarApp', () => {
       });
     });
 
-    expect(screen.getByText('32:01')).toBeTruthy();
+    expect(screen.getAllByText('32:01').length).toBeGreaterThan(0);
   });
 
   it('paginates the list at 100 tasks and shows more', async () => {
@@ -398,7 +400,7 @@ describe('BarApp', () => {
     renderBar(fake, 584);
 
     expect(await screen.findByText('Outras tasks')).toBeTruthy();
-    expect(screen.queryByText('Em foco')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Refatorar fluxo de autenticação/ })).toBeNull();
     expect(screen.getByRole('button', { name: /Corrigir timeout de sessão/ })).toBeTruthy();
     expect(screen.getByText('Sem PAT')).toBeTruthy();
   });

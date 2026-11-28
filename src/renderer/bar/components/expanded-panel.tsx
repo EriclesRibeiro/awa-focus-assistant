@@ -9,6 +9,7 @@ import type { DetailsEntry } from '../../shared/stores/bar-store';
 import type { TickStore } from '../../shared/stores/tick-store';
 import { StatusDot } from '../../shared/components/status-dot';
 import { TaskDetails } from './task-details';
+import { PanelTimer } from './timer-text';
 import { TaskList } from './task-list';
 import { WarningBanner } from './warning-banner';
 import styles from '../styles/bar.module.css';
@@ -63,14 +64,18 @@ export function ExpandedPanel({
     ? tasks.find((task) => task.workItemId === focusView.workItemId)
     : undefined;
   const entry = focusView ? details.get(focusView.workItemId) : undefined;
-  const subtitle =
-    tab === 'details'
-      ? focusView
-        ? `#${focusView.workItemId} · ${focusedTask?.state ?? 'Em foco'}`
-        : 'Nenhuma task em foco'
-      : state.scope
-        ? `${state.scope.organization} · ${state.scope.project}`
-        : 'Sem conexão';
+  const headerTitle = focusView
+    ? (focusedTask?.title ?? `#${focusView.workItemId}`)
+    : 'Nenhuma task em foco';
+  const stateLabel = focusView ? (focusView.suspended ? 'Pausado' : 'Em foco') : 'Sem foco';
+  const headerBead =
+    state.warnings.length > 0
+      ? 'danger'
+      : !focusView
+        ? 'idle'
+        : focusView.suspended
+          ? 'paused'
+          : 'focus';
   const connection = state.connection.status;
   const hideFocused =
     connection === 'expired' || connection === 'forbidden' || connection === 'missing-secret';
@@ -78,10 +83,14 @@ export function ExpandedPanel({
   return (
     <section id="awa-expanded-panel" className={styles.panel} aria-label="Painel da barra">
       <header className={styles.panelHeader}>
-        <div>
-          <h1 className={styles.panelTitle}>{tab === 'tasks' ? 'Tasks' : 'Detalhes'}</h1>
-          <p className={styles.panelSubtitle}>{subtitle}</p>
+        <span className={styles.headerBead} data-bead={headerBead} aria-hidden="true" />
+        <div className={styles.headerText}>
+          <span className={styles.stateLabel}>{stateLabel}</span>
+          <h1 className={styles.panelTitle} title={headerTitle}>
+            {headerTitle}
+          </h1>
         </div>
+        <PanelTimer focus={focusView} ticks={ticks} />
         <button
           type="button"
           className={styles.closeButton}
