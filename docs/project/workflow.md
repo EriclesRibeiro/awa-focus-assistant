@@ -46,7 +46,7 @@ O `AGENTS.md` é a porta de entrada e aponta para cá. As regras detalhadas têm
 Uma tarefa só está pronta quando:
 
 1. **Verificação:** `pnpm verify` passa (typecheck + lint + test).
-2. **Testes:** comportamento novo e caminhos de erro têm teste; contract tests quando há porta/contrato.
+2. **Testes:** comportamento novo e caminhos de erro têm teste; contract tests quando há porta/contrato; `pnpm test:perf` local quando a mudança toca timer, store ou logger.
 3. **Build:** `pnpm build` passa; se afetar packaging, `pnpm package` e o smoke manual passam.
 4. **Segurança/privacidade:** nenhum PAT, título, descrição, critério ou header em log/store; renderer sem Node; IPC por papel.
 5. **Contrato:** LLD do componente respeitado; decisão durável nova registrada em ADR; HLD atualizado se a arquitetura mudar.
