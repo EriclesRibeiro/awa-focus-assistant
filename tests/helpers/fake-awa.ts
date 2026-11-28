@@ -3,6 +3,7 @@ import type { AppInfo } from '@shared/contracts/app';
 import type { AwaApi } from '@shared/contracts/awa-api';
 import type { BarBootstrap, BarState } from '@shared/contracts/bar';
 import type { IpcResult } from '@shared/contracts/ipc';
+import type { BarMode } from '@shared/domain/window';
 import type {
   SettingsConnectInput,
   SettingsRenewPatInput,
@@ -173,7 +174,7 @@ export interface FakeAwa {
   >;
   refresh: Mock<(reason: 'open' | 'expand' | 'manual') => Promise<IpcResult<RefreshResult>>>;
   getDetails: Mock<(workItemId: number) => Promise<IpcResult<DetailsResult>>>;
-  setExpanded: Mock<(expanded: boolean) => Promise<IpcResult<{ expanded: boolean }>>>;
+  setMode: Mock<(mode: BarMode) => Promise<IpcResult<{ mode: BarMode }>>>;
   retryTransition: Mock<() => Promise<IpcResult<{ attempted: boolean }>>>;
   openWorkItem: Mock<(workItemId: number) => Promise<IpcResult<{ opened: boolean }>>>;
   settingsGetState: Mock<() => Promise<IpcResult<SettingsState>>>;
@@ -264,9 +265,9 @@ export function createFakeAwa(
   const getDetails = vi
     .fn<(workItemId: number) => Promise<IpcResult<DetailsResult>>>()
     .mockResolvedValue({ ok: true, value: createDetails() });
-  const setExpanded = vi
-    .fn<(expanded: boolean) => Promise<IpcResult<{ expanded: boolean }>>>()
-    .mockImplementation((expanded) => Promise.resolve({ ok: true, value: { expanded } }));
+  const setMode = vi
+    .fn<(mode: BarMode) => Promise<IpcResult<{ mode: BarMode }>>>()
+    .mockImplementation((mode) => Promise.resolve({ ok: true, value: { mode } }));
   const retryTransition = vi
     .fn<() => Promise<IpcResult<{ attempted: boolean }>>>()
     .mockResolvedValue({ ok: true, value: { attempted: true } });
@@ -356,7 +357,7 @@ export function createFakeAwa(
       getTotals,
       refresh,
       getDetails,
-      setExpanded,
+      setMode,
       retryTransition,
       openWorkItem,
       openSettings,
@@ -389,7 +390,7 @@ export function createFakeAwa(
     getTotals,
     refresh,
     getDetails,
-    setExpanded,
+    setMode,
     retryTransition,
     openWorkItem,
     settingsGetState,

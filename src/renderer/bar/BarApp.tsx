@@ -82,7 +82,7 @@ export function BarApp({ store }: { store?: BarStore }) {
 
   const collapse = useCallback(() => {
     restoreBarFocus.current = true;
-    void bar.setExpanded(false);
+    void bar.setMode('signal');
   }, [bar]);
 
   useEffect(() => {
@@ -107,7 +107,7 @@ export function BarApp({ store }: { store?: BarStore }) {
   }, [expanded, collapse]);
 
   const toggleExpanded = useCallback(() => {
-    void bar.setExpanded(!expanded);
+    void bar.setMode(expanded ? 'signal' : 'panel');
   }, [bar, expanded]);
 
   const openSettings = useCallback(() => {
@@ -164,7 +164,7 @@ export function BarApp({ store }: { store?: BarStore }) {
       const result = await bar.openWorkItem(workItemId);
       if (result.ok) {
         restoreBarFocus.current = true;
-        await bar.setExpanded(false);
+        await bar.setMode('signal');
       }
       return result;
     },

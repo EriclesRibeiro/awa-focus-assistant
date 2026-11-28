@@ -5,6 +5,9 @@ export interface WindowBounds {
   height: number;
 }
 
+/** Estado geométrico da janela da barra. "Oculta" é visibilidade, não geometria. */
+export type BarMode = 'signal' | 'panel';
+
 export interface DisplayInfo {
   id: string;
   workArea: WindowBounds;

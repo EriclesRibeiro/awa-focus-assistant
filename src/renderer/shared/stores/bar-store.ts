@@ -2,6 +2,7 @@ import type { AwaApi } from '@shared/contracts/awa-api';
 import type { BarBootstrap, BarState } from '@shared/contracts/bar';
 import type { IpcError, IpcResult } from '@shared/contracts/ipc';
 import type { DetailsResult } from '@shared/domain/ado';
+import type { BarMode } from '@shared/domain/window';
 import type {
   FocusSnapshot,
   FocusTick,
@@ -197,9 +198,9 @@ export class BarStore {
     }
   }
 
-  async setExpanded(expanded: boolean): Promise<IpcResult<unknown>> {
+  async setMode(mode: BarMode): Promise<IpcResult<unknown>> {
     try {
-      return await this.api.setExpanded(expanded);
+      return await this.api.setMode(mode);
     } catch {
       return { ok: false, error: internalError() };
     }
