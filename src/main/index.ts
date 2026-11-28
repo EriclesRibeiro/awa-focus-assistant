@@ -141,6 +141,7 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     },
   });
   windowManager = windowBundle.manager;
+  windowManager.setSessionActive(engine.snapshot().focus !== null);
 
   const focusSubscriptions: Disposable[] = [
     engine.on('sessionStarted', (event) => {
@@ -148,6 +149,7 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
     }),
     engine.on('snapshot', (snapshot) => {
       ipcBridge.publishSnapshot(snapshot);
+      windowManager?.setSessionActive(snapshot.focus !== null);
     }),
     engine.on('tick', (tick) => {
       ipcBridge.publishTick(tick);

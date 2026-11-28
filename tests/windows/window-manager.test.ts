@@ -83,13 +83,13 @@ function createHarness(
   };
 }
 
-describe('WindowManager', () => {
-  function markReady(harness: Harness): void {
-    for (const bar of harness.factory.bars) {
-      bar.emit('ready-to-show');
-    }
+function markReady(harness: Harness): void {
+  for (const bar of harness.factory.bars) {
+    bar.emit('ready-to-show');
   }
+}
 
+describe('WindowManager', () => {
   it('creates one visible bar per display, the tray and the default shortcut', async () => {
     const harness = createHarness();
 
@@ -615,5 +615,56 @@ describe('WindowManager', () => {
     expect(() => harness.manager.setExpanded('1', true)).toThrow(
       expect.objectContaining({ code: 'WINDOW_DISPLAY_UNAVAILABLE' }),
     );
+  });
+});
+
+describe('window manager - session visibility', () => {
+  it('hides the bars when the session ends and nothing is expanded', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+    expect(harness.factory.bars[0]?.visible).toBe(true);
+
+    harness.manager.setSessionActive(false);
+
+    expect(harness.factory.bars[0]?.visible).toBe(false);
+  });
+
+  it('keeps the panel visible when the session ends with it open', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+    harness.manager.setExpanded('1', true);
+
+    harness.manager.setSessionActive(false);
+
+    expect(harness.factory.bars[0]?.visible).toBe(true);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(584);
+  });
+
+  it('opens the panel from the shortcut without a session', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+    harness.manager.setSessionActive(false);
+    expect(harness.factory.bars[0]?.visible).toBe(false);
+
+    harness.manager.toggleBars();
+    expect(harness.factory.bars[0]?.visible).toBe(true);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(584);
+
+    harness.manager.toggleBars();
+    expect(harness.factory.bars[0]?.visible).toBe(false);
+  });
+
+  it('shows the signal again when a session starts', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+    harness.manager.setSessionActive(false);
+    harness.manager.setSessionActive(true);
+
+    expect(harness.factory.bars[0]?.visible).toBe(true);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
   });
 });
