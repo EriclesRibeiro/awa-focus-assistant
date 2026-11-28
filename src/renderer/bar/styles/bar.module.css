@@ -792,7 +792,7 @@
   border: 1px solid #232c37;
   border-top: 0;
   border-radius: 0 0 10px 10px;
-  box-shadow: 0 8px 22px #000000a6;
+  /* Sem sombra: a janela tem exatamente 64x28 e recortaria qualquer coisa fora do retângulo. */
 }
 
 .bead {
