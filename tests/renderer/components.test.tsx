@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FocusSnapshot } from '@shared/domain/focus';
 import { useCommand } from '@renderer/shared/hooks/use-command';
 import { createFocusSnapshot } from '../helpers/fake-awa';
-import { TimerText, LiveTotal } from '@renderer/bar/components/timer-text';
+import { LiveTotal } from '@renderer/bar/components/timer-text';
 import { orderTasks } from '@renderer/bar/BarApp';
 import { FAKE_TASKS } from '../helpers/fake-awa';
 import { TickStore } from '@renderer/shared/stores/tick-store';
@@ -129,7 +129,7 @@ describe('useCommand', () => {
 });
 
 describe('timer isolation', () => {
-  it('re-renders TimerText and LiveTotal without re-rendering the list', () => {
+  it('re-renders LiveTotal without re-rendering the list', () => {
     const ticks = new TickStore();
     const focus: FocusSnapshot = createFocusSnapshot();
     const listRender = vi.fn();
@@ -142,7 +142,6 @@ describe('timer isolation', () => {
     function App() {
       return (
         <div>
-          <TimerText focus={focus.focus} ticks={ticks} />
           <LiveTotal
             sessionId={focus.focus?.sessionId ?? null}
             totalMs={focus.focus?.totalMs ?? 0}
@@ -169,7 +168,7 @@ describe('timer isolation', () => {
       );
     });
 
-    expect(screen.getByLabelText('Tempo acumulado 32:10')).toBeTruthy();
+    expect(screen.getByText('32:10')).toBeTruthy();
     expect(listRender).toHaveBeenCalledTimes(1);
   });
 });

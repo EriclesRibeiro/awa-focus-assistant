@@ -51,11 +51,11 @@ afterEach(() => {
 });
 
 describe('accessibility audit', () => {
-  it('has no WCAG A/AA violations in the compact bar', async () => {
+  it('has no WCAG A/AA violations in the signal', async () => {
     const fake = createFakeAwa();
     window.awa = fake.api;
     const { container } = render(<BarApp store={new BarStore(fake.api.bar)} />);
-    await screen.findByText('Refatorar fluxo de autenticação');
+    await screen.findByRole('button', { name: /AWA — em foco/ });
 
     expect(await audit(container)).toEqual([]);
   });
