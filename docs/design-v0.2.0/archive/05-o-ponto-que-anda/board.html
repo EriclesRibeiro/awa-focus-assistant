@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — o ponto que anda</title>
+<style>
+  :root {
+    --bg-0: #06070a;
+    --bg-1: #0b0e13;
+    --pill-1: #12161d;
+    --pill-2: #0a0d12;
+    --ice: #7cc7ff;
+    --teal: #4fd1c5;
+    --violet: #a78bfa;
+    --amber: #f2c36b;
+    --amber-hot: #ffd79a;
+    --text: #f4f7fa;
+    --text-2: #a7b2be;
+    --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0 52px; background: var(--bg-0); color: var(--text);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  .board { width: 940px; margin: 0 auto; padding: 46px 0 10px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--amber); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; font-size: 34px; font-weight: 600; letter-spacing: -0.6px; }
+  .lede { margin: 0 0 26px; max-width: 640px; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 44px; padding: 0; list-style: none; }
+  .chips li { padding: 5px 11px; border: 1px solid #1e2630; border-radius: 999px; color: var(--text-2); font-size: 11px; }
+
+  /* ---------- palco ---------- */
+  .stage {
+    position: relative; display: flex; align-items: flex-start; justify-content: center;
+    height: 78px; margin-bottom: 10px; overflow: hidden;
+    border: 1px solid #161d25; border-top-color: #232c37; border-radius: 0 0 14px 14px;
+    background:
+      radial-gradient(700px 240px at 30% -20%, #16222e 0%, #0c1117 48%, #070a0e 100%),
+      linear-gradient(160deg, #0e131a, #070a0e 72%);
+  }
+  .stage::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #35414f, transparent); }
+
+  .note { display: flex; gap: 14px; margin: 0 0 46px; padding-left: 2px; }
+  .note .n { flex: none; width: 62px; color: var(--amber); font-family: var(--mono); font-size: 10px; letter-spacing: .4px; padding-top: 2px; }
+  .note p { margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.55; }
+  .note b { color: var(--text); font-weight: 600; }
+
+  /* ---------- pílula ---------- */
+  .pill {
+    position: relative; display: flex; align-items: center; gap: 9px;
+    height: 40px; padding: 0 14px; white-space: nowrap;
+    background: linear-gradient(180deg, var(--pill-1), var(--pill-2));
+    border-radius: 0 0 20px 20px;
+    box-shadow: inset 0 1px 0 #ffffff12, 0 12px 30px #000000a6;
+  }
+  .pill::after {
+    content: ''; position: absolute; left: 12px; right: 12px; bottom: 5px; height: 1px;
+    background: linear-gradient(90deg, transparent, #7cc7ff3d 18%, #a78bfa3d 52%, #4fd1c52e 82%, transparent);
+  }
+  .aura {
+    position: absolute; left: 50%; top: 6px; width: 220px; height: 34px; transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, #7cc7ff59, #4fd1c51f 55%, transparent 72%);
+    filter: blur(16px); pointer-events: none;
+  }
+
+  .bead {
+    position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--amber-hot), var(--amber) 62%, #c98f2e);
+    box-shadow: 0 0 0 3px #f2c36b2e, 0 0 12px 2px #f2c36b73;
+  }
+  .bead.dim { background: radial-gradient(circle at 35% 30%, #b9ae97, #8d8471 65%, #625c4f); box-shadow: 0 0 0 3px #ffffff0f; }
+  .bead.breath { animation: breath 4.6s ease-in-out infinite; }
+  @keyframes breath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  .trail { display: flex; flex: none; gap: 3px; align-items: center; }
+  .trail i { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--amber); }
+  .trail i:nth-child(1) { opacity: .18; } .trail i:nth-child(2) { opacity: .34; } .trail i:nth-child(3) { opacity: .55; }
+
+  .label { color: var(--text-2); font-size: 11.5px; font-weight: 500; }
+  .id { color: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+  .timer { margin-left: auto; font-family: var(--mono); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+  .timer.dim { color: #8b8271; }
+
+  /* dorme */
+  .pill.dorme { width: 84px; height: 26px; padding: 0 0 0 9px; border-radius: 0 0 13px 13px; background: linear-gradient(180deg, #151a22, #0d1116); border: 1px solid #232c37; border-top: 0; }
+  .pill.dorme::after { display: none; }
+
+  /* acorda: assimétrica */
+  .pill.acorda { width: 232px; }
+  .pill.acorda .aura { width: 150px; opacity: .55; }
+
+  /* foco */
+  .pill.foco { width: 300px; }
+  .pill.foco .aura { width: 300px; opacity: 1; }
+
+  /* pausa */
+  .pill.pausa { width: 300px; }
+  .pill.pausa::after { background: linear-gradient(90deg, transparent, #f2c36b2e 40%, transparent); }
+  .pill.pausa .aura { background: radial-gradient(ellipse at center, #f2c36b33, transparent 70%); opacity: .45; }
+
+  /* concluído */
+  .pill.done { width: 300px; }
+  .pill.done::after { background: linear-gradient(90deg, transparent, #a78bfa5c 30%, #4fd1c55c 70%, transparent); }
+  .pill.done .aura { background: radial-gradient(ellipse at center, #a78bfa4d, #4fd1c51f 60%, transparent 74%); opacity: .9; }
+  .burst { position: absolute; left: 15px; top: 50%; width: 0; height: 0; }
+  .burst i { position: absolute; border-radius: 50%; background: var(--amber); }
+
+  /* ---------- gestos ---------- */
+  .gestures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 0 0 46px; }
+  .gesture { padding: 18px; border: 1px solid #161d25; border-radius: 12px; background: #0a0d12; }
+  .gesture svg { display: block; margin-bottom: 14px; }
+  .gesture h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; }
+  .gesture p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+  /* ---------- tabela ---------- */
+  h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; }
+  .spec { width: 100%; border-collapse: collapse; margin: 0 0 44px; table-layout: fixed; }
+  .spec th:nth-child(1) { width: 218px; }
+  .spec th:nth-child(2) { width: 110px; }
+  .spec th:nth-child(3) { width: 150px; }
+  .spec th {
+    padding: 0 12px 10px 0; border-bottom: 1px solid #1a232d;
+    color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px; text-align: left; text-transform: uppercase;
+  }
+  .spec td { padding: 11px 12px 11px 0; border-bottom: 1px solid #131a21; color: var(--text-2); font-size: 12px; }
+  .spec td:first-child { color: var(--text); font-weight: 600; }
+  .spec .mono { font-family: var(--mono); font-size: 11px; color: var(--ice); }
+
+  .foot { margin: 0 0 6px; color: var(--muted); font-size: 11px; line-height: 1.65; max-width: 780px; }
+  .foot b { color: var(--text-2); font-weight: 600; }
+  .warn { margin-top: 18px; padding: 14px 16px; border: 1px solid #3a2c16; border-radius: 10px; background: #14100a; }
+  .warn p { margin: 0; color: #d9b98a; font-size: 11.5px; line-height: 1.55; }
+  .warn b { color: var(--amber); }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · experimento de linguagem</p>
+  <h1>O ponto que anda</h1>
+  <p class="lede">
+    A marca do AWA já é um ponto âmbar sobre trilhas em cascata. Em vez de importar a linguagem de
+    um app de notch, trato esse ponto como um bicho de estimação: ele acorda no clique, respira
+    enquanto você trabalha, congela quando você pausa e se despede quando a task termina. Nada disso é
+    dado inventado — é presença.
+  </p>
+  <ul class="chips">
+    <li>clique para abrir</li>
+    <li>o ponto responde ao clique</li>
+    <li>puxar para espiar</li>
+    <li>segurar para pausar</li>
+    <li>cascata ao trocar de task</li>
+    <li>estalo ao concluir</li>
+  </ul>
+
+  <div class="stage">
+    <div class="pill dorme" style="margin-top:4px">
+      <span class="bead dim"></span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">01</span>
+    <p><b>Dorme.</b> Nada em foco. Uma tira de 84×26 com o ponto apagado. Não mostra texto, não mostra
+    número, não pede nada. É o estado em que a barra praticamente desaparece — e é a maior parte do dia.</p>
+  </div>
+
+  <div class="stage">
+    <div class="pill acorda" style="margin-top:4px">
+      <span class="aura"></span>
+      <span class="bead"></span>
+      <span class="label">#1234</span>
+      <span class="timer">24:56</span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">02</span>
+    <p><b>Repouso.</b> O estado em que ela passa a maior parte do tempo: 232×40, com o ponto vivo e o
+    contador. O primeiro clique alarga para 300 e revela o título; o segundo abre o painel. Nenhum
+    caminho depende de o ponteiro estar em cima.</p>
+  </div>
+
+  <div class="stage">
+    <div class="pill foco" style="margin-top:4px">
+      <span class="aura"></span>
+      <span class="bead breath"></span>
+      <span class="label">#1234</span>
+      <span class="id">In Progress</span>
+      <span class="timer">24:56</span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">03</span>
+    <p><b>Em foco.</b> Depois do clique no contador, a pílula alarga e o ponto passa a respirar — 4,6 s
+    por ciclo, escala de 1,00 a 1,18. É a única animação contínua do produto, e ela é lenta o bastante
+    para não puxar o olho. A trilha na base ganha um fio iridescente, que é a única cor fria da superfície.</p>
+  </div>
+
+  <div class="stage">
+    <div class="pill pausa" style="margin-top:4px">
+      <span class="aura"></span>
+      <span class="bead dim"></span>
+      <span class="label">#1234</span>
+      <span class="id">pausado</span>
+      <span class="timer dim">24:56</span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">04</span>
+    <p><b>Pausa.</b> O ponto para de respirar e perde a saturação. Não há ícone de pause: a ausência do
+    movimento é o sinal. Segurar a pílula por 900 ms pausa; soltar retoma. O gesto substitui o botão e
+    devolve o espaço que hoje é do ícone.</p>
+  </div>
+
+  <div class="stage">
+    <div class="pill done" style="margin-top:4px">
+      <span class="aura"></span>
+      <span class="bead"></span>
+      <span class="label">#1234</span>
+      <span class="id">concluída</span>
+      <span class="timer">01:12</span>
+      <span class="burst">
+        <i style="width:3px;height:3px;left:-14px;top:-12px;opacity:.9"></i>
+        <i style="width:2px;height:2px;left:10px;top:-16px;opacity:.7"></i>
+        <i style="width:2px;height:2px;left:20px;top:-6px;opacity:.5"></i>
+        <i style="width:3px;height:3px;left:-8px;top:12px;opacity:.6"></i>
+        <i style="width:2px;height:2px;left:14px;top:14px;opacity:.4"></i>
+        <i style="width:2px;height:2px;left:26px;top:4px;opacity:.28"></i>
+      </span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">05</span>
+    <p><b>Conclui.</b> O ponto se parte em seis e as partículas derivam <i>para longe do cursor</i> —
+    quem olha vê o conteúdo se afastar em vez de saltar na cara. A trilha vira violeta → turquesa por
+    600 ms e volta. É o único momento em que o produto pode se dar ao luxo de comemorar.</p>
+  </div>
+
+  <h2>Três gestos que não existem hoje</h2>
+  <div class="gestures">
+    <div class="gesture">
+      <svg width="100%" height="64" viewBox="0 0 180 64" fill="none">
+        <path d="M90 4v18" stroke="#7cc7ff" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M84 16l6 8 6-8" fill="#7cc7ff"/>
+        <rect x="58" y="26" width="64" height="30" rx="0" fill="#1a2129" stroke="#2b3846"/>
+        <path d="M58 56h64" stroke="#7cc7ff" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="90" cy="56" r="3" fill="#f2c36b"/>
+        <text x="132" y="44" fill="#6e7b88" font-family="monospace" font-size="9">24 px</text>
+        <path d="M124 40h6M130 40v14" stroke="#3b4856" stroke-width="1"/>
+      </svg>
+      <h3>Puxar para espiar</h3>
+      <p>Arraste a borda inferior 24 px e a pílula abre uma fresta com o título completo. Solte e fecha com mola. É a gaveta do notch com curso curto.</p>
+    </div>
+    <div class="gesture">
+      <svg width="100%" height="64" viewBox="0 0 180 64" fill="none">
+        <rect x="40" y="18" width="100" height="28" rx="0" fill="#1a2129" stroke="#2b3846"/>
+        <circle cx="58" cy="32" r="4" fill="#f2c36b"/>
+        <path d="M78 32h34" stroke="#2b3846" stroke-width="1" stroke-dasharray="2 3"/>
+        <rect x="118" y="24" width="14" height="16" rx="3" fill="#26313c" stroke="#3b4856"/>
+        <path d="M122 30l3 3 3-3" stroke="#a7b2be" stroke-width="1.2"/>
+        <circle cx="125" cy="32" r="14" stroke="#7cc7ff" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="40" y="12" fill="#6e7b88" font-family="monospace" font-size="9">um clique · ou no chevron</text>
+      </svg>
+      <h3>Clique</h3>
+      <p>Abre o painel. O chevron é o alvo explícito para quem não descobre que a pílula inteira responde. Nenhum estado depende de hover.</p>
+    </div>
+    <div class="gesture">
+      <svg width="100%" height="64" viewBox="0 0 180 64" fill="none">
+        <rect x="46" y="16" width="88" height="26" rx="0" fill="#1a2129" stroke="#2b3846"/>
+        <circle cx="62" cy="29" r="4" fill="#f2c36b"/>
+        <rect x="46" y="42" width="88" height="4" rx="2" fill="#1a2129" stroke="#2b3846"/>
+        <rect x="46" y="42" width="58" height="4" rx="2" fill="#f2c36b" opacity=".7"/>
+        <text x="46" y="58" fill="#6e7b88" font-family="monospace" font-size="9">900 ms</text>
+      </svg>
+      <h3>Segurar</h3>
+      <p>Pressão contínua de 900 ms pausa a sessão; o traço de progresso do gesto é o único feedback. Sem botão, sem ícone, sem tooltip.</p>
+    </div>
+  </div>
+
+  <h2>Movimento</h2>
+  <table class="spec">
+    <thead>
+      <tr><th>Transição</th><th>Duração</th><th>Curva</th><th>Por quê</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>dorme → repouso</td><td class="mono">180 ms</td><td class="mono">spring(1, 90, 12)</td><td>Resposta ao clique, não antecipação.</td></tr>
+      <tr><td>repouso → foco</td><td class="mono">140 ms</td><td class="mono">spring(1, 100, 14)</td><td>Rápido: é passagem, não decisão.</td></tr>
+      <tr><td>trocar de task</td><td class="mono">420 ms</td><td class="mono">cubic(0.16, 1, 0.3, 1)</td><td>A trilha antiga desce para a pilha, a nova sobe.</td></tr>
+      <tr><td>respiração</td><td class="mono">4,6 s loop</td><td class="mono">ease-in-out</td><td>Fora do ritmo de leitura, não compete.</td></tr>
+      <tr><td>concluir</td><td class="mono">600 ms</td><td class="mono">ease-out</td><td>Única licença poética do produto.</td></tr>
+      <tr><td>segurar</td><td class="mono">900 ms</td><td class="mono">linear</td><td>Linear porque é contagem, não física.</td></tr>
+      <tr><td>piscada ociosa</td><td class="mono">1,2 s a cada 45 s</td><td class="mono">ease-in-out</td><td>"Ainda estou aqui", sem gastar atenção.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="foot">
+    <b>Paleta:</b> o ponto continua âmbar e continua sendo o único acento quente — é regra do README da
+    marca. O que se expande é o ambiente: azulejo-gelo, turquesa e violeta entram como <i>luz</i> (aurora
+    desfocada, trilha iridescente, partículas), nunca como cor de texto ou de botão. Assim o produto fica
+    muito mais colorido sem ganhar um segundo acento.
+  </p>
+  <p class="foot">
+    <b>Por que é viável:</b> o CouCou resolve o mesmo problema de janela — uma área sempre-no-topo que não
+    pode engolir cliques — alternando <i>mouse-event transparency</i> a cada frame. É a técnica que o AWA
+    precisaria para as partes transparentes da pílula, e ela está em produção num app Swift/Tauri.
+    Depois da revisão de interação, o AWA não depende disso: sem proximidade nem cursor, a pílula é
+    clicada, não seguida.
+  </p>
+
+  <div class="warn">
+    <p><b>Custo real:</b> respiração e piscada são CSS e custam quase nada — mas são a única animação
+    contínua, então precisam de teto de fps e pausa com a janela oculta. Sem proximidade nem cursor, não
+    há <i>mousemove</i> contínuo nem redimensionamento por movimento. Puxar e segurar exigem estado de
+    gesto no main e novos comandos de IPC, e continuam sendo a parte mais cara do conceito.</p>
+  </div>
+
+</div>
+</body>
+</html>

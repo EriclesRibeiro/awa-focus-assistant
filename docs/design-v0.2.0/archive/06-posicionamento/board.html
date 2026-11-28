@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — onde a barra cai</title>
+<style>
+  :root {
+    --bg-0: #06070a; --bg-1: #0a0d12;
+    --chrome: #1a222c; --content: #0b0f14;
+    --ice: #7cc7ff; --amber: #f2c36b; --danger: #ff8e8e; --success: #6fd3a2; --teal: #4fd1c5;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0 52px; background: var(--bg-0); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { width: 940px; margin: 0 auto; padding: 46px 0 10px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--danger); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { margin: 0 0 40px; max-width: 700px; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+  h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+  .sub { margin: 0 0 20px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+
+  /* mapa de colisão */
+  .map { margin-bottom: 46px; border: 1px solid #161d25; border-radius: 12px; overflow: hidden; }
+  .row { position: relative; display: flex; height: 92px; border-bottom: 1px solid #111820; }
+  .row:last-child { border-bottom: 0; }
+  .app { flex: none; width: 150px; padding: 12px 14px; background: #080b0f; border-right: 1px solid #111820; }
+  .app b { display: block; font-size: 11.5px; font-weight: 600; }
+  .app span { display: block; margin-top: 3px; color: var(--muted); font-family: var(--mono); font-size: 9.5px; }
+  .screen { position: relative; flex: 1; }
+  .chrome { position: absolute; top: 0; left: 0; right: 0; background: var(--chrome); }
+  .content { position: absolute; left: 0; right: 0; bottom: 0; background: var(--content); }
+  .band {
+    position: absolute; top: 4px; left: 0; right: 0; height: 56px;
+    background: #ff8e8e1f; border-top: 1px dashed #ff8e8e73; border-bottom: 1px dashed #ff8e8e73;
+  }
+  .band span {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    color: #ffb4b4; font-family: var(--mono); font-size: 9px; letter-spacing: .3px;
+  }
+  .scale { display: flex; gap: 14px; align-items: center; margin: -8px 0 16px; color: var(--muted); font-family: var(--mono); font-size: 9.5px; }
+  .scale i { display: block; width: 14px; height: 0; border-top: 1px dashed #ff8e8e73; }
+
+  /* área */
+  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-bottom: 46px; }
+  .area { padding: 18px; border: 1px solid #161d25; border-radius: 12px; background: #080b0f; }
+  .area h3 { margin: 0 0 4px; font-size: 12px; font-weight: 600; }
+  .area p { margin: 0 0 16px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .rect { position: relative; border: 1px solid #33414f; background: #0d1319; }
+  .rect.big { width: 100%; height: 118px; }
+  .rect.small { width: 18.3%; height: 55px; }
+  .rect span { position: absolute; left: 8px; top: 8px; color: var(--muted); font-family: var(--mono); font-size: 9px; }
+  .hit { position: absolute; inset: 0; background: #ff8e8e1a; border: 1px solid #ff8e8e66; }
+  .num { margin-top: 12px; font-family: var(--mono); font-size: 11px; }
+  .num b { font-size: 15px; }
+  .num.bad b { color: var(--danger); }
+  .num.good b { color: var(--success); }
+
+  /* tabela */
+  .spec { width: 100%; border-collapse: collapse; margin: 0 0 46px; table-layout: fixed; }
+  .spec th:nth-child(1) { width: 210px; }
+  .spec th:nth-child(2) { width: 96px; }
+  .spec th:nth-child(3) { width: 120px; }
+  .spec th {
+    padding: 0 12px 10px 0; border-bottom: 1px solid #1a232d;
+    color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px; text-align: left; text-transform: uppercase;
+  }
+  .spec td { padding: 11px 12px 11px 0; border-bottom: 1px solid #131a21; color: var(--text-2); font-size: 11.5px; vertical-align: top; }
+  .spec td:first-child { color: var(--text); font-weight: 600; }
+  .spec .mono { font-family: var(--mono); font-size: 10.5px; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 600; }
+  .t-now { background: #6fd3a21f; color: var(--success); }
+  .t-mid { background: #f2c36b1f; color: var(--amber); }
+  .t-late { background: #ff8e8e1f; color: var(--danger); }
+
+  /* appbar */
+  .ab { display: flex; gap: 26px; align-items: flex-start; margin-bottom: 44px; }
+  .ab svg { flex: none; }
+  .ab div p { margin: 0; color: var(--text-2); font-size: 11.5px; line-height: 1.6; }
+  .ab b { color: var(--text); }
+
+  .foot { margin: 0 0 4px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+  .foot b { color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · posicionamento</p>
+  <h1>Onde a barra cai</h1>
+  <p class="lede">
+    A barra vive na faixa de 4 a 60 px do topo, centralizada em 460 px. Essa faixa é exatamente onde
+    navegador, IDE, editor de design e mensageiro colocam o chrome clicável. E a área que captura
+    clique é a janela inteira, não a pílula que se vê.
+  </p>
+
+  <div class="scale"><i></i> faixa ocupada pela AWA · 4 → 60 px</div>
+
+  <div class="map">
+    <div class="row">
+      <div class="app"><b>Chrome / Edge</b><span>abas · 40 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:40px"></div>
+        <div class="content" style="top:40px"></div>
+        <div class="band"><span>cobre 20 px de conteúdo</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>VS Code</b><span>título + abas · 70 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:70px"></div>
+        <div class="content" style="top:70px"></div>
+        <div class="band"><span>cobre as duas faixas</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>Figma</b><span>toolbar · 48 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:48px"></div>
+        <div class="content" style="top:48px"></div>
+        <div class="band"><span>cobre 12 px de canvas</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>Slack</b><span>busca + topo · 44 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:44px"></div>
+        <div class="content" style="top:44px"></div>
+        <div class="band"><span>cobre 16 px do conteúdo</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>Office</b><span>ribbon · 96 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:96px"></div>
+        <div class="band"><span>cobre só a ribbon</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>Explorer</b><span>endereço · 40 px</span></div>
+      <div class="screen">
+        <div class="chrome" style="height:40px"></div>
+        <div class="content" style="top:40px"></div>
+        <div class="band"><span>cobre 20 px de lista</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="app"><b>Player em tela cheia</b><span>nada · 0 px</span></div>
+      <div class="screen">
+        <div class="content" style="top:0"></div>
+        <div class="band"><span>cobre o vídeo, e está acima dele</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>A área que engole clique</h2>
+  <p class="sub">Janela transparente não é janela vazada: o retângulo inteiro recebe o mouse. Não existe <code>setIgnoreMouseEvents</code> no projeto.</p>
+  <div class="areas">
+    <div class="area">
+      <h3>Hoje</h3>
+      <p>Janela inteira captura clique, inclusive onde o pixel é transparente.</p>
+      <div class="rect big"><div class="hit"></div><span>460 × 56</span></div>
+      <div class="num bad"><b>25.760 px²</b> bloqueados no topo central</div>
+    </div>
+    <div class="area">
+      <h3>Com pílula de repouso + hit-test</h3>
+      <p>Só a forma visível recebe clique; o resto passa para o app de baixo.</p>
+      <div class="rect big">
+        <div class="rect small"><div class="hit"></div><span>84 × 26</span></div>
+      </div>
+      <div class="num good"><b>2.184 px²</b> · 92% menos área bloqueada</div>
+    </div>
+  </div>
+
+  <h2>Escada de correção</h2>
+  <p class="sub">Da mudança mais barata à única que elimina a sobreposição por completo.</p>
+  <table class="spec">
+    <thead>
+      <tr><th>Ação</th><th>Custo</th><th>Efeito</th><th>Quando</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Pílula de repouso 84×26</td>
+        <td class="mono">CSS + config</td>
+        <td>Reduz a área bloqueada em 92%</td>
+        <td><span class="tag t-now">agora</span></td>
+      </tr>
+      <tr>
+        <td>Hit-test por forma visível</td>
+        <td class="mono">1 chamada IPC</td>
+        <td>Pixels transparentes deixam de capturar</td>
+        <td><span class="tag t-now">agora</span></td>
+      </tr>
+      <tr>
+        <td>Clique para abrir, Esc/clique-fora para fechar</td>
+        <td class="mono">renderer</td>
+        <td>Sobreposição passa a ser consentida</td>
+        <td><span class="tag t-now">agora</span></td>
+      </tr>
+      <tr>
+        <td>Reagir a tela cheia</td>
+        <td class="mono">nativo</td>
+        <td>Some sobre vídeo, jogo e apresentação</td>
+        <td><span class="tag t-mid">depois</span></td>
+      </tr>
+      <tr>
+        <td>Escolher monitor</td>
+        <td class="mono">config</td>
+        <td>Tira do monitor onde se trabalha</td>
+        <td><span class="tag t-mid">depois</span></td>
+      </tr>
+      <tr>
+        <td>Reservar a faixa (AppBar)</td>
+        <td class="mono">módulo nativo</td>
+        <td>Zero sobreposição: a área útil encolhe</td>
+        <td><span class="tag t-late">talvez</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>A opção definitiva</h2>
+  <p class="sub">Registrar a barra como AppBar faz o Windows tratá-la como a própria barra de tarefas: as janelas não maximizam por baixo.</p>
+  <div class="ab">
+    <svg width="300" height="150" viewBox="0 0 300 150" fill="none">
+      <rect x="0" y="0" width="300" height="150" fill="#0b0f14" stroke="#222d39"/>
+      <rect x="0" y="0" width="300" height="26" fill="#141b23" stroke="#2b3846"/>
+      <rect x="130" y="4" width="40" height="18" rx="0" fill="#1b2430" stroke="#33414f"/>
+      <circle cx="140" cy="13" r="2" fill="#f2c36b"/>
+      <rect x="0" y="26" width="300" height="124" fill="#0d1319"/>
+      <text x="10" y="42" fill="#6e7b88" font-family="monospace" font-size="8">janela maximizada começa aqui · y=26</text>
+      <path d="M292 0v26" stroke="#4fd1c5" stroke-width="1"/>
+      <path d="M288 4l4-4 4 4M288 22l4 4 4-4" stroke="#4fd1c5" stroke-width="1" fill="none"/>
+      <text x="196" y="16" fill="#4fd1c5" font-family="monospace" font-size="8">workArea −26</text>
+    </svg>
+    <div>
+      <p>
+        <b>SHAppBarMessage</b> registra a janela e reserva 26–56 px no topo; o <code>workArea</code> de
+        <code>display-layout.ts</code> encolhe e nenhuma janela maximiza sob a barra. É como o Windows
+        trata a barra de tarefas.
+      </p>
+      <p style="margin-top:10px">
+        <b>O preço:</b> módulo nativo, quebra o "zero dependência nativa" do projeto, e mexe no layout
+        da área de trabalho do usuário — o que alguns odeiam. Também torna <code>alwaysOnTop</code>
+        desnecessário: AppBar já fica acima. Não faria antes de dogfood da versão leve.
+      </p>
+    </div>
+  </div>
+
+  <p class="foot">
+    <b>Ordem sugerida:</b> as três primeiras linhas da escada são uma tarde de trabalho, resolvem 92% do
+    problema e não têm risco arquitetural. Tela cheia e escolha de monitor atacam o resto do incômodo
+    real. O AppBar só se o dogfood mostrar que ainda incomoda.
+  </p>
+
+</div>
+</body>
+</html>

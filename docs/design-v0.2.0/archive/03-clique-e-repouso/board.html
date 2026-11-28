@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — clique, não hover</title>
+<style>
+  :root {
+    --raised: #141b23; --surface: #0f141a; --border: #222d39;
+    --ice: #7cc7ff; --amber: #f2c36b; --success: #6fd3a2; --danger: #ff8e8e; --teal: #4fd1c5;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0 52px; background: #06070a; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { width: 940px; margin: 0 auto; padding: 46px 0 10px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--ice); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; font-size: 32px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { margin: 0 0 30px; max-width: 680px; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 40px; padding: 0; list-style: none; }
+  .chips li { padding: 5px 11px; border: 1px solid #1e2630; border-radius: 999px; color: var(--text-2); font-size: 11px; }
+  .chips li.kill { border-color: #4a2a2e; color: #ffb4b4; text-decoration: line-through; }
+
+  .stage {
+    position: relative; display: flex; align-items: flex-start; justify-content: center;
+    height: 74px; margin-bottom: 10px; overflow: hidden;
+    border: 1px solid #161d25; border-top-color: #232c37; border-radius: 0 0 14px 14px;
+    background: radial-gradient(700px 240px at 30% -20%, #16222e 0%, #0c1117 48%, #070a0e 100%);
+  }
+  .stage::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #35414f, transparent); }
+  .stage.tall { height: 610px; }
+
+  .note { display: flex; gap: 14px; margin: 0 0 42px; }
+  .note .n { flex: none; width: 58px; color: var(--ice); font-family: var(--mono); font-size: 10px; padding-top: 2px; }
+  .note p { margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.55; max-width: 760px; }
+  .note b { color: var(--text); font-weight: 600; }
+
+  /* pílulas */
+  .pill {
+    position: relative; display: flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 12px; white-space: nowrap;
+    background: linear-gradient(180deg, #141a22, #0c1015);
+    border-radius: 0 0 10px 10px; box-shadow: inset 0 1px 0 #ffffff10, 0 10px 26px #000000a6;
+  }
+  .pill::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 1px; background: linear-gradient(90deg, transparent, #7cc7ff33, transparent); }
+  .dorme { width: 84px; height: 26px; padding: 0 0 0 9px; border-radius: 0 0 13px 13px; border: 1px solid #2a3542; border-top: 0; }
+  .repouso { width: 200px; }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px #f2c36b2e, 0 0 10px 2px #f2c36b59; }
+  .dot.off { background: #4b4740; box-shadow: none; }
+  .label { color: var(--text-2); font-size: 11px; font-weight: 500; }
+  .id { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+  .timer { margin-left: auto; font-family: var(--mono); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .chev { flex: none; display: flex; color: var(--muted); margin-left: 2px; }
+
+  /* painel */
+  .widget {
+    width: 460px; margin-top: 4px; overflow: hidden; background: var(--surface);
+    border: 1px solid var(--border); border-top-color: #2b3846;
+    border-radius: 0 0 14px 14px; box-shadow: 0 18px 44px #000000b3;
+  }
+  .widget .pill { width: auto; height: 56px; padding: 0 14px; border-radius: 0; box-shadow: none; background: var(--raised); }
+  .widget .pill::after { display: none; }
+  .widget .dot { width: 9px; height: 9px; }
+  .widget .label { color: var(--text); font-size: 14px; font-weight: 600; }
+  .widget .timer { font-size: 22px; }
+  .close {
+    display: flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+    margin-left: 6px; border-radius: 6px; background: #ffffff0f; color: var(--text-2);
+  }
+  .tabs { display: flex; gap: 20px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); }
+  .tab { position: relative; padding-bottom: 10px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .tab[data-active] { color: var(--text); }
+  .tab[data-active]::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--ice); }
+  .body { display: flex; height: 441px; }
+  .list { flex: 1; min-width: 0; padding: 14px 0; border-right: 1px solid var(--border); }
+  .lab2 { display: block; margin: 0 16px 10px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px; text-transform: uppercase; }
+  .row { position: relative; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; }
+  .row + .row { border-top: 1px solid #1a232d; }
+  .row[data-focus] { background: #7cc7ff12; }
+  .row[data-focus]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--ice); }
+  .row .d { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .row[data-focus] .d { background: var(--ice); box-shadow: 0 0 0 3px #7cc7ff29; }
+  .row[data-done] .d { background: var(--success); }
+  .rt { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+  .rt b { overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .rt span { color: var(--muted); font-size: 11px; }
+  .tot { flex: none; color: var(--text-2); font-family: var(--mono); font-size: 12px; }
+  .ctx { display: flex; flex: none; flex-direction: column; gap: 8px; width: 176px; padding: 14px 16px; }
+  .ctx b { font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .stat { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 9px; }
+  .stat span { color: var(--muted); font-size: 11px; }
+  .stat em { font-style: normal; font-family: var(--mono); font-size: 12px; }
+  .dock { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 14px; border-top: 1px solid var(--border); background: var(--raised); }
+  .dock div { display: flex; gap: 18px; align-items: center; color: var(--text-2); }
+  .pillw { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--text); color: #0b0f14; }
+
+  /* tabelas */
+  h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+  .spec { width: 100%; border-collapse: collapse; margin: 0 0 42px; table-layout: fixed; }
+  .spec th:nth-child(1) { width: 250px; }
+  .spec th:nth-child(2) { width: 200px; }
+  .spec th {
+    padding: 0 12px 10px 0; border-bottom: 1px solid #1a232d;
+    color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px; text-align: left; text-transform: uppercase;
+  }
+  .spec td { padding: 11px 12px 11px 0; border-bottom: 1px solid #131a21; color: var(--text-2); font-size: 11.5px; vertical-align: top; }
+  .spec td:first-child { color: var(--text); font-weight: 600; }
+  .spec .mono { font-family: var(--mono); font-size: 10.5px; }
+  .ok { color: var(--success); }
+  .no { color: var(--danger); }
+
+  .foot { margin: 0 0 4px; color: var(--muted); font-size: 11px; line-height: 1.65; max-width: 800px; }
+  .foot b { color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · interação</p>
+  <h1>Clique, não hover</h1>
+  <p class="lede">
+    Hover e proximidade foram removidos. A barra não reage ao ponteiro: ela muda de estado quando você
+    manda. Em troca, some o <code>mousemove</code> contínuo, some o redimensionamento por movimento e a
+    sobreposição passa a ser sempre consentida.
+  </p>
+  <ul class="chips">
+    <li class="kill">hover para expandir</li>
+    <li class="kill">proximidade com física</li>
+    <li class="kill">ponto seguindo o cursor</li>
+    <li>clique na pílula</li>
+    <li>ícone de expansão</li>
+    <li>Esc e clique fora</li>
+  </ul>
+
+  <div class="stage">
+    <div class="pill dorme" style="margin-top:4px">
+      <span class="dot off"></span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">01</span>
+    <p><b>Dorme.</b> Sem sessão ativa. 84×26, só o ponto apagado. É o estado com a menor área clicável
+    possível — 2.184 px², e é o único que não precisa de clique para nada.</p>
+  </div>
+
+  <div class="stage">
+    <div class="pill repouso" style="margin-top:4px">
+      <span class="dot"></span>
+      <span class="label">#1234</span>
+      <span class="timer">24:56</span>
+      <span class="chev">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </span>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">02</span>
+    <p><b>Repouso.</b> 200×32 com estado, identificação e contador. Um clique em qualquer ponto da
+    pílula — ou no chevron, que é o alvo explícito — abre o painel. Nenhum caminho abre por acidente.</p>
+  </div>
+
+  <div class="stage tall">
+    <div class="widget">
+      <div class="pill">
+        <span class="dot"></span>
+        <span class="label">Wireframe do painel de foco</span>
+        <span class="timer">24:56</span>
+        <span class="close">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </span>
+      </div>
+      <div class="tabs">
+        <span class="tab" data-active>Tasks</span>
+        <span class="tab">Detalhes</span>
+      </div>
+      <div class="body">
+        <div class="list">
+          <span class="lab2">Tasks · 4 de 7</span>
+          <div class="row" data-focus>
+            <span class="d"></span>
+            <span class="rt"><b>Wireframe do painel de foco</b><span>In Progress · 42 min</span></span>
+            <span class="tot">00:42:18</span>
+          </div>
+          <div class="row">
+            <span class="d"></span>
+            <span class="rt"><b>Revisar contrato de IPC</b><span>In Progress · 12 min</span></span>
+            <span class="tot">00:12:04</span>
+          </div>
+          <div class="row" data-done>
+            <span class="d"></span>
+            <span class="rt"><b>Testes do focus engine</b><span>Done · 1 h 08</span></span>
+            <span class="tot">01:08:33</span>
+          </div>
+          <div class="row">
+            <span class="d"></span>
+            <span class="rt"><b>Documentar decisão de cor</b><span>To Do · —</span></span>
+            <span class="tot">00:00</span>
+          </div>
+        </div>
+        <div class="ctx">
+          <span class="lab2">Em foco</span>
+          <b>Wireframe do painel de foco</b>
+          <div class="stat"><span>Sessão</span><em>24:56</em></div>
+          <div class="stat"><span>Total hoje</span><em>01:12:40</em></div>
+          <div class="stat"><span>Meta</span><em>02:00</em></div>
+        </div>
+      </div>
+      <div class="dock">
+        <div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>
+          <span class="pillw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </div>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <span class="n">03</span>
+    <p><b>Expandido.</b> 460×588. Fecha com o X, com <b>Esc</b> ou com clique fora. Enquanto está aberto,
+    a sobreposição é intencional e reversível em uma tecla — diferente de um painel que abre sozinho.</p>
+  </div>
+
+  <h2>O que sai e o que entra</h2>
+  <table class="spec">
+    <thead>
+      <tr><th>Comportamento</th><th>Antes</th><th>Motivo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Expandir</td><td class="no">hover (140 ms)</td><td class="mono">ativação acidental no topo, onde o ponteiro passa a caminho de menus</td></tr>
+      <tr><td>Crescer de lado</td><td class="no">distância do ponteiro</td><td class="mono">exige mousemove contínuo + setBounds contínuo</td></tr>
+      <tr><td>Ponto seguir o cursor</td><td class="no">mousemove</td><td class="mono">repintura a cada evento numa janela transparente</td></tr>
+      <tr><td>Pausar</td><td class="mono">segurar 900 ms</td><td class="mono">mantido: é clique, não proximidade</td></tr>
+      <tr><td>Espiar título</td><td class="mono">puxar 24 px</td><td class="mono">mantido: arrasto explícito</td></tr>
+      <tr><td>Abrir painel</td><td class="ok">clique</td><td class="mono">intenção explícita, sem estado intermediário</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Contrato de interação</h2>
+  <table class="spec">
+    <thead>
+      <tr><th>Entrada</th><th>Resultado</th><th>Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Clique na pílula</td><td class="mono">repouso → expandido</td><td class="mono">alvo mínimo 84×26 (WCAG 2.5.8: 24×24)</td></tr>
+      <tr><td>Clique no chevron</td><td class="mono">repouso → expandido</td><td class="mono">alvo explícito para quem não descobre o resto</td></tr>
+      <tr><td>Esc</td><td class="mono">expandido → repouso</td><td class="mono">devolve o foco ao app anterior</td></tr>
+      <tr><td>Clique fora</td><td class="mono">expandido → repouso</td><td class="mono">janela perde o foco e recolhe</td></tr>
+      <tr><td>Enter / Espaço com foco</td><td class="mono">abre e fecha</td><td class="mono">equivalente de teclado obrigatório</td></tr>
+    </tbody>
+  </table>
+
+  <p class="foot">
+    <b>Custo:</b> o renderer deixa de ouvir <code>mousemove</code> e passa a ouvir apenas
+    <code>pointerdown</code>/<code>click</code>. O main só recebe uma transição discreta por clique, em vez
+    de um fluxo contínuo de posição. É a mudança de maior ganho e menor risco de todo o conceito — e,
+    de quebra, resolve metade do problema de posicionamento no board 06.
+  </p>
+
+</div>
+</body>
+</html>

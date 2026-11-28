@@ -48,7 +48,7 @@ Leia o mínimo necessário:
 - `docs/project/brief.md`, `hld.md` e ADRs — se afetar produto/arquitetura;
 - LLD do componente em `docs/project/lld/`;
 - `docs/project/harness.md` e `workflow.md` — verificação, DoD e release;
-- `docs/design-new/` + LLD de UI — se for visual;
+- `docs/design-v0.1.0/` + LLD de UI — se for visual;
 - código, testes e fixtures dos módulos afetados;
 - `git status`, `git log`, `git diff` e tags relevantes.
 

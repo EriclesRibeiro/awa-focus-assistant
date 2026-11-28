@@ -4,4 +4,4 @@
 - `tray.ico` — variante full-bleed para a bandeja, com as trilhas inativas em `#6E7B88` para continuarem legíveis em 16 px. 7 frames (16–256 px).
 - `tray.png` — fallback 512×512 do ícone de bandeja, usado pelo `ElectronTray` se o `.ico` não estiver disponível. Também é copiado para o pacote.
 
-Fontes: `docs/design-new/assets/brand/awa-logo-app-icon.svg` e `docs/design-new/assets/brand/awa-logo-tray-icon.svg`. O `electron-builder.yml` copia os três arquivos para `resources/` no pacote.
+Fontes: `docs/design-v0.1.0/assets/brand/awa-logo-app-icon.svg` e `docs/design-v0.1.0/assets/brand/awa-logo-tray-icon.svg`. O `electron-builder.yml` copia os três arquivos para `resources/` no pacote.

@@ -13,6 +13,8 @@ Decisões arquiteturais duráveis do AWA. Cada registro é independente; o HLD c
 | [0007](./0007-transicao-de-estado-por-categoria.md) | Transição de estado por categoria, com escrita única e sem retry em background | Accepted | 2026-11-20 |
 | [0008](./0008-semantica-do-timer-de-foco.md) | Semântica do timer de foco | Accepted | 2026-11-20 |
 | [0009](./0009-empacotamento-e-distribuicao-interna.md) | Empacotamento e distribuição interna sem assinatura | Accepted | 2026-11-20 |
+| [0010](./0010-modo-da-barra-em-janela-unica.md) | Modo da barra em janela única, com estado próprio e clique explícito | Accepted | 2026-11-28 |
+| [0011](./0011-ancora-configuravel-e-hit-test.md) | Âncora configurável e hit-test pela forma visível | Accepted | 2026-11-28 |
 
 ## Convenções
 
