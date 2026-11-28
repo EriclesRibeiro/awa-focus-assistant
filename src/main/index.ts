@@ -120,6 +120,9 @@ async function initializeServices(logger: AwaLogger, clock: SystemClock): Promis
       }
       windowManager.setExpanded(displayId, mode === 'panel');
     },
+    onAnchorChange: (anchor) => {
+      windowManager?.setAnchor(anchor);
+    },
     onShortcutChange: async (accelerator) => {
       if (!windowManager) {
         throw new WindowError('WINDOW_SHORTCUT_CONFLICT', 'Gerenciador de janelas indisponível.');

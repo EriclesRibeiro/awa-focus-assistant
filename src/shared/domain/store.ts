@@ -1,4 +1,5 @@
 import type { PersistedFocus, SessionRecord, StoreMode, StoreWarning } from './focus';
+import type { BarAnchor } from './window';
 
 export interface StoreStatus {
   mode: StoreMode;
@@ -31,6 +32,7 @@ export interface PersistedScope {
 export interface PersistedConfig {
   automationEnabled: boolean;
   globalShortcut: string | null;
+  barAnchor: BarAnchor;
 }
 
 export interface PersistedCacheData {

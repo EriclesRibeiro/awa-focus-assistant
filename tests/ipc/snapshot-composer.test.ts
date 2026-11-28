@@ -15,6 +15,7 @@ const SCOPE = {
 const CONFIG: PersistedConfig = {
   automationEnabled: true,
   globalShortcut: null,
+  barAnchor: 'top',
 };
 const CACHE = {
   fetchedAtUtc: NOW,

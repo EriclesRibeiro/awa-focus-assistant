@@ -106,7 +106,7 @@ export function createSettingsState(overrides: Partial<SettingsState> = {}): Set
   return {
     revision: 1,
     scope: { organization: 'Contoso', project: 'Portal' },
-    config: { automationEnabled: true, globalShortcut: null },
+    config: { automationEnabled: true, globalShortcut: null, barAnchor: 'top' },
     connection: { ...FAKE_CONNECTION, hasPat: true },
     pendingTransition: null,
     warnings: [],
@@ -319,6 +319,7 @@ export function createFakeAwa(
               input.globalShortcut === undefined
                 ? settingsState.config.globalShortcut
                 : input.globalShortcut,
+            barAnchor: input.barAnchor ?? settingsState.config.barAnchor,
           },
         }),
       ),

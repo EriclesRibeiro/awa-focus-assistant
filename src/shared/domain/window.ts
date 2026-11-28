@@ -8,6 +8,9 @@ export interface WindowBounds {
 /** Estado geométrico da janela da barra. "Oculta" é visibilidade, não geometria. */
 export type BarMode = 'signal' | 'panel';
 
+/** Borda da tela onde a barra encosta. */
+export type BarAnchor = 'top' | 'left' | 'right';
+
 export interface DisplayInfo {
   id: string;
   workArea: WindowBounds;

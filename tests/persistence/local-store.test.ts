@@ -19,7 +19,11 @@ const SCOPE: PersistedScope = {
   scopeKey: 'contoso',
   projectKey: 'portal',
 };
-const CONFIG = { automationEnabled: true, globalShortcut: null };
+const CONFIG = {
+  automationEnabled: true,
+  globalShortcut: null,
+  barAnchor: 'top',
+} as const;
 const NOW = '2026-11-20T12:00:00.000Z';
 
 const harnesses: TempStoreHarness[] = [];
@@ -182,7 +186,11 @@ describe('LocalStore', () => {
     const harness = await setup();
     await harness.store.load();
     await harness.store.initialize(SCOPE, CONFIG);
-    await harness.store.saveConfig({ automationEnabled: false, globalShortcut: null });
+    await harness.store.saveConfig({
+      automationEnabled: false,
+      globalShortcut: null,
+      barAnchor: 'top',
+    });
     await writeRaw(harness.paths.state, '{ broken json');
 
     const reloaded = await harness.reload();
@@ -197,7 +205,11 @@ describe('LocalStore', () => {
     const harness = await setup();
     await harness.store.load();
     await harness.store.initialize(SCOPE, CONFIG);
-    await harness.store.saveConfig({ automationEnabled: false, globalShortcut: null });
+    await harness.store.saveConfig({
+      automationEnabled: false,
+      globalShortcut: null,
+      barAnchor: 'top',
+    });
     await writeRaw(harness.paths.state, '{ broken');
     await writeRaw(`${harness.paths.state}.bak`, '{ also broken');
 
@@ -339,6 +351,7 @@ describe('LocalStore', () => {
     const failed = await harness.store.saveConfig({
       automationEnabled: false,
       globalShortcut: null,
+      barAnchor: 'top',
     });
     expect(failed).toMatchObject({ persisted: false, stateWritten: false, mode: 'read-only' });
     expect(harness.store.status()).toMatchObject({
@@ -350,6 +363,7 @@ describe('LocalStore', () => {
     const recovered = await harness.store.saveConfig({
       automationEnabled: false,
       globalShortcut: null,
+      barAnchor: 'top',
     });
     expect(recovered).toMatchObject({ persisted: true, stateWritten: true, mode: 'read-write' });
     const state = await readJson(harness.paths.state);
@@ -425,7 +439,11 @@ describe('LocalStore', () => {
       createdAtUtc: NOW,
       updatedAtUtc: NOW,
     });
-    await harness.store.saveConfig({ automationEnabled: false, globalShortcut: null });
+    await harness.store.saveConfig({
+      automationEnabled: false,
+      globalShortcut: null,
+      barAnchor: 'top',
+    });
 
     expect(harness.store.getScope()).toMatchObject({ project: 'Portal' });
     expect(harness.store.getCache().items).toHaveLength(1);
@@ -433,6 +451,7 @@ describe('LocalStore', () => {
     expect(harness.store.getConfig()).toEqual({
       automationEnabled: false,
       globalShortcut: null,
+      barAnchor: 'top',
     });
 
     const cache = harness.store.getCache();

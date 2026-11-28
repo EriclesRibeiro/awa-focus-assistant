@@ -25,6 +25,8 @@ export const persistedScopeSchema = z.strictObject({
 export const persistedConfigSchema = z.strictObject({
   automationEnabled: z.boolean(),
   globalShortcut: z.string().min(1).max(64).nullable(),
+  // Default cobre estados gravados antes da âncora existir.
+  barAnchor: z.enum(['top', 'left', 'right']).default('top'),
 });
 
 export const activeSessionRefSchema = z.strictObject({

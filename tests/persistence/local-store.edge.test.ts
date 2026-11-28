@@ -24,7 +24,11 @@ const SCOPE: PersistedScope = {
   scopeKey: 'contoso',
   projectKey: 'portal',
 };
-const CONFIG = { automationEnabled: true, globalShortcut: null };
+const CONFIG = {
+  automationEnabled: true,
+  globalShortcut: null,
+  barAnchor: 'top',
+} as const;
 const NOW = '2026-11-20T12:00:00.000Z';
 
 const harnesses: TempStoreHarness[] = [];
@@ -350,7 +354,11 @@ describe('LocalStore edge paths', () => {
     harness.store.onStatusChange(() => {
       throw new Error('listener boom');
     });
-    await harness.store.saveConfig({ automationEnabled: false, globalShortcut: null });
+    await harness.store.saveConfig({
+      automationEnabled: false,
+      globalShortcut: null,
+      barAnchor: 'top',
+    });
 
     expect(
       harness.logger.records.some((entry) => entry.event === 'store.status.listener.failed'),

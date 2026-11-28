@@ -1,9 +1,6 @@
-import type { BarMode, DisplayInfo, WindowBounds } from '@shared/domain/window';
+import type { BarAnchor, BarMode, DisplayInfo, WindowBounds } from '@shared/domain/window';
 
-export type { BarMode };
-
-/** Borda da tela onde a barra encosta. */
-export type BarAnchor = 'top' | 'left' | 'right';
+export type { BarAnchor, BarMode };
 
 export interface BarLayoutConfig {
   anchor: BarAnchor;
