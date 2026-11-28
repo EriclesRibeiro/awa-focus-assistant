@@ -135,11 +135,7 @@ export class BarWindow {
   getBounds(): WindowBounds {
     return (
       this.handle?.getBounds() ??
-      computeBarBounds(
-        this.displayInfo,
-        this.expanded ? 'panel' : 'signal',
-        this.options.layout,
-      )
+      computeBarBounds(this.displayInfo, this.expanded ? 'panel' : 'signal', this.options.layout)
     );
   }
 

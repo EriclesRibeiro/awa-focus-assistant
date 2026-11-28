@@ -66,10 +66,7 @@ export function computeBarBounds(
     return { x, y, width, height };
   }
 
-  const width = fit(
-    workArea.width,
-    mode === 'panel' ? config.panelWidth : config.signalHeight,
-  );
+  const width = fit(workArea.width, mode === 'panel' ? config.panelWidth : config.signalHeight);
   const height =
     mode === 'panel'
       ? Math.max(1, Math.min(config.panelHeight, workArea.height))
@@ -78,10 +75,7 @@ export function computeBarBounds(
   const x =
     config.anchor === 'left'
       ? workArea.x + Math.max(0, Math.min(config.edgeOffset, workArea.width - width))
-      : Math.max(
-          workArea.x,
-          workArea.x + workArea.width - width - config.rightInset,
-        );
+      : Math.max(workArea.x, workArea.x + workArea.width - width - config.rightInset);
 
   const y = workArea.y + Math.floor((workArea.height - height) / 2);
 
