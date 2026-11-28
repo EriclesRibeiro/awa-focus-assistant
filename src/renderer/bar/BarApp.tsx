@@ -219,6 +219,7 @@ export function BarApp({ store }: { store?: BarStore }) {
           bead={bead}
           expanded={expanded}
           loading={snapshot.status === 'loading'}
+          taskKey={focus?.workItemId ?? null}
           label={signalLabel}
           onToggleExpanded={toggleExpanded}
         />
