@@ -149,12 +149,17 @@ Cada fatia é um item de trabalho independente, na ordem abaixo. Nenhuma entrega
 | F4 | Hit-test por forma | **Resolvido pela geometria**: a janela é a forma visível, então não há área transparente capturando clique | — | `computeBarBounds('signal')` = 64×28 = bounds da janela; teste em `windows.test` | fechado |
 | F5 | Superfície única | painel contínuo, contador 22 px, halo, pausa, banner; lista em largura total e detalhes em aba própria | `bar.module.css`, `compact-bar.tsx`, `expanded-panel.tsx`, `task-details.tsx` | sem mudança de contrato; screenshots antes/depois | baixo |
 | F6 | Âncora + Preferências | campo `barAnchor`, validação, persistência, seletor | `shared/contracts/settings.ts`, `main/persistence/*`, `renderer/settings/*` | migração de schema; teste de persistência; troca sem reiniciar | médio |
-| F7 | Personagem (opcional) | cascata ao trocar, burst ao concluir, piscada ociosa | renderer | CPU ociosa < 1%; pausa com janela oculta; sem loop em 120 Hz | alto |
+| F7 | Personagem (parcial) | Cascata de troca de task como wipe + pop; burst de conclusão e piscada ociosa descartados | `renderer/bar/components/signal-bar.tsx`, CSS | animação one-shot de 420 ms; `prefers-reduced-motion` desliga; sem loop contínuo | baixo |
 
 **Dependências:** F1 → F2 → F3; F4 depende de F1 (precisa saber a forma); F5 posterior a F3; F6
 independente de F4; F7 só depois do dogfood de F3–F6.
 
 **Fora de escopo da V2:** AppBar, reação a tela cheia, âncora por monitor, som, temas claros.
+
+**Personagem, decisão de 28/11:** a cascata de trilhas do símbolo não cabe numa janela de 64×28 —
+qualquer movimento vertical é recortado. Ela virou um wipe do fio com pop do ponto, em 420 ms. O burst
+de conclusão ficou de fora por custo/benefício e a piscada ociosa morreu com a D-13: sem sessão a janela
+está oculta, então não há ponto na tela para piscar.
 
 ---
 
