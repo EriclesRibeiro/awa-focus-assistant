@@ -13,19 +13,19 @@ const LEFT: BarLayoutConfig = { ...DEFAULT_BAR_LAYOUT, anchor: 'left' };
 const RIGHT: BarLayoutConfig = { ...DEFAULT_BAR_LAYOUT, anchor: 'right' };
 
 describe('display layout', () => {
-  it('centers the signal 20 DIP below the work area', () => {
+  it('centers the signal 4 DIP below the work area', () => {
     expect(computeBarBounds(display('1'), 'signal')).toEqual({
-      x: 730,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 928,
+      y: 4,
+      width: 64,
+      height: 28,
     });
   });
 
   it('expands to 584 DIP and clamps at the bottom of the work area', () => {
     expect(computeBarBounds(display('1'), 'panel')).toEqual({
       x: 730,
-      y: 20,
+      y: 4,
       width: 460,
       height: 584,
     });
@@ -37,7 +37,7 @@ describe('display layout', () => {
         }),
         'panel',
       ).height,
-    ).toBe(580);
+    ).toBe(584);
   });
 
   it('uses the available height when the work area is too small', () => {
@@ -50,9 +50,9 @@ describe('display layout', () => {
 
     expect(bounds).toEqual({
       x: 100,
-      y: 70,
+      y: 54,
       width: 300,
-      height: 260,
+      height: 276,
     });
   });
 
@@ -71,22 +71,22 @@ describe('display layout', () => {
       {
         label: 'bottom',
         workArea: { x: 0, y: 0, width: 1920, height: 1040 },
-        expected: { x: 730, y: 20, width: 460, height: 56 },
+        expected: { x: 928, y: 4, width: 64, height: 28 },
       },
       {
         label: 'top',
         workArea: { x: 0, y: 40, width: 1920, height: 1000 },
-        expected: { x: 730, y: 60, width: 460, height: 56 },
+        expected: { x: 928, y: 44, width: 64, height: 28 },
       },
       {
         label: 'left',
         workArea: { x: 80, y: 0, width: 1840, height: 1040 },
-        expected: { x: 770, y: 20, width: 460, height: 56 },
+        expected: { x: 968, y: 4, width: 64, height: 28 },
       },
       {
         label: 'right',
         workArea: { x: 0, y: 0, width: 1840, height: 1040 },
-        expected: { x: 690, y: 20, width: 460, height: 56 },
+        expected: { x: 888, y: 4, width: 64, height: 28 },
       },
     ];
 
@@ -101,9 +101,9 @@ describe('display layout', () => {
   it('turns the signal on its side when anchored to a side edge', () => {
     expect(computeBarBounds(display('1'), 'signal', LEFT)).toEqual({
       x: 4,
-      y: 290,
-      width: 56,
-      height: 460,
+      y: 488,
+      width: 28,
+      height: 64,
     });
 
     expect(computeBarBounds(display('1'), 'panel', LEFT)).toEqual({
@@ -116,10 +116,10 @@ describe('display layout', () => {
 
   it('keeps the panel unrotated on the right edge and clears the scrollbar', () => {
     expect(computeBarBounds(display('1'), 'signal', RIGHT)).toEqual({
-      x: 1846,
-      y: 290,
-      width: 56,
-      height: 460,
+      x: 1874,
+      y: 488,
+      width: 28,
+      height: 64,
     });
 
     expect(computeBarBounds(display('1'), 'panel', RIGHT)).toEqual({
@@ -144,7 +144,7 @@ describe('display layout', () => {
   it('positions Settings centered below the bar with an 8 DIP gap', () => {
     expect(computeSettingsBounds(display('1'), 520, 600)).toEqual({
       x: 700,
-      y: 84,
+      y: 40,
       width: 520,
       height: 600,
     });

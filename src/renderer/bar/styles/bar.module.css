@@ -773,3 +773,105 @@
     transition: none;
   }
 }
+
+/* --- Sinal (v0.2.0): ponto de luz + fio --- */
+
+.signal {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(180deg, #151b23, #0c1015);
+  border: 1px solid #232c37;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 8px 22px #000000a6;
+}
+
+.bead {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd79a, var(--color-warning) 62%, #c98f2e);
+  box-shadow:
+    0 0 0 3px #f2c36b2e,
+    0 0 10px 2px #f2c36b73;
+}
+
+.thread {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #f2c36b59, #7cc7ff26 58%, transparent);
+}
+
+.signal[data-bead='focus'] .bead {
+  animation: bead-breathe 4.6s ease-in-out infinite;
+}
+
+.signal[data-bead='paused'] .bead {
+  background: radial-gradient(circle at 35% 30%, #9a907f, #8a7c62 65%, #5f564a);
+  box-shadow: 0 0 0 3px #ffffff0d;
+}
+
+.signal[data-bead='paused'] .thread {
+  background: linear-gradient(90deg, #8a7c6259, transparent);
+}
+
+.signal[data-bead='done'] .bead {
+  background: radial-gradient(circle at 35% 30%, #b8f0e8, #4fd1c5 62%, #2c8d84);
+  box-shadow:
+    0 0 0 3px #4fd1c52e,
+    0 0 10px 2px #4fd1c566;
+}
+
+.signal[data-bead='done'] .thread {
+  background: linear-gradient(90deg, #4fd1c559, transparent);
+}
+
+.signal[data-bead='danger'] .bead {
+  background: radial-gradient(circle at 35% 30%, #ffc4c4, var(--color-danger) 62%, #b95a5a);
+  box-shadow:
+    0 0 0 3px #ff8e8e29,
+    0 0 10px 2px #ff8e8e66;
+}
+
+.signal[data-bead='danger'] .thread {
+  background: linear-gradient(90deg, #ff8e8e59, transparent);
+}
+
+.signal[data-bead='idle'] .bead {
+  background: radial-gradient(circle at 35% 30%, #6e7b88, #4b4740 65%, #33302b);
+  box-shadow: none;
+}
+
+.signal[data-bead='idle'] .thread {
+  background: linear-gradient(90deg, #6e7b8833, transparent);
+}
+
+.signal[data-loading='true'] {
+  opacity: 0.7;
+}
+
+@keyframes bead-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal[data-bead='focus'] .bead {
+    animation: none;
+  }
+}

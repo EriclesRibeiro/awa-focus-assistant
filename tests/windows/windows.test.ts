@@ -33,10 +33,10 @@ describe('BarWindow', () => {
     expect(harness.bar.windowId).toBe(harness.factory.bars[0]?.windowId);
     expect(harness.bar.webContents?.id).toBe(harness.factory.bars[0]?.windowId);
     expect(harness.bar.getBounds()).toEqual({
-      x: 730,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 928,
+      y: 4,
+      width: 64,
+      height: 28,
     });
     expect(harness.bar.isVisible).toBe(false);
   });
@@ -72,7 +72,7 @@ describe('BarWindow', () => {
     harness.factory.bars[0]?.emit('ready-to-show');
 
     expect(harness.factory.bars[0]?.visible).toBe(true);
-    expect(harness.bar.getBounds().height).toBe(56);
+    expect(harness.bar.getBounds().height).toBe(28);
   });
 
   it('expands and collapses the bounds', () => {
@@ -84,7 +84,7 @@ describe('BarWindow', () => {
     expect(harness.bar.isExpanded).toBe(true);
 
     harness.bar.hide();
-    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(28);
     expect(harness.bar.isExpanded).toBe(false);
   });
 
@@ -161,7 +161,7 @@ describe('BarWindow', () => {
       harness.bar.showInactive();
       harness.bar.hide();
     }).not.toThrow();
-    expect(harness.bar.getBounds().height).toBe(56);
+    expect(harness.bar.getBounds().height).toBe(28);
   });
 
   it('reports the window id when the window closes itself', () => {

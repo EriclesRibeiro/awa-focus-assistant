@@ -16,12 +16,12 @@ describe('resolveWindowConfig', () => {
     expect(config).toEqual({
       layout: {
         anchor: 'top',
-        signalWidth: 460,
-        signalHeight: 56,
+        signalWidth: 64,
+        signalHeight: 28,
         panelWidth: 460,
         panelHeight: 584,
         minPanelHeight: 264,
-        topOffset: 20,
+        topOffset: 4,
         edgeOffset: 4,
         rightInset: 18,
       },
@@ -109,12 +109,12 @@ describe('resolveWindowConfig', () => {
     expect(config).toMatchObject({
       layout: {
         anchor: 'top',
-        signalWidth: 460,
-        signalHeight: 56,
+        signalWidth: 64,
+        signalHeight: 28,
         panelWidth: 460,
         panelHeight: 584,
         minPanelHeight: 264,
-        topOffset: 20,
+        topOffset: 4,
         edgeOffset: 4,
         rightInset: 18,
       },

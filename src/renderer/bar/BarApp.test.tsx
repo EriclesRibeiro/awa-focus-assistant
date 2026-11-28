@@ -40,18 +40,17 @@ afterEach(() => {
 });
 
 describe('BarApp', () => {
-  it('renders the focused task, state and accumulated time from bootstrap', async () => {
+  it('renders the focused task and time in the signal label', async () => {
     const fake = createFakeAwa();
     renderBar(fake);
 
-    expect(await screen.findByText(FAKE_TASKS[0]!.title)).toBeTruthy();
-    expect(screen.getByText('#4821 · Em andamento')).toBeTruthy();
-    expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
-    expect(screen.getByText('Conexão: Conectado')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Expandir painel' })).toBeTruthy();
+    const signal = await screen.findByRole('button', { name: /AWA — em foco/ });
+    expect(signal.getAttribute('aria-label')).toContain(FAKE_TASKS[0]!.title);
+    expect(signal.getAttribute('aria-label')).toContain('32:00');
+    expect(signal.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('shows the empty state when nothing is focused', async () => {
+  it('shows the idle signal when nothing is focused', async () => {
     const fake = createFakeAwa({
       bootstrap: createBootstrap({
         focus: createFocusSnapshot({ revision: 2, focus: null }),
@@ -59,17 +58,17 @@ describe('BarApp', () => {
     });
     renderBar(fake);
 
-    expect(await screen.findByText('Nenhuma task em foco')).toBeTruthy();
-    expect(screen.getByText('Escolha uma task na lista')).toBeTruthy();
-    expect(screen.queryByLabelText(/Tempo acumulado/)).toBeNull();
+    const signal = await screen.findByRole('button', { name: /AWA —/ });
+    expect(signal.getAttribute('aria-label')).toContain('nenhuma task em foco');
+    expect(screen.queryByRole('tab')).toBeNull();
   });
 
   it('asks the main process to expand and renders the panel after the resize', async () => {
     const fake = createFakeAwa();
     renderBar(fake);
-    await screen.findByText(FAKE_TASKS[0]!.title);
+    await screen.findByRole('button', { name: /AWA —/ });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Expandir painel' }));
+    fireEvent.click(screen.getByRole('button', { name: /AWA —/ }));
     expect(fake.setMode).toHaveBeenCalledWith('panel');
 
     setHeight(584);
@@ -77,9 +76,7 @@ describe('BarApp', () => {
 
     expect(await screen.findByRole('tab', { name: 'Tasks' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Detalhes' })).toBeTruthy();
-    expect(
-      screen.getByRole('button', { name: 'Recolher painel' }).getAttribute('aria-expanded'),
-    ).toBe('true');
+    expect(screen.getByRole('button', { name: 'Fechar painel' })).toBeTruthy();
     expect(screen.getByRole('tab', { name: 'Tasks' }).getAttribute('aria-selected')).toBe('true');
     expect(await screen.findByText(FAKE_TASKS[1]!.title)).toBeTruthy();
     expect(fake.refresh).toHaveBeenCalledWith('expand');
@@ -98,7 +95,7 @@ describe('BarApp', () => {
     fireEvent(window, new Event('resize'));
 
     await waitFor(() => {
-      expect(document.activeElement?.getAttribute('aria-label')).toBe('Expandir painel');
+      expect(document.activeElement?.getAttribute('aria-label')).toMatch(/AWA —/);
     });
   });
 
@@ -204,7 +201,7 @@ describe('BarApp', () => {
       await screen.findByRole('button', { name: /Refatorar fluxo de autenticação/ }),
     ).toBeTruthy();
     expect(screen.getByText('Sem conexão. Exibindo a última lista carregada.')).toBeTruthy();
-    expect(screen.getByText('Conexão: Offline')).toBeTruthy();
+    expect(screen.getByText('Offline', { exact: true })).toBeTruthy();
   });
 
   it('renders hostile work item content as text, never as HTML', async () => {
@@ -296,7 +293,7 @@ describe('BarApp', () => {
     act(() => {
       fake.emitTick(otherSession);
     });
-    expect(screen.getByLabelText('Tempo acumulado 32:00')).toBeTruthy();
+    expect(screen.getByText('32:00')).toBeTruthy();
 
     const newerFocus: FocusSnapshot = createFocusSnapshot({
       revision: 5,
@@ -316,10 +313,10 @@ describe('BarApp', () => {
     expect(store.getSnapshot().focus?.revision).toBe(5);
   });
 
-  it('updates only the timer text on a tick', async () => {
+  it('updates the row total on a tick', async () => {
     const fake = createFakeAwa();
-    renderBar(fake);
-    await screen.findByText(FAKE_TASKS[0]!.title);
+    renderBar(fake, 584);
+    await screen.findByRole('tab', { name: 'Tasks' });
 
     act(() => {
       fake.emitTick({
@@ -331,7 +328,7 @@ describe('BarApp', () => {
       });
     });
 
-    expect(screen.getByLabelText('Tempo acumulado 32:01')).toBeTruthy();
+    expect(screen.getByText('32:01')).toBeTruthy();
   });
 
   it('paginates the list at 100 tasks and shows more', async () => {

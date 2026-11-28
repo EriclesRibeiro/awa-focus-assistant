@@ -32,12 +32,12 @@ export function resolveWindowConfig(
   return {
     layout: {
       anchor: 'top',
-      signalWidth: readInt(env, 'AWA_BAR_WIDTH_DIP', 460, 100),
-      signalHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 56, 24),
+      signalWidth: readInt(env, 'AWA_BAR_WIDTH_DIP', 64, 24),
+      signalHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 28, 16),
       panelWidth: readInt(env, 'AWA_BAR_PANEL_WIDTH_DIP', 460, 100),
       panelHeight: readInt(env, 'AWA_BAR_EXPANDED_HEIGHT_DIP', 584, 100),
       minPanelHeight: readInt(env, 'AWA_BAR_MIN_EXPANDED_HEIGHT_DIP', 264, 56),
-      topOffset: readInt(env, 'AWA_BAR_TOP_OFFSET_DIP', 20, 0),
+      topOffset: readInt(env, 'AWA_BAR_TOP_OFFSET_DIP', 4, 0),
       edgeOffset: readInt(env, 'AWA_BAR_EDGE_OFFSET_DIP', 4, 0),
       rightInset: readInt(env, 'AWA_BAR_RIGHT_INSET_DIP', 18, 0),
     },

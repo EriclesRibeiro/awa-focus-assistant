@@ -6,12 +6,13 @@ import { Button } from '../shared/components/button';
 import { InlineError } from '../shared/components/inline-error';
 import { Spinner } from '../shared/components/spinner';
 import { messageFor } from '../shared/format/errors';
+import { formatDuration } from '../shared/format/duration';
 import { stateTone } from '../shared/format/state';
 import { useExpandedViewport } from '../shared/hooks/use-expanded-viewport';
 import { useBarStore } from '../shared/hooks/use-stores';
 import { BarStore } from '../shared/stores/bar-store';
-import { CompactBar } from './components/compact-bar';
 import { ExpandedPanel, type PanelTab } from './components/expanded-panel';
+import { SignalBar, type BeadState } from './components/signal-bar';
 import styles from './styles/bar.module.css';
 
 const PAGE_SIZE = 100;
@@ -45,7 +46,6 @@ export function BarApp({ store }: { store?: BarStore }) {
     ? cache?.items.find((task) => task.workItemId === focus.workItemId)
     : undefined;
   const hasScope = state?.scope !== null && state?.scope !== undefined;
-  const connection = state?.connection.status ?? 'disconnected';
   const hasWarnings = (state?.warnings.length ?? 0) > 0;
   const tasks = useMemo(
     () => orderTasks(cache?.items ?? [], focus?.workItemId),
@@ -90,7 +90,7 @@ export function BarApp({ store }: { store?: BarStore }) {
       return;
     }
     restoreBarFocus.current = false;
-    document.querySelector<HTMLButtonElement>('[aria-label="Expandir painel"]')?.focus();
+    document.querySelector<HTMLButtonElement>('[aria-label^="AWA —"]')?.focus();
   }, [expanded]);
 
   useEffect(() => {
@@ -193,28 +193,23 @@ export function BarApp({ store }: { store?: BarStore }) {
   }
 
   const title = focus ? (focusedTask?.title ?? `#${focus.workItemId}`) : 'Nenhuma task em foco';
-  const meta = focus
-    ? `#${focus.workItemId} · ${focusedTask?.state ?? 'Em foco'}`
-    : hasScope
-      ? 'Escolha uma task na lista'
-      : 'Conecte-se para começar';
   const tone = focusedTask ? stateTone(focusedTask.category) : hasScope ? 'muted' : 'neutral';
+  const bead = beadState(focus !== null, focus?.suspended ?? false, hasWarnings, tone);
+  const signalLabel = focus
+    ? `AWA — em foco, ${title}, ${formatDuration(focus.totalMs)}. Abrir painel`
+    : `AWA — ${hasScope ? 'nenhuma task em foco' : 'sem conexão'}. Abrir painel`;
 
   return (
     <main className={styles.shell} data-expanded={expanded ? 'true' : undefined}>
-      <CompactBar
-        title={title}
-        meta={meta}
-        tone={tone}
-        focus={focus}
-        ticks={bar.ticks}
-        connection={connection}
-        hasWarnings={hasWarnings}
-        expanded={expanded}
-        loading={snapshot.status === 'loading'}
-        onToggleExpanded={toggleExpanded}
-        onOpenSettings={openSettings}
-      />
+      {expanded ? null : (
+        <SignalBar
+          bead={bead}
+          expanded={expanded}
+          loading={snapshot.status === 'loading'}
+          label={signalLabel}
+          onToggleExpanded={toggleExpanded}
+        />
+      )}
 
       {expanded ? (
         state ? (
@@ -277,4 +272,22 @@ export function orderTasks(
     return [...items];
   }
   return [focused, ...items.slice(0, index), ...items.slice(index + 1)];
+}
+
+function beadState(
+  hasFocus: boolean,
+  suspended: boolean,
+  hasWarnings: boolean,
+  tone: ReturnType<typeof stateTone>,
+): BeadState {
+  if (hasWarnings) {
+    return 'danger';
+  }
+  if (!hasFocus) {
+    return 'idle';
+  }
+  if (suspended) {
+    return 'paused';
+  }
+  return tone === 'success' ? 'done' : 'focus';
 }
