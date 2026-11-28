@@ -66,6 +66,7 @@ export class SnapshotComposer {
       cache: this.options.gateway.getCache(),
       pendingTransition: common.pendingTransition,
       warnings: common.warnings,
+      anchor: this.options.store.getConfig().barAnchor,
     };
   }
 

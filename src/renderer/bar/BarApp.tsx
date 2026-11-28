@@ -200,7 +200,11 @@ export function BarApp({ store }: { store?: BarStore }) {
     : `AWA — ${hasScope ? 'nenhuma task em foco' : 'sem conexão'}. Abrir painel`;
 
   return (
-    <main className={styles.shell} data-expanded={expanded ? 'true' : undefined}>
+    <main
+      className={styles.shell}
+      data-expanded={expanded ? 'true' : undefined}
+      data-anchor={state?.anchor ?? 'top'}
+    >
       {expanded ? null : (
         <SignalBar
           bead={bead}

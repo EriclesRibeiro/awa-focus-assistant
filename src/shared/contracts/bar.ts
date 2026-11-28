@@ -1,5 +1,6 @@
 import type { AdoWarning, CacheView, ConnectionView } from '../domain/ado';
 import type { FocusSnapshot } from '../domain/focus';
+import type { BarAnchor } from '../domain/window';
 
 export interface PendingTransitionView {
   workItemId: number;
@@ -32,6 +33,8 @@ export interface BarState {
   cache: CacheView;
   pendingTransition: PendingTransitionView | null;
   warnings: WarningView[];
+  /** Borda em que a barra encosta; o renderer usa para saber qual lado é reto. */
+  anchor: BarAnchor;
 }
 
 export interface BarBootstrap {

@@ -101,6 +101,18 @@ describe('BarApp', () => {
     });
   });
 
+  it('marks the shell with the anchor from state', async () => {
+    const fake = createFakeAwa({
+      bootstrap: createBootstrap({
+        state: createBarState({ anchor: 'left' }),
+      }),
+    });
+    const { container } = renderBar(fake);
+    await screen.findByRole('button', { name: /AWA —/ });
+
+    expect(container.querySelector('main')?.getAttribute('data-anchor')).toBe('left');
+  });
+
   it('selects a task and opens its details', async () => {
     const fake = createFakeAwa();
     renderBar(fake, 584);
