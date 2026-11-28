@@ -12,7 +12,11 @@ const SCOPE: PersistedScope = {
   scopeKey: 'contoso',
   projectKey: 'portal',
 };
-const CONFIG = { automationEnabled: true, globalShortcut: null };
+const CONFIG = {
+  automationEnabled: true,
+  globalShortcut: null,
+  barAnchor: 'top',
+} as const;
 const NOW = '2026-11-20T12:00:00.000Z';
 
 interface ContractHarness {

@@ -39,6 +39,7 @@ function createDeps(): ChannelDeps {
       getConfig: vi.fn(() => ({
         automationEnabled: true,
         globalShortcut: null,
+        barAnchor: 'top' as const,
       })),
       getPendingTransition: vi.fn(() => null),
       status: vi.fn(() => ({
@@ -61,6 +62,7 @@ function createDeps(): ChannelDeps {
     getVersion: vi.fn(() => '0.1.0'),
     getPlatform: vi.fn(() => 'win32'),
     onMode: vi.fn(),
+    onAnchorChange: vi.fn(),
     onShortcutChange: vi.fn().mockResolvedValue(undefined),
     logger: new RecordingLogger(),
   };

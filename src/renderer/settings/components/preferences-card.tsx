@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { SettingsState } from '@shared/contracts/settings';
+import type { BarAnchor } from '@shared/domain/window';
 import { Button } from '../../shared/components/button';
 import { InlineError } from '../../shared/components/inline-error';
 import { StatusDot } from '../../shared/components/status-dot';
@@ -12,9 +13,16 @@ import type { SettingsStore } from '../../shared/stores/settings-store';
 import { ShortcutRecorder } from './shortcut-recorder';
 import styles from '../styles/settings.module.css';
 
+const ANCHORS: ReadonlyArray<{ value: BarAnchor; label: string }> = [
+  { value: 'top', label: 'Topo' },
+  { value: 'left', label: 'Esquerda' },
+  { value: 'right', label: 'Direita' },
+];
+
 export function PreferencesCard({ state, store }: { state: SettingsState; store: SettingsStore }) {
   const [automation, setAutomation] = useState(state.config.automationEnabled);
   const [shortcut, setShortcut] = useState(state.config.globalShortcut);
+  const [anchor, setAnchor] = useState<BarAnchor>(state.config.barAnchor);
   const [notice, setNotice] = useState<string | null>(null);
 
   const command = useCommand((input: Parameters<SettingsStore['save']>[0]) => store.save(input));
@@ -23,6 +31,7 @@ export function PreferencesCard({ state, store }: { state: SettingsState; store:
   const resetDrafts = (): void => {
     setAutomation(state.config.automationEnabled);
     setShortcut(state.config.globalShortcut);
+    setAnchor(state.config.barAnchor);
     setNotice(null);
   };
 
@@ -36,6 +45,7 @@ export function PreferencesCard({ state, store }: { state: SettingsState; store:
     const result = await command.run({
       automationEnabled: automation,
       globalShortcut: shortcut,
+      barAnchor: anchor,
       commandId: newCommandId(),
     });
     if (result?.ok) {
@@ -84,6 +94,49 @@ export function PreferencesCard({ state, store }: { state: SettingsState; store:
             setNotice(null);
           }}
         />
+      </div>
+
+      <div className={styles.preferenceBlock}>
+        <p className={styles.groupLabel}>Posição da barra</p>
+        <div className={styles.anchorTiles} role="group" aria-label="Posição da barra">
+          {ANCHORS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              className={styles.anchorTile}
+              data-selected={anchor === option.value ? 'true' : undefined}
+              aria-pressed={anchor === option.value}
+              disabled={pending}
+              onClick={() => {
+                setAnchor(option.value);
+                setNotice(null);
+              }}
+            >
+              <svg width="42" height="28" viewBox="0 0 42 28" fill="none" aria-hidden="true">
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width="41"
+                  height="27"
+                  rx="4"
+                  fill="#0d1319"
+                  stroke={anchor === option.value ? '#2f5f7f' : '#33414f'}
+                />
+                {option.value === 'top' ? (
+                  <rect x="15" y="1" width="12" height="4" rx="1" fill="#f2c36b" />
+                ) : null}
+                {option.value === 'left' ? (
+                  <rect x="1" y="10" width="4" height="8" rx="1" fill="#f2c36b" />
+                ) : null}
+                {option.value === 'right' ? (
+                  <rect x="37" y="10" width="4" height="8" rx="1" fill="#f2c36b" />
+                ) : null}
+              </svg>
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className={styles.note}>Na direita a barra pode encostar no scrollbar.</p>
       </div>
 
       <div className={styles.formActions}>

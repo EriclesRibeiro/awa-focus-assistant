@@ -1120,7 +1120,7 @@ function createEmptyState(now: string, appVersion: string): StateDoc {
       lastWriter: 'init',
     },
     scope: null,
-    config: { automationEnabled: true, globalShortcut: null },
+    config: { automationEnabled: true, globalShortcut: null, barAnchor: 'top' },
     focus: null,
     pendingTransition: null,
     notices: [],

@@ -119,7 +119,7 @@ export class FakeFocusPort implements FocusPort {
 }
 
 export class FakeConfigPort implements ConfigPort {
-  config: PersistedConfig = { automationEnabled: true, globalShortcut: null };
+  config: PersistedConfig = { automationEnabled: true, globalShortcut: null, barAnchor: 'top' };
 
   automationEnabled(): boolean {
     return this.config.automationEnabled;

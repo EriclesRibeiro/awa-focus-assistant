@@ -1,5 +1,6 @@
 import type { ConnectionView } from '../domain/ado';
 import type { PersistedConfig } from '../domain/store';
+import type { BarAnchor } from '../domain/window';
 import type { PendingTransitionView, ScopeView, WarningView } from './bar';
 
 export interface SettingsConnectInput {
@@ -17,6 +18,7 @@ export interface SettingsRenewPatInput {
 export interface SettingsSaveInput {
   automationEnabled?: boolean;
   globalShortcut?: string | null;
+  barAnchor?: BarAnchor;
   commandId: string;
 }
 

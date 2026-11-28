@@ -82,6 +82,7 @@ interface BridgeHarness {
   openExternal: ReturnType<typeof vi.fn>;
   onMode: ReturnType<typeof vi.fn>;
   onShortcutChange: ReturnType<typeof vi.fn>;
+  onAnchorChange: ReturnType<typeof vi.fn>;
   logger: RecordingLogger;
   clock: FakeClock;
   stateListener: () => void;
@@ -146,6 +147,7 @@ function createFakeStore() {
   let config: PersistedConfig = {
     automationEnabled: true,
     globalShortcut: null,
+    barAnchor: 'top',
   };
   const store = {
     getScope: vi.fn<() => PersistedScope | null>(() => SCOPE),
@@ -207,6 +209,7 @@ function createHarness(
   const openExternal = vi.fn().mockResolvedValue(undefined);
   const onMode = vi.fn();
   const onShortcutChange = vi.fn().mockResolvedValue(undefined);
+  const onAnchorChange = vi.fn();
   const logger = new RecordingLogger();
   const clock = new FakeClock();
 
@@ -226,6 +229,7 @@ function createHarness(
     getPlatform: () => 'win32',
     ...(options.onMode === false ? {} : { onMode }),
     ...(options.onShortcutChange === false ? {} : { onShortcutChange }),
+    onAnchorChange,
   });
 
   const bar = new FakeSender(1, 'bar');
@@ -260,6 +264,7 @@ function createHarness(
     openExternal,
     onMode,
     onShortcutChange,
+    onAnchorChange,
     logger,
     clock,
     stateListener: stateListener ?? (() => undefined),
@@ -474,6 +479,7 @@ describe('IPC bridge', () => {
     expect(harness.store.saveConfig).toHaveBeenCalledWith({
       automationEnabled: false,
       globalShortcut: null,
+      barAnchor: 'top',
     });
 
     await expect(
@@ -490,6 +496,25 @@ describe('IPC bridge', () => {
       ...SCOPE,
       project: 'Other',
       projectKey: 'other',
+    });
+  });
+
+  it('applies the bar anchor before saving', async () => {
+    const harness = createHarness();
+
+    await expect(
+      harness.invoke(
+        'settings:save',
+        { barAnchor: 'left', commandId: 'cmd-anchor' },
+        harness.settings,
+      ),
+    ).resolves.toMatchObject({ ok: true });
+
+    expect(harness.onAnchorChange).toHaveBeenCalledWith('left');
+    expect(harness.store.saveConfig).toHaveBeenCalledWith({
+      automationEnabled: true,
+      globalShortcut: null,
+      barAnchor: 'left',
     });
   });
 
@@ -894,6 +919,7 @@ describe('IPC bridge', () => {
     expect(harness.store.saveConfig).toHaveBeenCalledWith({
       automationEnabled: true,
       globalShortcut: 'Ctrl+Shift+F2',
+      barAnchor: 'top',
     });
 
     harness.store.saveConfig.mockResolvedValueOnce({

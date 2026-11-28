@@ -3,7 +3,7 @@ import type { AppInfo } from '@shared/contracts/app';
 import type { BarBootstrap } from '@shared/contracts/bar';
 import type { Logger } from '@shared/contracts/logging';
 import type { SettingsState } from '@shared/contracts/settings';
-import type { BarMode } from '@shared/domain/window';
+import type { BarAnchor, BarMode } from '@shared/domain/window';
 import type {
   CacheView,
   ConnectionView,
@@ -87,6 +87,7 @@ export interface ChannelDeps {
   getPlatform: () => string;
   onMode: (displayId: string | null, mode: BarMode) => void;
   onShortcutChange: (accelerator: string | null) => Promise<void>;
+  onAnchorChange: (anchor: BarAnchor) => void;
   logger: Logger;
 }
 
@@ -301,6 +302,7 @@ export function createChannelDefinitions(
       schema: z.strictObject({
         automationEnabled: z.boolean().optional(),
         globalShortcut: z.string().min(1).max(64).nullable().optional(),
+        barAnchor: z.enum(['top', 'left', 'right']).optional(),
         commandId: command,
       }),
       rateClass: 'mutating',
@@ -308,23 +310,33 @@ export function createChannelDefinitions(
         const input = request as {
           automationEnabled?: boolean;
           globalShortcut?: string | null;
+          barAnchor?: BarAnchor;
         };
         const current = deps.store.getConfig();
         const nextShortcut =
           input.globalShortcut === undefined ? current.globalShortcut : input.globalShortcut;
         const shortcutChanged = nextShortcut !== current.globalShortcut;
+        const nextAnchor = input.barAnchor ?? current.barAnchor;
+        const anchorChanged = nextAnchor !== current.barAnchor;
 
         if (shortcutChanged) {
           await deps.onShortcutChange(nextShortcut);
+        }
+        if (anchorChanged) {
+          deps.onAnchorChange(nextAnchor);
         }
 
         const outcome = await deps.store.saveConfig({
           automationEnabled: input.automationEnabled ?? current.automationEnabled,
           globalShortcut: nextShortcut,
+          barAnchor: nextAnchor,
         });
         if (!outcome.persisted) {
           if (shortcutChanged) {
             await deps.onShortcutChange(current.globalShortcut).catch(() => undefined);
+          }
+          if (anchorChanged) {
+            deps.onAnchorChange(current.barAnchor);
           }
           throw new IpcFailure(
             outcome.warning?.code ?? 'STORE_WRITE_FAILED',
