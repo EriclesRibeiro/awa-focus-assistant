@@ -123,7 +123,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 | `pnpm test:contract` | Contratos de borda: IPC, preload, FocusStorePort e canais | CI | Implementado |
 | `pnpm test:security` | Superfície do preload e CSP | CI | Implementado |
 | `pnpm test:crash` | Injeção de falha no store e reabertura | CI (fase 1) | Parcial (fase 1) |
-| `pnpm test:perf` | 10 mil sessões/logs e 500 work items no fake | CI | Implementado |
+| `pnpm test:perf` | 10 mil sessões/logs e 500 work items no fake | Manual/tag | Implementado |
 | `pnpm build` | electron-vite build de main/preload/bar/settings | CI | Implementado |
 | `pnpm package` | build + electron-builder NSIS x64 + `verify:package` | Manual/tag | Implementado |
 | `pnpm verify:package` | Confere asar, keyring nativo, ícones, HTML e instalador | Manual | Implementado |
@@ -174,7 +174,7 @@ A fase 1 adiciona `src/main/focus`, `src/main/persistence`, `src/main/bootstrap`
 - Sem rede: `fetch` mockado ou proibido nos testes unitários.
 - `FakeAwa` em `tests/helpers/fake-awa.ts`; `FakeClock`, `FakeTimerPort`, `InMemoryFocusStore` e `RecordingLogger` em `tests/focus/helpers`.
 - `pnpm test:coverage` usa V8 e gera `text` + `lcov`; baseline global 80% linhas / 70% branches. `src/main/focus/**`, `src/main/persistence/**`, `src/main/logging/**`, `src/main/secrets/**` e `src/main/azure/**` exigem 90/85; `src/main/ipc/**` e `src/preload/api.ts` exigem 90/80.
-- Timeouts curtos; testes de performance com `performance.now()` e p95. Os alvos do LLD (150/100/20 ms p95 em `persistence.md` §9.4) valem localmente; o CI usa 25% de tolerância e melhor de 3 rodadas para o runner Windows compartilhado.
+- Timeouts curtos; testes de performance com `performance.now()` e p95. Os alvos do LLD (150/100/20 ms p95 em `persistence.md` §9.4) valem localmente; o CI usa 25% de tolerância e melhor de 3 rodadas, mas o runner Windows compartilhado ainda varia mais de 2× — por isso `test:perf` ficou fora do gate de PR e roda em `workflow_dispatch` e tag.
 
 ### 5.5 ESLint/Prettier
 
@@ -293,8 +293,9 @@ Na etapa 2, o diretório e as convenções existem; as fixtures listadas entram 
 - Job `verify` em `windows-latest`:
   - checkout, pnpm 12.21.0 via action, Node 24 via `.node-version` e cache do pnpm;
   - `pnpm install --frozen-lockfile`;
-  - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm test:perf`, `pnpm build`;
+  - `pnpm format:check`, `pnpm verify`, `pnpm test:coverage`, `pnpm build`;
   - upload de `out/` como artefato.
+- Job `Performance (manual/tag)` em `workflow_dispatch` ou tag `v*`: roda `pnpm test:perf`. Fora do gate de PR porque o p95 em runner compartilhado varia mais que a tolerância de 25%; mudanças em timer, store ou logger devem rodar `pnpm test:perf` localmente.
 - Job `Package (tag/manual)` em `workflow_dispatch` ou tag `v*`: roda `pnpm package` e publica o NSIS + blockmap.
 - Sem code signing e sem auto-update.
 - O smoke do `@napi-rs/keyring` é manual no app empacotado (etapa 3).

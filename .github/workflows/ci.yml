@@ -38,8 +38,6 @@ jobs:
         run: pnpm verify
       - name: Coverage
         run: pnpm test:coverage
-      - name: Performance
-        run: pnpm test:perf
       - name: Build
         run: pnpm build
       - name: Upload build output
@@ -48,6 +46,27 @@ jobs:
           name: awa-out
           path: out/
           retention-days: 7
+
+  performance:
+    name: Performance (manual/tag)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.21.0
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Performance
+        run: pnpm test:perf
 
   package:
     name: Package (tag/manual)
