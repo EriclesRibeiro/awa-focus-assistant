@@ -29,6 +29,8 @@ export interface ExpandedPanelProps {
   warningBusyId: string | null;
   actionError: string | null;
   onTab: (tab: PanelTab) => void;
+  onTogglePause: () => void;
+  pauseBusy: boolean;
   onShowMore: () => void;
   onSelect: (workItemId: number) => void;
   onOpenSettings: () => void;
@@ -51,6 +53,8 @@ export function ExpandedPanel({
   warningBusyId,
   actionError,
   onTab,
+  onTogglePause,
+  pauseBusy,
   onShowMore,
   onSelect,
   onOpenSettings,
@@ -91,6 +95,27 @@ export function ExpandedPanel({
           </h1>
         </div>
         <PanelTimer focus={focusView} ticks={ticks} />
+        {focusView ? (
+          <button
+            type="button"
+            className={styles.pauseButton}
+            aria-label={focusView.suspended ? 'Retomar sessão' : 'Pausar sessão'}
+            aria-pressed={focusView.suspended}
+            disabled={pauseBusy}
+            onClick={onTogglePause}
+          >
+            {focusView.suspended ? (
+              <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 4l12 8-12 8z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg width="10" height="12" viewBox="0 0 9 11" aria-hidden="true">
+                <rect x="0" y="0" width="3" height="11" rx="1" fill="currentColor" />
+                <rect x="6" y="0" width="3" height="11" rx="1" fill="currentColor" />
+              </svg>
+            )}
+          </button>
+        ) : null}
         <button
           type="button"
           className={styles.closeButton}

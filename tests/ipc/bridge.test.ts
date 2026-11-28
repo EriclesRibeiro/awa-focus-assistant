@@ -83,6 +83,7 @@ interface BridgeHarness {
   onMode: ReturnType<typeof vi.fn>;
   onShortcutChange: ReturnType<typeof vi.fn>;
   onAnchorChange: ReturnType<typeof vi.fn>;
+  onSetPaused: ReturnType<typeof vi.fn>;
   logger: RecordingLogger;
   clock: FakeClock;
   stateListener: () => void;
@@ -210,6 +211,7 @@ function createHarness(
   const onMode = vi.fn();
   const onShortcutChange = vi.fn().mockResolvedValue(undefined);
   const onAnchorChange = vi.fn();
+  const onSetPaused = vi.fn().mockResolvedValue(undefined);
   const logger = new RecordingLogger();
   const clock = new FakeClock();
 
@@ -230,6 +232,7 @@ function createHarness(
     ...(options.onMode === false ? {} : { onMode }),
     ...(options.onShortcutChange === false ? {} : { onShortcutChange }),
     onAnchorChange,
+    onSetPaused,
   });
 
   const bar = new FakeSender(1, 'bar');
@@ -265,6 +268,7 @@ function createHarness(
     onMode,
     onShortcutChange,
     onAnchorChange,
+    onSetPaused,
     logger,
     clock,
     stateListener: stateListener ?? (() => undefined),
@@ -499,6 +503,20 @@ describe('IPC bridge', () => {
     });
   });
 
+  it('pauses and resumes the session from the bar channel', async () => {
+    const harness = createHarness();
+
+    await expect(
+      harness.invoke('focus:setPaused', { paused: true }, harness.bar),
+    ).resolves.toMatchObject({ ok: true });
+    expect(harness.onSetPaused).toHaveBeenCalledWith(true);
+
+    await expect(
+      harness.invoke('focus:setPaused', { paused: false }, harness.bar),
+    ).resolves.toMatchObject({ ok: true });
+    expect(harness.onSetPaused).toHaveBeenLastCalledWith(false);
+  });
+
   it('applies the bar anchor before saving', async () => {
     const harness = createHarness();
 
@@ -606,7 +624,7 @@ describe('IPC bridge', () => {
 
     expect(harness.bridge.channels()).toContain('bar:getState');
     expect(harness.bridge.channels()).toContain('settings:connect');
-    expect(harness.bridge.channels()).toHaveLength(17);
+    expect(harness.bridge.channels()).toHaveLength(18);
 
     harness.bridge.shutdown();
     harness.bridge.publishState();

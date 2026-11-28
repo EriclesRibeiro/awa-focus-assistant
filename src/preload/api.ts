@@ -26,6 +26,7 @@ export const PRELOAD_CHANNELS = {
   cacheRefresh: 'cache:refresh',
   detailsGet: 'details:get',
   barSetMode: 'bar:setMode',
+  focusSetPaused: 'focus:setPaused',
   retryTransition: 'warning:retryTransition',
   workItemOpen: 'workitem:open',
   barOpenSettings: 'bar:openSettings',
@@ -78,6 +79,10 @@ export function createAwaApi(ipcRenderer: AwaIpcInvoker): AwaApi {
     setMode: (mode: BarMode) =>
       invoke<{ mode: BarMode }>(PRELOAD_CHANNELS.barSetMode, {
         mode,
+      }),
+    setPaused: (paused: boolean) =>
+      invoke<{ paused: boolean }>(PRELOAD_CHANNELS.focusSetPaused, {
+        paused,
       }),
     retryTransition: () => invoke<{ attempted: boolean }>(PRELOAD_CHANNELS.retryTransition),
     openWorkItem: (workItemId: number) =>

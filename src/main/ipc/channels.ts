@@ -86,6 +86,7 @@ export interface ChannelDeps {
   getVersion: () => string;
   getPlatform: () => string;
   onMode: (displayId: string | null, mode: BarMode) => void;
+  onSetPaused: (paused: boolean) => Promise<void>;
   onShortcutChange: (accelerator: string | null) => Promise<void>;
   onAnchorChange: (anchor: BarAnchor) => void;
   logger: Logger;
@@ -104,6 +105,7 @@ export const CHANNEL_NAMES = [
   'cache:refresh',
   'details:get',
   'bar:setMode',
+  'focus:setPaused',
   'warning:retryTransition',
   'workitem:open',
   'bar:openSettings',
@@ -211,6 +213,17 @@ export function createChannelDefinitions(
         await deps.gateway.onUserInteraction('expand');
         void deps.gateway.refreshCache('expand').catch(() => undefined);
         return { mode: input.mode };
+      },
+    },
+    {
+      name: 'focus:setPaused',
+      roles: ['bar'],
+      schema: z.strictObject({ paused: z.boolean() }),
+      rateClass: 'mutating',
+      handler: async (_context, request) => {
+        const input = request as { paused: boolean };
+        await deps.onSetPaused(input.paused);
+        return { paused: input.paused };
       },
     },
     {

@@ -30,6 +30,7 @@ export interface AwaApi {
     refresh(reason: 'open' | 'expand' | 'manual'): Promise<IpcResult<RefreshResult>>;
     getDetails(workItemId: number): Promise<IpcResult<DetailsResult>>;
     setMode(mode: BarMode): Promise<IpcResult<{ mode: BarMode }>>;
+    setPaused(paused: boolean): Promise<IpcResult<{ paused: boolean }>>;
     retryTransition(): Promise<IpcResult<{ attempted: boolean }>>;
     openWorkItem(workItemId: number): Promise<IpcResult<{ opened: boolean }>>;
     openSettings(): Promise<IpcResult<{ opened: boolean }>>;
