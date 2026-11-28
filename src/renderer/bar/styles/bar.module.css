@@ -858,3 +858,32 @@
     background: linear-gradient(180deg, #f2c36b59, #7cc7ff26 58%, transparent);
   }
 }
+
+/* Bordas por âncora: o lado reto é o que encosta na tela. */
+@media (orientation: portrait) {
+  .shell[data-anchor='right'] .signal {
+    border-right: 0;
+    border-left: 1px solid #232c37;
+    border-radius: 10px 0 0 10px;
+  }
+}
+
+.shell[data-anchor='left'] .panel {
+  border-left: 0;
+  border-radius: 0 14px 14px 0;
+}
+
+.shell[data-anchor='right'] .panel {
+  border-right: 0;
+  border-radius: 14px 0 0 14px;
+}
+
+.shell[data-anchor='top'] .panel {
+  border-top: 0;
+}
+
+/* As abas não usam o hover do botão ghost: o indicador é o sublinhado. */
+.tab:hover:not(:disabled) {
+  color: var(--color-text);
+  background: transparent;
+}

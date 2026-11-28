@@ -74,6 +74,7 @@ export function createBarState(overrides: Partial<BarState> = {}): BarState {
     },
     pendingTransition: null,
     warnings: [],
+    anchor: 'top',
     ...overrides,
   };
 }

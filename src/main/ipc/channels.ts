@@ -322,9 +322,6 @@ export function createChannelDefinitions(
         if (shortcutChanged) {
           await deps.onShortcutChange(nextShortcut);
         }
-        if (anchorChanged) {
-          deps.onAnchorChange(nextAnchor);
-        }
 
         const outcome = await deps.store.saveConfig({
           automationEnabled: input.automationEnabled ?? current.automationEnabled,
@@ -335,14 +332,15 @@ export function createChannelDefinitions(
           if (shortcutChanged) {
             await deps.onShortcutChange(current.globalShortcut).catch(() => undefined);
           }
-          if (anchorChanged) {
-            deps.onAnchorChange(current.barAnchor);
-          }
           throw new IpcFailure(
             outcome.warning?.code ?? 'STORE_WRITE_FAILED',
             'Não foi possível salvar a configuração.',
             false,
           );
+        }
+        // Aplicada depois de persistir: o estado publicado já lê a âncora nova do store.
+        if (anchorChanged) {
+          deps.onAnchorChange(nextAnchor);
         }
         return deps.composer.composeSettings();
       },
