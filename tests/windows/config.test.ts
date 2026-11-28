@@ -128,4 +128,21 @@ describe('resolveWindowConfig', () => {
       partition: 'awa-ui',
     });
   });
+
+  it('accepts the bar anchor from the environment', () => {
+    expect(
+      resolveWindowConfig({ AWA_BAR_ANCHOR: 'left' }, { ...PATHS, devRendererUrl: null }).layout
+        .anchor,
+    ).toBe('left');
+
+    expect(
+      resolveWindowConfig({ AWA_BAR_ANCHOR: 'right' }, { ...PATHS, devRendererUrl: null }).layout
+        .anchor,
+    ).toBe('right');
+
+    expect(
+      resolveWindowConfig({ AWA_BAR_ANCHOR: 'diagonal' }, { ...PATHS, devRendererUrl: null }).layout
+        .anchor,
+    ).toBe('top');
+  });
 });

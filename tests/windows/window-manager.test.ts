@@ -49,12 +49,12 @@ function createHarness(
     clock,
     layout: {
       anchor: 'top',
-      signalWidth: 460,
-      signalHeight: 56,
+      signalWidth: 64,
+      signalHeight: 28,
       panelWidth: 460,
       panelHeight: 584,
       minPanelHeight: 264,
-      topOffset: 20,
+      topOffset: 4,
       edgeOffset: 4,
       rightInset: 18,
     },
@@ -98,10 +98,10 @@ describe('WindowManager', () => {
 
     expect(harness.factory.bars).toHaveLength(1);
     expect(harness.factory.bars[0]?.bounds).toEqual({
-      x: 730,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 928,
+      y: 4,
+      width: 64,
+      height: 28,
     });
     expect(harness.factory.bars[0]?.visible).toBe(true);
     expect(harness.factory.bars[0]?.loaded).toBe(true);
@@ -130,16 +130,16 @@ describe('WindowManager', () => {
     expect(harness.factory.bars).toHaveLength(2);
     expect(harness.factory.bars.map((bar) => bar.displayId)).toEqual(['1', '2']);
     expect(harness.factory.bars[0]?.bounds).toEqual({
-      x: 730,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 928,
+      y: 4,
+      width: 64,
+      height: 28,
     });
     expect(harness.factory.bars[1]?.bounds).toEqual({
-      x: 2650,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 2848,
+      y: 4,
+      width: 64,
+      height: 28,
     });
     expect(harness.manager.barEntries()).toHaveLength(2);
   });
@@ -197,10 +197,10 @@ describe('WindowManager', () => {
     ]);
 
     expect(harness.factory.bars[0]?.bounds).toEqual({
-      x: 1050,
-      y: 20,
-      width: 460,
-      height: 56,
+      x: 1248,
+      y: 4,
+      width: 64,
+      height: 28,
     });
     expect(harness.logger.records.some((record) => record.event === 'window.display.metrics')).toBe(
       true,
@@ -217,7 +217,7 @@ describe('WindowManager', () => {
 
     harness.manager.setExpanded('1', true);
 
-    expect(harness.factory.bars[0]?.bounds.height).toBe(260);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(276);
   });
 
   it('toggles bars without recreating windows and resets the expansion', async () => {
@@ -229,7 +229,7 @@ describe('WindowManager', () => {
     harness.manager.toggleBars();
 
     expect(harness.factory.bars[0]?.visible).toBe(false);
-    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(28);
     expect(harness.registry.visibleBars()).toEqual([]);
     expect(harness.manager.barEntries()[0]?.expanded).toBe(false);
 
@@ -256,7 +256,7 @@ describe('WindowManager', () => {
 
     harness.manager.setExpanded('2', true);
 
-    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(28);
     expect(harness.factory.bars[1]?.bounds.height).toBe(584);
     expect(harness.manager.barEntries().filter((entry) => entry.expanded)).toHaveLength(1);
     expect(harness.manager.barEntries()[0]?.expanded).toBe(false);
@@ -333,7 +333,7 @@ describe('WindowManager', () => {
     expect(harness.factory.settings[0]?.focused).toBe(true);
     expect(harness.factory.settings[0]?.bounds).toEqual({
       x: 700,
-      y: 84,
+      y: 40,
       width: 520,
       height: 600,
     });
@@ -357,7 +357,7 @@ describe('WindowManager', () => {
     harness.manager.openSettings('1');
 
     expect(harness.manager.barEntries()[0]?.expanded).toBe(false);
-    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(28);
     expect(harness.factory.settings[0]?.focused).toBe(true);
   });
 
@@ -373,7 +373,7 @@ describe('WindowManager', () => {
 
     expect(harness.factory.settings[0]?.bounds).toEqual({
       x: 2620,
-      y: 84,
+      y: 40,
       width: 520,
       height: 600,
     });
@@ -665,6 +665,48 @@ describe('window manager - session visibility', () => {
     harness.manager.setSessionActive(true);
 
     expect(harness.factory.bars[0]?.visible).toBe(true);
-    expect(harness.factory.bars[0]?.bounds.height).toBe(56);
+    expect(harness.factory.bars[0]?.bounds.height).toBe(28);
+  });
+});
+
+describe('window manager - anchor', () => {
+  it('repositions every bar when the anchor changes', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+
+    harness.manager.setAnchor('left');
+
+    expect(harness.factory.bars[0]?.bounds).toEqual({
+      x: 4,
+      y: 488,
+      width: 28,
+      height: 64,
+    });
+
+    harness.manager.setAnchor('top');
+
+    expect(harness.factory.bars[0]?.bounds).toEqual({
+      x: 928,
+      y: 4,
+      width: 64,
+      height: 28,
+    });
+  });
+
+  it('keeps the expanded panel bounds correct after a change', async () => {
+    const harness = createHarness();
+    await harness.manager.start(null);
+    markReady(harness);
+    harness.manager.setExpanded('1', true);
+
+    harness.manager.setAnchor('left');
+
+    expect(harness.factory.bars[0]?.bounds).toEqual({
+      x: 4,
+      y: 228,
+      width: 460,
+      height: 584,
+    });
   });
 });
