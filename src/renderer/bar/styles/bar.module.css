@@ -654,8 +654,10 @@
   flex: none;
   gap: 8px;
   align-items: center;
-  width: 100%;
+  width: 64px;
+  max-width: 100%;
   height: 28px;
+  margin: 0 auto;
   padding: 0 10px;
   overflow: hidden;
   cursor: pointer;
@@ -823,7 +825,7 @@
 }
 
 .tabs {
-  padding: 0 16px;
+  padding: 8px 16px 0;
   margin-top: 0;
 }
 
@@ -984,4 +986,341 @@
 .shell[data-anchor='top'] .panel {
   border-top: 0;
   border-radius: 0 0 14px 14px;
+}
+
+/* Ajuste de percepção: wipe mais longo e com deslocamento real do ponto. */
+@keyframes bead-swap {
+  0% {
+    opacity: 0.2;
+    transform: translateX(-14px) scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(2px) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes thread-wipe {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.signal[data-swap='true'] .bead {
+  animation: bead-swap 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.signal[data-swap='true'] .thread {
+  animation: thread-wipe 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Abertura do painel: suaviza o salto de resize, que não é animável. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  animation: panel-in 240ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+/* Precisa vir depois das regras acima para vencer a cascata. */
+@media (prefers-reduced-motion: reduce) {
+  .signal[data-swap='true'] .bead,
+  .signal[data-swap='true'] .thread,
+  .panel {
+    animation: none;
+  }
+}
+
+/* Ajuste 2: o ease-out-expo entregava tudo no primeiro terço. Curva simétrica distribui o curso. */
+.signal[data-swap='true'] .bead {
+  animation: bead-swap 900ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.signal[data-swap='true'] .thread {
+  animation: thread-wipe 900ms cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+/* Entrada do sinal: confirma que o painel fechou, sem reusar o wipe (que significa troca de task). */
+/* Opacidade sozinha não se vê num elemento escuro sobre fundo escuro: o sinal desdobra da borda. */
+@keyframes signal-in {
+  from {
+    opacity: 0.4;
+    transform: scaleY(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.signal {
+  transform-origin: top center;
+  animation: signal-in 360ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal {
+    animation: none;
+  }
+}
+
+/* O painel não pode deslizar inteiro (a janela é a superfície e apareceria o desktop),
+   então o conteúdo é que entra: header desce, corpo sobe. */
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes body-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panelHeader {
+  animation: header-in 600ms cubic-bezier(0.22, 0.9, 0.24, 1) 100ms backwards;
+}
+
+.tabs,
+.warnings,
+.panelBody,
+.panelFooter {
+  animation: body-in 700ms cubic-bezier(0.22, 0.9, 0.24, 1) 160ms backwards;
+}
+
+@media (orientation: portrait) {
+  .signal {
+    transform-origin: left center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelHeader,
+  .tabs,
+  .warnings,
+  .panelBody,
+  .panelFooter {
+    animation: none;
+  }
+}
+
+/* Gaveta: a janela salta para 460x588 (setBounds não anima), mas a SUPERFÍCIE nasce do tamanho
+   da pílula e cresce por transform. Como a janela é transparente, o olho vê o painel crescendo. */
+.panel {
+  position: relative;
+  background: transparent;
+  border: 0;
+  animation: none;
+}
+
+.panelSurface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  transform-origin: top center;
+  animation: surface-grow 2000ms cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+
+@keyframes surface-grow {
+  from {
+    opacity: 0.5;
+    transform: scale(0.14, 0.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+.panel > :not(.panelSurface) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Com a superfície carregando a sensação, o conteúdo só aparece: sem deslizar por cima dela. */
+.panelHeader,
+.tabs,
+.warnings,
+.panelBody,
+.panelFooter {
+  animation: content-in 600ms ease-out 1400ms backwards;
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Topo e laterais: o raio da superfície acompanha a âncora. */
+.shell[data-anchor='left'] .panelSurface {
+  border-left: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 14px 14px 0;
+}
+
+.shell[data-anchor='right'] .panelSurface {
+  border-right: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 14px 0 0 14px;
+}
+
+.shell[data-anchor='left'] .panelSurface,
+.shell[data-anchor='right'] .panelSurface {
+  transform-origin: left center;
+}
+
+.shell[data-anchor='right'] .panelSurface {
+  transform-origin: right center;
+}
+
+@media (orientation: portrait) {
+  .shell[data-anchor='left'] .panelSurface,
+  .shell[data-anchor='right'] .panelSurface {
+    animation-name: surface-grow-side;
+  }
+}
+
+@keyframes surface-grow-side {
+  from {
+    opacity: 0.5;
+    transform: scale(0.12, 0.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelSurface,
+  .panelHeader,
+  .tabs,
+  .warnings,
+  .panelBody,
+  .panelFooter {
+    animation: none;
+  }
+}
+
+/* No quadro em que a janela cresce antes do painel montar, o sinal não pode deslizar para a borda:
+   na âncora direita ele fica preso à direita; nas demais, à esquerda. */
+@media (orientation: portrait) {
+  .shell[data-anchor='right'] .signal {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  .shell[data-anchor='left'] .signal {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}
+
+/* Gaveta por recorte, não por escala: o painel já está no tamanho final e a área visível cresce
+   a partir do topo, na altura da pílula. Nada estica, nada se move. */
+.panel {
+  clip-path: inset(0 0 calc(100% - 29px) 0);
+  animation: panel-reveal 260ms cubic-bezier(0.22, 0.9, 0.24, 1) forwards;
+}
+
+@keyframes panel-reveal {
+  from {
+    clip-path: inset(0 0 calc(100% - 29px) 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.panelSurface {
+  animation: none;
+}
+
+.panelHeader,
+.tabs,
+.warnings,
+.panelBody,
+.panelFooter {
+  animation: none;
+}
+
+@media (orientation: portrait) {
+  .shell[data-anchor='left'] .panel {
+    clip-path: inset(0 calc(100% - 28px) 0 0);
+    animation-name: panel-reveal-left;
+  }
+
+  .shell[data-anchor='right'] .panel {
+    clip-path: inset(0 0 0 calc(100% - 28px));
+    animation-name: panel-reveal-right;
+  }
+}
+
+@keyframes panel-reveal-left {
+  from {
+    clip-path: inset(0 calc(100% - 28px) 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes panel-reveal-right {
+  from {
+    clip-path: inset(0 0 0 calc(100% - 28px));
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    clip-path: none;
+    animation: none;
+  }
 }
