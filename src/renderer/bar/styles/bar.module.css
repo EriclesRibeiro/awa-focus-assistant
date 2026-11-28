@@ -13,124 +13,6 @@
   background: transparent;
 }
 
-.compactBar {
-  display: flex;
-  flex: none;
-  gap: 10px;
-  align-items: center;
-  height: 56px;
-  padding: 0 14px;
-  user-select: none;
-  background: var(--color-raised);
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-}
-
-.accent {
-  flex: none;
-  width: 3px;
-  height: 24px;
-  background: var(--color-text-muted);
-  border-radius: 2px;
-}
-
-.accent[data-tone='accent'] {
-  background: var(--color-accent);
-}
-
-.accent[data-tone='warning'] {
-  background: var(--color-warning);
-}
-
-.accent[data-tone='success'] {
-  background: var(--color-success);
-}
-
-.accent[data-tone='danger'] {
-  background: var(--color-danger);
-}
-
-.accent[data-tone='muted'] {
-  background: var(--color-text-muted);
-}
-
-.titleBlock {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.title {
-  overflow: hidden;
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.title[data-loading='true'] {
-  opacity: 0.65;
-}
-
-.meta {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  min-width: 0;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  line-height: 1.2;
-}
-
-.metaText {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.timer {
-  flex: none;
-  color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.2px;
-}
-
-.timer[data-suspended='true'] {
-  color: var(--color-text-muted);
-}
-
-.warningIcon {
-  flex: none;
-  color: var(--color-warning);
-}
-
-.chevron {
-  transition: transform 140ms ease;
-}
-
-.chevron[data-expanded='true'] {
-  transform: rotate(180deg);
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .panel {
   display: flex;
   flex: 1;
@@ -157,16 +39,6 @@
   font-size: 24px;
   font-weight: 600;
   line-height: 1.15;
-}
-
-.panelSubtitle {
-  margin: 2px 0 0;
-  overflow: hidden;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .closeButton {
@@ -874,4 +746,96 @@
   .signal[data-bead='focus'] .bead {
     animation: none;
   }
+}
+
+/* --- Painel v0.2.0: encostado, header com estado e contador --- */
+
+.panel {
+  padding: 0;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.panelHeader {
+  gap: 10px;
+  align-items: center;
+  height: 62px;
+  padding: 0 16px;
+  background: var(--color-raised);
+}
+
+.headerBead {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd79a, var(--color-warning) 62%, #c98f2e);
+  box-shadow: 0 0 0 3px #f2c36b26;
+}
+
+.headerBead[data-bead='paused'] {
+  background: radial-gradient(circle at 35% 30%, #9a907f, #8a7c62 65%, #5f564a);
+  box-shadow: none;
+}
+
+.headerBead[data-bead='danger'] {
+  background: radial-gradient(circle at 35% 30%, #ffc4c4, var(--color-danger) 62%, #b95a5a);
+  box-shadow: 0 0 0 3px #ff8e8e26;
+}
+
+.headerBead[data-bead='idle'] {
+  background: #4b4740;
+  box-shadow: none;
+}
+
+.headerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stateLabel {
+  color: var(--color-text-muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panelTimer {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+.tabs {
+  padding: 0 16px;
+  margin-top: 0;
+}
+
+.warnings {
+  padding: 12px 16px 0;
+}
+
+.panelBody {
+  padding: 12px 16px;
+}
+
+.panelFooter {
+  padding: 0 16px 14px;
+  margin-top: 0;
 }
