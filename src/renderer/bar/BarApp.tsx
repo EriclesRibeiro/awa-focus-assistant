@@ -16,6 +16,7 @@ import { SignalBar, type BeadState } from './components/signal-bar';
 import styles from './styles/bar.module.css';
 
 const PAGE_SIZE = 100;
+const SWAP_MS = 900;
 const MAX_TOTALS_IDS = 1000;
 
 let defaultStore: BarStore | null = null;
@@ -125,7 +126,7 @@ export function BarApp({ store }: { store?: BarStore }) {
     setSwapping(true);
     const timer = window.setTimeout(() => {
       setSwapping(false);
-    }, 420);
+    }, SWAP_MS);
     return () => {
       window.clearTimeout(timer);
     };

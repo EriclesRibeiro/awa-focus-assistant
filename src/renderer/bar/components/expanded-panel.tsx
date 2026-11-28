@@ -86,6 +86,7 @@ export function ExpandedPanel({
 
   return (
     <section id="awa-expanded-panel" className={styles.panel} aria-label="Painel da barra">
+      <div className={styles.panelSurface} aria-hidden="true" />
       <header className={styles.panelHeader}>
         <span className={styles.headerBead} data-bead={headerBead} aria-hidden="true" />
         <div className={styles.headerText}>
