@@ -5,12 +5,16 @@ import {
   DEFAULT_BAR_LAYOUT,
   diffDisplays,
   sortDisplays,
+  type BarLayoutConfig,
 } from '@main/windows/display-layout';
 import { display } from './helpers/fakes';
 
+const LEFT: BarLayoutConfig = { ...DEFAULT_BAR_LAYOUT, anchor: 'left' };
+const RIGHT: BarLayoutConfig = { ...DEFAULT_BAR_LAYOUT, anchor: 'right' };
+
 describe('display layout', () => {
-  it('centers the compact bar 20 DIP below the work area', () => {
-    expect(computeBarBounds(display('1'), false)).toEqual({
+  it('centers the signal 20 DIP below the work area', () => {
+    expect(computeBarBounds(display('1'), 'signal')).toEqual({
       x: 730,
       y: 20,
       width: 460,
@@ -19,7 +23,7 @@ describe('display layout', () => {
   });
 
   it('expands to 584 DIP and clamps at the bottom of the work area', () => {
-    expect(computeBarBounds(display('1'), true)).toEqual({
+    expect(computeBarBounds(display('1'), 'panel')).toEqual({
       x: 730,
       y: 20,
       width: 460,
@@ -31,7 +35,7 @@ describe('display layout', () => {
         display('1', {
           workArea: { x: 0, y: 0, width: 1920, height: 600 },
         }),
-        true,
+        'panel',
       ).height,
     ).toBe(580);
   });
@@ -41,7 +45,7 @@ describe('display layout', () => {
       display('small', {
         workArea: { x: 100, y: 50, width: 300, height: 280 },
       }),
-      true,
+      'panel',
     );
 
     expect(bounds).toEqual({
@@ -55,14 +59,14 @@ describe('display layout', () => {
   it('respects custom layout values and a narrow work area', () => {
     const bounds = computeBarBounds(
       display('1', { workArea: { x: 0, y: 0, width: 320, height: 900 } }),
-      false,
-      { ...DEFAULT_BAR_LAYOUT, width: 460, compactHeight: 64, topOffset: 30 },
+      'signal',
+      { ...DEFAULT_BAR_LAYOUT, signalWidth: 460, signalHeight: 64, topOffset: 30 },
     );
 
     expect(bounds).toEqual({ x: 0, y: 30, width: 320, height: 64 });
   });
 
-  it('keeps the bar centered 20 DIP below work areas with the taskbar on each edge', () => {
+  it('keeps the bar centered when the taskbar is on each edge', () => {
     const cases = [
       {
         label: 'bottom',
@@ -88,16 +92,68 @@ describe('display layout', () => {
 
     for (const item of cases) {
       expect(
-        computeBarBounds(display(item.label, { workArea: item.workArea }), false),
+        computeBarBounds(display(item.label, { workArea: item.workArea }), 'signal'),
         item.label,
       ).toEqual(item.expected);
     }
+  });
+
+  it('turns the signal on its side when anchored to a side edge', () => {
+    expect(computeBarBounds(display('1'), 'signal', LEFT)).toEqual({
+      x: 4,
+      y: 290,
+      width: 56,
+      height: 460,
+    });
+
+    expect(computeBarBounds(display('1'), 'panel', LEFT)).toEqual({
+      x: 4,
+      y: 228,
+      width: 460,
+      height: 584,
+    });
+  });
+
+  it('keeps the panel unrotated on the right edge and clears the scrollbar', () => {
+    expect(computeBarBounds(display('1'), 'signal', RIGHT)).toEqual({
+      x: 1846,
+      y: 290,
+      width: 56,
+      height: 460,
+    });
+
+    expect(computeBarBounds(display('1'), 'panel', RIGHT)).toEqual({
+      x: 1442,
+      y: 228,
+      width: 460,
+      height: 584,
+    });
+  });
+
+  it('never leaves the work area when it is narrower than the panel', () => {
+    const narrow = display('narrow', {
+      workArea: { x: 0, y: 0, width: 300, height: 1040 },
+    });
+
+    const bounds = computeBarBounds(narrow, 'panel', RIGHT);
+
+    expect(bounds.x).toBe(0);
+    expect(bounds.width).toBe(300);
   });
 
   it('positions Settings centered below the bar with an 8 DIP gap', () => {
     expect(computeSettingsBounds(display('1'), 520, 600)).toEqual({
       x: 700,
       y: 84,
+      width: 520,
+      height: 600,
+    });
+  });
+
+  it('centers Settings when the bar is anchored to a side edge', () => {
+    expect(computeSettingsBounds(display('1'), 520, 600, LEFT)).toEqual({
+      x: 700,
+      y: 220,
       width: 520,
       height: 600,
     });

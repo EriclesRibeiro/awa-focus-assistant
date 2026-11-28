@@ -15,11 +15,15 @@ describe('resolveWindowConfig', () => {
 
     expect(config).toEqual({
       layout: {
-        width: 460,
-        compactHeight: 56,
-        expandedHeight: 584,
-        minExpandedHeight: 264,
+        anchor: 'top',
+        signalWidth: 460,
+        signalHeight: 56,
+        panelWidth: 460,
+        panelHeight: 584,
+        minPanelHeight: 264,
         topOffset: 20,
+        edgeOffset: 4,
+        rightInset: 18,
       },
       alwaysOnTopLevel: 'screen-saver',
       defaultShortcut: 'CommandOrControl+Alt+A',
@@ -59,11 +63,15 @@ describe('resolveWindowConfig', () => {
 
     expect(config).toMatchObject({
       layout: {
-        width: 500,
-        compactHeight: 64,
-        expandedHeight: 600,
-        minExpandedHeight: 300,
+        anchor: 'top',
+        signalWidth: 500,
+        signalHeight: 64,
+        panelWidth: 460,
+        panelHeight: 600,
+        minPanelHeight: 300,
         topOffset: 10,
+        edgeOffset: 4,
+        rightInset: 18,
       },
       alwaysOnTopLevel: 'floating',
       defaultShortcut: 'Ctrl+Shift+F2',
@@ -100,11 +108,15 @@ describe('resolveWindowConfig', () => {
 
     expect(config).toMatchObject({
       layout: {
-        width: 460,
-        compactHeight: 56,
-        expandedHeight: 584,
-        minExpandedHeight: 264,
+        anchor: 'top',
+        signalWidth: 460,
+        signalHeight: 56,
+        panelWidth: 460,
+        panelHeight: 584,
+        minPanelHeight: 264,
         topOffset: 20,
+        edgeOffset: 4,
+        rightInset: 18,
       },
       defaultShortcut: 'CommandOrControl+Alt+A',
       settingsWidth: 520,
