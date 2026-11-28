@@ -1,4 +1,4 @@
-import type { BarLayoutConfig } from './display-layout';
+import type { BarAnchor, BarLayoutConfig } from './display-layout';
 import { DEFAULT_SHORTCUT } from './shortcut-manager';
 
 export interface WindowConfigPaths {
@@ -31,7 +31,7 @@ export function resolveWindowConfig(
 ): WindowConfig {
   return {
     layout: {
-      anchor: 'top',
+      anchor: readAnchor(env),
       signalWidth: readInt(env, 'AWA_BAR_WIDTH_DIP', 64, 24),
       signalHeight: readInt(env, 'AWA_BAR_HEIGHT_DIP', 28, 16),
       panelWidth: readInt(env, 'AWA_BAR_PANEL_WIDTH_DIP', 460, 100),
@@ -68,4 +68,9 @@ function readInt(env: NodeJS.ProcessEnv, key: string, fallback: number, min: num
   }
   const parsed = Number(raw);
   return Number.isSafeInteger(parsed) && parsed >= min ? parsed : fallback;
+}
+
+function readAnchor(env: NodeJS.ProcessEnv): BarAnchor {
+  const raw = env['AWA_BAR_ANCHOR']?.trim().toLowerCase();
+  return raw === 'left' || raw === 'right' ? raw : 'top';
 }

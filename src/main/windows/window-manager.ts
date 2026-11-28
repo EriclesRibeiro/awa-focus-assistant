@@ -1,7 +1,7 @@
 import type { BarEntry, DisplayInfo, ShortcutState, WindowBounds } from '@shared/domain/window';
 import { BarWindow } from './bar-window';
 import { createBarMenuItems } from './app-menu';
-import type { BarLayoutConfig } from './display-layout';
+import type { BarAnchor, BarLayoutConfig } from './display-layout';
 import { computeBarBounds, computeSettingsBounds, sortDisplays } from './display-layout';
 import { WindowError } from './errors';
 import type { WindowManagerPorts } from './ports';
@@ -24,6 +24,7 @@ export interface WindowManagerOptions extends WindowManagerPorts {
 export class WindowManager {
   private readonly bars = new Map<string, BarWindow>();
   private readonly displays = new Map<string, DisplayInfo>();
+  private layout: BarLayoutConfig;
   private settings: SettingsWindow | null = null;
   private readonly shortcutManager: ShortcutManager;
   private readonly trayManager: TrayManager;
@@ -37,6 +38,7 @@ export class WindowManager {
   private unsubscribeScreen: (() => void) | null = null;
 
   constructor(private readonly options: WindowManagerOptions) {
+    this.layout = options.layout;
     this.shortcutManager = new ShortcutManager({
       port: options.shortcut,
       logger: options.logger,
@@ -115,6 +117,32 @@ export class WindowManager {
     });
   }
 
+  setAnchor(anchor: BarAnchor): void {
+    if (this.layout.anchor === anchor) {
+      return;
+    }
+    this.layout = { ...this.layout, anchor };
+    for (const bar of this.bars.values()) {
+      if (bar.isDestroyed) {
+        continue;
+      }
+      const display = this.displays.get(bar.displayId);
+      if (!display) {
+        continue;
+      }
+      try {
+        bar.setBounds(computeBarBounds(display, bar.isExpanded ? 'panel' : 'signal', this.layout));
+      } catch {
+        this.options.logger.warn('window.display.unavailable', {
+          displayId: bar.displayId,
+          code: 'WINDOW_DISPLAY_UNAVAILABLE',
+        });
+      }
+    }
+    this.options.logger.info('window.bars.anchor', { anchor });
+    this.options.onBarsVisibilityChanged();
+  }
+
   setSessionActive(active: boolean): void {
     if (this.sessionActive === active) {
       return;
@@ -146,7 +174,7 @@ export class WindowManager {
     }
 
     const display = this.displayOf(displayId);
-    const bounds = computeBarBounds(display, 'panel', this.options.layout);
+    const bounds = computeBarBounds(display, 'panel', this.layout);
     try {
       bar.setExpanded(true, bounds);
     } catch {
@@ -189,7 +217,7 @@ export class WindowManager {
           display,
           this.options.settingsWidth,
           this.options.settingsHeight,
-          this.options.layout,
+          this.layout,
         )
       : undefined;
     settings.openOrFocus(bounds);
@@ -241,11 +269,7 @@ export class WindowManager {
       }
 
       bar.updateDisplay(display);
-      const bounds = computeBarBounds(
-        display,
-        bar.isExpanded ? 'panel' : 'signal',
-        this.options.layout,
-      );
+      const bounds = computeBarBounds(display, bar.isExpanded ? 'panel' : 'signal', this.layout);
       this.safeSetBounds(bar, bounds);
       this.options.logger.debug('window.display.metrics', {
         displayId: display.id,
@@ -298,7 +322,7 @@ export class WindowManager {
     const bar = new BarWindow({
       display,
       factory: this.options.factory,
-      layout: this.options.layout,
+      layout: this.layout,
       logger: this.options.logger,
       startupShowTimeoutMs: this.options.startupShowTimeoutMs,
       onClosed: (displayId, windowId) => this.handleBarClosed(displayId, windowId),
@@ -331,7 +355,7 @@ export class WindowManager {
     this.options.logger.debug('window.bar.created', {
       displayId: display.id,
       scaleFactor: display.scaleFactor,
-      bounds: boundsField(computeBarBounds(display, 'signal', this.options.layout)),
+      bounds: boundsField(computeBarBounds(display, 'signal', this.layout)),
     });
 
     if (show && this.barsVisible && this.sessionActive) {
@@ -395,9 +419,7 @@ export class WindowManager {
 
   private collapseBar(bar: BarWindow): void {
     const display = this.displays.get(bar.displayId);
-    const bounds = display
-      ? computeBarBounds(display, 'signal', this.options.layout)
-      : bar.getBounds();
+    const bounds = display ? computeBarBounds(display, 'signal', this.layout) : bar.getBounds();
     bar.setExpanded(false, bounds);
     if (this.expandedDisplayId === bar.displayId) {
       this.expandedDisplayId = null;
