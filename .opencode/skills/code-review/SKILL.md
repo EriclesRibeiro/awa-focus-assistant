@@ -22,7 +22,7 @@ Revisão read-only por padrão. O objetivo é achar problema real — contrato, 
    - `docs/project/workflow.md` §4 (DoD);
    - o LLD de cada componente tocado em `docs/project/lld/`;
    - ADRs/HLD se a mudança mexer em arquitetura, contrato ou NFR;
-   - `docs/design-new/` e `docs/project/lld/ui.md` se for UI.
+   - `docs/design-v0.1.0/` e `docs/project/lld/ui.md` se for UI.
 
 3. Leia o código ao redor do diff: chamadores, tipos, testes existentes e contratos. Não revise só as linhas adicionadas.
 

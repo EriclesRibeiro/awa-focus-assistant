@@ -1,0 +1,190 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — variações da pílula de repouso</title>
+<style>
+  :root {
+    --surface: #0f141a; --raised: #141b23; --border: #222d39;
+    --accent: #7cc7ff; --success: #6fd3a2; --warning: #f2c36b; --danger: #ff8e8e;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0 56px; background: #05070a; color: var(--text);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  .board { width: 900px; margin: 0 auto; padding: 48px 0 8px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .88px; text-transform: uppercase; }
+  h1 { margin: 0 0 10px; font-size: 30px; font-weight: 600; letter-spacing: -.3px; }
+  .lede { margin: 0 0 40px; max-width: 660px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+
+  .crop {
+    position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 28px;
+    height: 62px; padding-top: 4px; margin-bottom: 30px; overflow: hidden;
+    border: 1px solid #1a232d; border-radius: 12px;
+    background:
+      radial-gradient(680px 220px at 38% -18%, #1e3247 0%, #101a24 46%, #0a0f14 100%),
+      linear-gradient(160deg, #121a23, #080c11 70%);
+  }
+  .edge { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #2c3a49; }
+
+  .pill {
+    position: relative; display: flex; align-items: center; gap: 7px;
+    height: 32px; padding: 0 11px; white-space: nowrap;
+    background: var(--raised); border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px; box-shadow: 0 10px 26px #000000b3;
+  }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); }
+  .dot.halo { box-shadow: 0 0 0 3px #7cc7ff26, 0 0 10px 2px #7cc7ff59; }
+  .label { color: var(--text-2); font-size: 11px; font-weight: 500; }
+  .timer { font-family: var(--mono); font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+  .timer.off { color: var(--muted); }
+  .glyph { flex: none; display: flex; color: var(--text-2); }
+  .alert { flex: none; display: flex; color: var(--warning); }
+
+  .row-tags { display: flex; justify-content: center; gap: 28px; margin: -16px 0 34px; }
+  .row-tags span { width: 200px; color: var(--muted); font-family: var(--mono); font-size: 10px; text-align: center; }
+
+  .sheet { width: 100%; border-collapse: collapse; margin: 0 0 30px; table-layout: fixed; }
+  .sheet th:nth-child(1) { width: 120px; }
+  .sheet th:nth-child(3) { width: 74px; }
+  .sheet th:nth-child(4) { width: 122px; }
+  .sheet th {
+    padding: 0 12px 10px 0; border-bottom: 1px solid var(--border);
+    color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px;
+    text-align: left; text-transform: uppercase;
+  }
+  .sheet td {
+    padding: 12px 12px 12px 0; border-bottom: 1px solid #1a232d;
+    color: var(--text-2); font-size: 12px; vertical-align: top;
+  }
+  .sheet td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .sheet .num { font-family: var(--mono); font-size: 11px; }
+  .ok { color: var(--success); }
+  .mid { color: var(--warning); }
+
+  .foot { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .foot b { color: var(--text-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · repouso</p>
+  <h1>Pílula de repouso, sem a linha</h1>
+  <p class="lede">
+    A linha de progresso saiu: o contador é cronômetro, não tem denominador. No lugar dela, três
+    sinais — e um quarto que é a combinação dos dois últimos. Nenhum deles anima.
+  </p>
+
+  <div class="crop">
+    <span class="edge"></span>
+
+    <div class="pill">
+      <span class="dot halo"></span>
+      <span class="label">#1234 · In Progress</span>
+      <span class="timer">24:56</span>
+    </div>
+
+    <div class="pill">
+      <span class="dot halo"></span>
+      <span class="label">#1234 · In Progress</span>
+      <span class="alert"><svg width="9" height="8" viewBox="0 0 9 8"><path d="M4.5 0 9 8H0z" fill="#f2c36b"/></svg></span>
+      <span class="timer">24:56</span>
+    </div>
+
+    <div class="pill">
+      <span class="dot halo"></span>
+      <span class="label">#1234 · In Progress</span>
+      <span class="glyph">
+        <svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor"><rect x="0" y="0" width="3" height="11" rx="1"/><rect x="6" y="0" width="3" height="11" rx="1"/></svg>
+      </span>
+      <span class="timer off">24:56</span>
+    </div>
+  </div>
+
+  <div class="row-tags">
+    <span>A · base</span>
+    <span>B · +8 px</span>
+    <span>C · +10 px</span>
+  </div>
+
+  <div class="crop">
+    <span class="edge"></span>
+
+    <div class="pill">
+      <span class="dot halo"></span>
+      <span class="label">#1234 · In Progress</span>
+      <span class="alert"><svg width="9" height="8" viewBox="0 0 9 8"><path d="M4.5 0 9 8H0z" fill="#f2c36b"/></svg></span>
+      <span class="glyph">
+        <svg width="9" height="11" viewBox="0 0 9 11" fill="currentColor"><rect x="0" y="0" width="3" height="11" rx="1"/><rect x="6" y="0" width="3" height="11" rx="1"/></svg>
+      </span>
+      <span class="timer off">24:56</span>
+    </div>
+  </div>
+
+  <div class="row-tags">
+    <span style="width: auto">D · aviso + pausa · o único caso composto que existe hoje</span>
+  </div>
+
+  <table class="sheet">
+    <thead>
+      <tr>
+        <th>Variação</th>
+        <th>Entra em cena quando</th>
+        <th>Custo</th>
+        <th>Veredito</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A · base</td>
+        <td>Sempre. Só estado, identidade e tempo.</td>
+        <td class="num">196 px</td>
+        <td class="ok">Fica</td>
+      </tr>
+      <tr>
+        <td>B · aviso</td>
+        <td><code>hasWarnings</code> — substitui o triângulo de 18 px que não cabe em 32.</td>
+        <td class="num">+8 px</td>
+        <td class="ok">Entra</td>
+      </tr>
+      <tr>
+        <td>C · pausa</td>
+        <td><code>focus.suspended</code> — hoje só muda a cor do contador, sutil demais a 16 px.</td>
+        <td class="num">+10 px</td>
+        <td class="ok">Entra</td>
+      </tr>
+      <tr>
+        <td>D · composto</td>
+        <td>Pausado e com aviso ao mesmo tempo.</td>
+        <td class="num">+18 px</td>
+        <td class="mid">Cai de graça</td>
+      </tr>
+      <tr>
+        <td>E · segmentos</td>
+        <td>3 de 7 tasks concluídas. Tem denominador real, mas mede tasks, não tempo.</td>
+        <td class="num">+46 px</td>
+        <td class="mid">Fica fora por ora</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="foot">
+    <b>Por que os segmentos ficam fora:</b> eles responderiam "quanto do escopo já foi", que é útil —
+    mas é uma pergunta de retrospectiva, não de agora. A pílula de repouso está no canto do olho o dia
+    inteiro; o que ela mostra precisa servir ao momento. Além disso, exigiria um contador derivado novo
+    no snapshot da barra, que hoje só conhece a task em foco.
+  </p>
+  <p class="foot">
+    <b>Sobre o contador:</b> nenhuma variação anima. O único pixel que muda a cada segundo é o dígito,
+    em mono tabular, sem tremor de largura.
+  </p>
+
+</div>
+</body>
+</html>

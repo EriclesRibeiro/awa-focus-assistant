@@ -3,7 +3,7 @@
 > **Status:** proposta para revisão
 > **Data:** 2026-11-20
 > **Autor:** Ericles Ribeiro
-> **Referências:** [AGENTS](../../AGENTS.md), [harness](./harness.md), [LLD](./lld/README.md), [HLD](./hld.md), [design V1](../design-new/README.md)
+> **Referências:** [AGENTS](../../AGENTS.md), [harness](./harness.md), [LLD](./lld/README.md), [HLD](./hld.md), [design V1](../design-v0.1.0/README.md)
 
 ## 1. Objetivo
 
@@ -63,7 +63,7 @@ Para mudanças de UI, inclua também: estados vazio/loading/erro, foco visível,
 | Arquitetura, limites, NFR, escolha de runtime | HLD + ADR |
 | Decisão técnica durável (store, segurança, API) | ADR |
 | Detalhe implementável (schema, contrato, algoritmo) | LLD do componente |
-| Visual/UX, medidas, componentes | `docs/design-new` + LLD da UI |
+| Visual/UX, medidas, componentes | `docs/design-v<versão-alvo>` (a publicada fica em `design-v<versão-atual>`) + LLD da UI |
 | Mudança de schema do store | LLD de Persistence + teste de migração |
 | Mudança de contrato IPC | LLD de IPC + versionamento + testes de papel |
 | Mudança de contrato do Azure | LLD do Gateway + fixtures/contract tests |
@@ -90,11 +90,24 @@ Se a decisão ainda não está no HLD/ADR, **pare e resolva antes** de implement
 ## 7. Figma e design
 
 - Fonte de design: página **`AWA — New Concept`** do arquivo `AWA Focus Assistant - Concept`.
-- Edições no Figma usam o **plugin local** em [`docs/design-new/plugin`](../design-new/plugin/README.md); ele não consome MCP.
-- O MCP/REST do Figma está limitado no plano atual. Não contorne limites; quando a leitura REST voltar, rode `fetch` + `build` para atualizar `docs/design-new`.
+- Edições no Figma usam o **plugin local** em [`docs/design-v0.1.0/plugin`](../design-v0.1.0/plugin/README.md); ele não consome MCP.
+- O MCP/REST do Figma está limitado no plano atual. Não contorne limites; quando a leitura REST voltar, rode `fetch` + `build` para atualizar `docs/design-v0.1.0`.
 - Mudanças visuais: atualize o design primeiro, depois o LLD da UI (medidas, estados, tokens). Evite “código primeiro” para decisões visuais duráveis.
 - Exporte ícones/logo em SVG; o ícone da bandeja/app em ICO multi-resolução fica em `resources/`.
 - Não altere o arquivo Figma nem a página atual sem pedido explícito.
+
+### Pastas de design
+
+O nome da pasta é a versão que ela descreve:
+
+| Pasta | Papel |
+| --- | --- |
+| `docs/design-v<versão>/` | design daquela versão: `design-v0.1.0` (publicada) e `design-v0.2.0` (em desenvolvimento) |
+| `docs/design-v<versão>/archive/` | exploração descartada daquela versão; não é referência de implementação |
+
+Ao começar uma versão nova, crie `design-v<próxima-versão>`; ao publicá-la, a pasta já está com o nome
+certo e a anterior permanece como histórico. Não existe etapa de promoção nem renomeação. Não use
+`design-new`, `design-v2` ou nome de feature: a pasta é sempre uma versão.
 
 ## 8. Trabalho de agentes
 
@@ -109,7 +122,7 @@ Não execute scripts que ainda não existem no `package.json`; o harness é a fo
 
 ### Skills e comandos locais
 
-- `/commit` carrega a skill `commit`; `/review` carrega a skill `code-review`. As definições ficam em `.opencode/skills/` e `.opencode/commands/`.
+- `/feature` carrega a skill `feature`; `/fix` a `fix`; `/refactor` a `refactor`; `/plan` a `plan`; `/commit` a `commit`; `/review` a `code-review`; `/release` a `release`. As definições ficam em `.opencode/skills/` e `.opencode/commands/`.
 - As skills são procedimentos finos: leem este documento, o harness e o LLD; não duplicam regras.
 - `commit` só roda quando o usuário pede; `code-review` é read-only por padrão.
 - Skill não substitui CI, lint ou teste: invariantes devem virar teste sempre que possível.
@@ -132,4 +145,4 @@ Não execute scripts que ainda não existem no `package.json`; o harness é a fo
 - [LLD por componente](./lld/README.md)
 - [HLD](./hld.md)
 - [ADRs](../adr/README.md)
-- [Design V1](../design-new/README.md)
+- [Design V1](../design-v0.1.0/README.md)

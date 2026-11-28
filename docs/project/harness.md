@@ -3,7 +3,7 @@
 > **Status:** implementação concluída - harness etapas 1–3, fases 1–3 do LLD (Focus/Persistence, Secret Store/Logger/Gateway/IPC e Window/Shortcut + Bar/Settings UI) implementadas; checklist de release concluído em 22/11/2026 com ressalvas (1 monitor, soak 8 h/1 monitor e matriz física multi-monitor não executada)
 > **Data:** 2026-11-22
 > **Autor:** Ericles Ribeiro
-> **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-new/README.md)
+> **Referências:** [README](../../README.md), [HLD](./hld.md), [LLD](./lld/README.md), [workflow](./workflow.md), [design V1](../design-v0.1.0/README.md)
 
 ## 1. O que é o harness
 
@@ -58,7 +58,7 @@ O harness cobre cinco camadas:
 │   │   ├── workflow.md
 │   │   └── lld/
 │   ├── adr/
-│   └── design-new/
+│   └── design-v0.1.0/
 ├── resources/                  # app.ico, tray.ico, tray.png
 ├── src/
 │   ├── main/
@@ -210,7 +210,7 @@ O objetivo é provar que o harness funciona de ponta a ponta, com o mínimo de p
   - Sem `ipcRenderer` exposto, sem `invoke` genérico.
 - `src/renderer/bar.html` + `bar/`:
   - Barra mínima com o título “AWA — Harness”, versão e um botão “Abrir Settings”.
-  - Usa os tokens do design V1 (`docs/design-new`).
+  - Usa os tokens do design V1 (`docs/design-v0.1.0`).
 - `src/renderer/settings.html` + `settings/`:
   - Tela mínima “Settings — Harness” com a versão e um botão “Fechar”.
 - Testes:

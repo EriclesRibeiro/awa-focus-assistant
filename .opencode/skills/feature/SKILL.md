@@ -36,7 +36,7 @@ Classifique a mudança:
 - arquitetura, limites, NFR ou runtime → HLD + ADR;
 - decisão técnica durável (store, segurança, API) → ADR;
 - schema, algoritmo, contrato ou detalhe implementável → LLD do componente;
-- visual/UX/medidas/componentes → `docs/design-new` + LLD da UI;
+- visual/UX/medidas/componentes → `docs/design-v0.1.0` + LLD da UI;
 - schema do store → LLD de Persistence + teste de migração;
 - contrato IPC → LLD de IPC + versionamento + testes de papel;
 - contrato Azure → LLD do Gateway + fixtures/contract tests.

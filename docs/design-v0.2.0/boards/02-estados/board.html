@@ -1,0 +1,218 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — tela: estados</title>
+<style>
+  :root {
+    --page: #06070a; --surface: #0f141a; --raised: #141b23; --border: #222d39;
+    --ice: #7cc7ff; --amber: #f2c36b; --amber-dim: #8a7c62; --teal: #4fd1c5; --danger: #ff8e8e;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0 48px; background: var(--page); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { width: 1000px; margin: 0 auto; padding: 44px 0 10px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--amber); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0 0 10px; font-size: 32px; font-weight: 600; letter-spacing: -.5px; }
+  .lede { margin: 0 0 8px; max-width: 760px; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+  .meta { margin: 0 0 36px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+  h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; }
+  h2:not(:first-child) { margin-top: 42px; }
+  .sub { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.55; max-width: 800px; }
+
+  /* estados do ponto */
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .st { padding: 18px 16px; border: 1px solid #161d25; border-radius: 12px; background: #080b0f; }
+  .st .b { display: flex; align-items: center; justify-content: center; height: 52px; margin-bottom: 12px; }
+  .st b { display: block; font-size: 12px; margin-bottom: 5px; }
+  .st p { margin: 0; color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+  .st code { color: var(--text-2); font-family: var(--mono); font-size: 9.5px; }
+
+  .bead { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd79a, var(--amber) 62%, #c98f2e); box-shadow: 0 0 0 3px #f2c36b2e, 0 0 12px 2px #f2c36b73; }
+  .bead.dim { background: radial-gradient(circle at 35% 30%, #9a907f, var(--amber-dim) 65%, #5f564a); box-shadow: 0 0 0 3px #ffffff0d; }
+  .bead.bad { background: radial-gradient(circle at 35% 30%, #ffc4c4, var(--danger) 62%, #b95a5a); box-shadow: 0 0 0 3px #ff8e8e29, 0 0 12px 2px #ff8e8e66; }
+  .bead.ok { background: radial-gradient(circle at 35% 30%, #b8f0e8, var(--teal) 62%, #2c8d84); box-shadow: 0 0 0 3px #4fd1c52e, 0 0 12px 2px #4fd1c566; }
+  .breath { animation: breath 4.6s ease-in-out infinite; }
+  @keyframes breath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.24); } }
+
+  /* crops */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .crop { position: relative; height: 150px; overflow: hidden; border: 1px solid #161d25; border-radius: 12px;
+    background: radial-gradient(600px 240px at 20% -20%, #16222e 0%, #0c1117 54%, #070a0e 100%); }
+  .crop.tall { height: 380px; }
+  .edge-t { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #35414f, transparent); }
+  .edge-l { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, #35414f, transparent); }
+  .lbl { position: absolute; left: 14px; top: 12px; color: var(--text-2); font-size: 10px; font-weight: 600; letter-spacing: .9px; text-transform: uppercase; }
+  .cap { position: absolute; left: 14px; bottom: 12px; color: var(--muted); font-family: var(--mono); font-size: 9.5px; }
+
+  .sig-h { position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; width: 64px; height: 28px; padding: 0 10px;
+    background: linear-gradient(180deg, #151b23, #0c1015); border: 1px solid #232c37; border-top: 0;
+    border-radius: 0 0 10px 10px; box-shadow: 0 8px 22px #000000a6; }
+  .sig-h .lane { flex: 1; height: 1px; background: linear-gradient(90deg, #f2c36b59, #7cc7ff26 58%, transparent); }
+  .sig-v { position: absolute; left: 4px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; width: 28px; height: 88px; padding: 12px 0;
+    background: linear-gradient(90deg, #151b23, #0c1015); border: 1px solid #232c37; border-left: 0;
+    border-radius: 0 10px 10px 0; box-shadow: 8px 0 22px #000000a6; }
+  .sig-v .lane { flex: 1; width: 1px; background: linear-gradient(180deg, #f2c36b59, #7cc7ff26 58%, transparent); }
+
+  /* painel com banner */
+  .panel { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); width: 460px;
+    background: var(--surface); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 14px 14px;
+    box-shadow: 0 18px 44px #000000b3; overflow: hidden; }
+  .ph { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 14px; background: var(--raised); }
+  .ph-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .state { color: var(--muted); font-size: 8.5px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; }
+  .ph-text b { overflow: hidden; font-size: 12.5px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+  .ph .time { font-family: var(--mono); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .x { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: #ffffff0f; color: var(--text-2); }
+
+  .tabs { display: flex; gap: 18px; padding: 9px 16px 0; border-bottom: 1px solid var(--border); }
+  .tab { position: relative; padding-bottom: 8px; color: var(--text-2); font-size: 11.5px; font-weight: 600; }
+  .tab[data-on] { color: var(--text); }
+  .tab[data-on]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ice); }
+
+  .banner { display: flex; align-items: center; gap: 10px; margin: 12px 14px 0; padding: 10px 12px; border-radius: 10px; }
+  .banner.warn { background: #1e1a12; border: 1px solid #5a4520; }
+  .banner.bad { background: #2a1517; border: 1px solid #6b2a2e; }
+  .banner .t { flex: 1; min-width: 0; }
+  .banner b { display: block; font-size: 11.5px; font-weight: 600; }
+  .banner span { display: block; margin-top: 2px; overflow: hidden; color: var(--text-2); font-size: 10.5px; white-space: nowrap; text-overflow: ellipsis; }
+  .banner em { flex: none; font-style: normal; font-size: 10.5px; font-weight: 600; }
+  .banner.warn em { color: var(--amber); }
+  .banner.bad em { color: var(--danger); }
+  .banner.warn svg { color: var(--amber); }
+  .banner.bad svg { color: var(--danger); }
+
+  .rowm { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-top: 1px solid #1a232d; color: var(--text-2); font-size: 11px; }
+  .rowm + .rowm { border-top: 1px solid #1a232d; }
+  .rowm i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  .rowm span { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .dock { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 14px; border-top: 1px solid var(--border); background: var(--raised); color: var(--text-2); }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 8px; table-layout: fixed; }
+  th { padding: 0 10px 9px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 9.5px; font-weight: 600; letter-spacing: .85px; text-align: left; text-transform: uppercase; }
+  th:nth-child(1) { width: 150px; } th:nth-child(2) { width: 200px; } th:nth-child(3) { width: 250px; }
+  td { padding: 10px 10px 10px 0; border-bottom: 1px solid #131a21; color: var(--text-2); font-size: 11px; vertical-align: top; }
+  td:first-child { color: var(--text); font-weight: 600; }
+  .m { font-family: var(--mono); font-size: 10px; }
+  .ok { color: var(--teal); }
+  .bad { color: var(--danger); }
+  .warn { color: var(--amber); }
+
+  .foot { margin: 26px 0 4px; color: var(--muted); font-size: 10.5px; line-height: 1.6; max-width: 830px; }
+  .foot b { color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · design V2 · tela 02</p>
+  <h1>Estados</h1>
+  <p class="lede">
+    O sinal tem quatro mensagens e o painel tem uma só: a verdade por escrito. Cor e movimento nunca são
+    o único canal — o painel sempre repete o estado em texto.
+  </p>
+  <p class="meta">FOCO · PAUSA · AVISO · CONCLUÍDO</p>
+
+  <h2>O ponto</h2>
+  <div class="grid4">
+    <div class="st">
+      <span class="b"><span class="bead breath"></span></span>
+      <b>Em foco</b>
+      <p>Âmbar e respirando — 4,6 s por ciclo, escala 1,0 → 1,24. Única animação contínua do produto.</p>
+    </div>
+    <div class="st">
+      <span class="b"><span class="bead dim"></span></span>
+      <b>Pausado</b>
+      <p>Âmbar dessaturado e imóvel. A ausência de movimento é o sinal; não há ícone de pause.</p>
+    </div>
+    <div class="st">
+      <span class="b"><span class="bead bad"></span></span>
+      <b>Aviso</b>
+      <p>Vermelho. Único caso em que o ponto troca de família de cor.</p>
+    </div>
+    <div class="st">
+      <span class="b"><span class="bead ok"></span></span>
+      <b>Concluído</b>
+      <p>Turquesa por 600 ms, com seis partículas que derivam para longe do cursor. Depois volta ao âmbar.</p>
+    </div>
+  </div>
+
+  <h2>Aviso</h2>
+  <p class="sub">O sinal fica vermelho e o painel abre com o banner no topo. O aviso deixou de ser um card de 56 px dentro de uma barra de 56 px.</p>
+  <div class="pair">
+    <div class="crop tall">
+      <span class="edge-t"></span>
+      <div class="panel">
+        <div class="ph">
+          <span class="bead bad" style="width:8px;height:8px"></span>
+          <div class="ph-text"><span class="state">Em foco · sem conexão</span><b>Wireframe do painel de foco</b></div>
+          <span class="time">24:56</span>
+          <span class="x"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="tabs"><span class="tab" data-on>Tasks</span><span class="tab">Detalhes</span></div>
+        <div class="banner warn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+          <span class="t"><b>Sem conexão com o Azure DevOps</b><span>Exibindo os dados salvos às 14:02.</span></span>
+          <em>Tentar</em>
+        </div>
+        <div class="rowm"><i></i>Wireframe do painel de foco<span>00:42:18</span></div>
+        <div class="rowm"><i></i>Revisar contrato de IPC<span>00:12:04</span></div>
+        <div class="rowm"><i></i>Testes do focus engine<span>01:08:33</span></div>
+        <div class="dock"><span style="font-size:10px">AWA · offline há 4 min</span></div>
+      </div>
+      <span class="cap">aviso de conexão · ação em uma linha</span>
+    </div>
+
+    <div class="crop tall">
+      <span class="edge-t"></span>
+      <div class="panel">
+        <div class="ph">
+          <span class="bead bad" style="width:8px;height:8px"></span>
+          <div class="ph-text"><span class="state">Em foco · sem conexão</span><b>Wireframe do painel de foco</b></div>
+          <span class="time">24:56</span>
+          <span class="x"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="tabs"><span class="tab" data-on>Tasks</span><span class="tab">Detalhes</span></div>
+        <div class="banner bad">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg>
+          <span class="t"><b>Token expirado ou inválido</b><span>O PAT foi recusado pelo Azure DevOps.</span></span>
+          <em>Abrir</em>
+        </div>
+        <div class="rowm"><i></i>Wireframe do painel de foco<span>00:42:18</span></div>
+        <div class="rowm"><i></i>Revisar contrato de IPC<span>00:12:04</span></div>
+        <div class="rowm"><i></i>Testes do focus engine<span>01:08:33</span></div>
+        <div class="dock"><span style="font-size:10px">AWA · sem conexão</span></div>
+      </div>
+      <span class="cap">erro de credencial · ação leva ao Settings</span>
+    </div>
+  </div>
+
+  <h2>Matriz</h2>
+  <table>
+    <thead><tr><th>Estado</th><th>Sinal</th><th>Painel</th><th>Origem</th></tr></thead>
+    <tbody>
+      <tr><td>Em foco</td><td class="m">âmbar + respiração</td><td class="m">"Em foco" · sessão e total</td><td>sessão ativa, não suspensa</td></tr>
+      <tr><td>Pausado</td><td class="m">âmbar dessaturado</td><td class="m">"Pausado" no header</td><td><code>suspended = true</code></td></tr>
+      <tr><td>Aviso</td><td class="m">vermelho</td><td class="m">banner âmbar + ação</td><td><code>hasWarnings</code></td></tr>
+      <tr><td>Erro</td><td class="m">vermelho</td><td class="m">banner vermelho + ação</td><td>token expirado, offline</td></tr>
+      <tr><td>Concluído</td><td class="m">turquesa 600 ms</td><td class="m">"Done" na linha</td><td>categoria vira Done</td></tr>
+    </tbody>
+  </table>
+
+  <p class="foot">
+    <b>Contraste:</b> âmbar sobre `#141B23` fica em 6,8:1; vermelho em 5,4:1; turquesa em 7,9:1. Todos
+    passam AA para texto e para elemento gráfico, mas o ponto é 9 px — por isso a cor nunca é o único canal.
+  </p>
+  <p class="foot">
+    <b>Movimento:</b> só a respiração é contínua, e só com sessão ativa. `prefers-reduced-motion` troca a
+    respiração por opacidade estática e desliga as partículas; nada mais muda de comportamento.
+  </p>
+
+</div>
+</body>
+</html>

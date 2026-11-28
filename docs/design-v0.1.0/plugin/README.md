@@ -25,7 +25,7 @@ Ele **não toca** em `00 / Foundations` nem no título da página. É idempotent
 1. Abra o **Figma desktop** (o plugin de desenvolvimento não roda no navegador).
 2. Abra o arquivo `AWA Focus Assistant - Concept`.
 3. Menu **Plugins → Development → Import plugin from manifest…**
-4. Selecione `docs/design-new/plugin/manifest.json`.
+4. Selecione `docs/design-v0.1.0/plugin/manifest.json`.
 5. Rode **Plugins → Development → AWA New Concept Builder**.
 6. Ao terminar, a viewport vai para `05 / Panel — Tasks`.
 
@@ -33,7 +33,7 @@ Não há acesso à rede, não há dependências e não há custo de MCP.
 
 ## Exportar os frames para a documentação
 
-Depois de rodar o plugin, exporte os seis frames para `docs/design-new/assets/screens/` em **PNG 2x**. Selecione o **frame** (não o grupo interno) e mantenha o fundo/margens do frame. Os frames `02`–`10` são criados **sem fill de fundo** (xadrez no Figma); exporte com transparência (PNG-24/alpha), mantendo apenas o card/barra e a sombra.
+Depois de rodar o plugin, exporte os seis frames para `docs/design-v0.1.0/assets/screens/` em **PNG 2x**. Selecione o **frame** (não o grupo interno) e mantenha o fundo/margens do frame. Os frames `02`–`10` são criados **sem fill de fundo** (xadrez no Figma); exporte com transparência (PNG-24/alpha), mantendo apenas o card/barra e a sombra.
 
 | Frame | Arquivo esperado |
 |---|---|

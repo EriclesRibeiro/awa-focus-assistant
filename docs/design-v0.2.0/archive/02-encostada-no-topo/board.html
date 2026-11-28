@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — barra encostada no topo</title>
+<style>
+  :root {
+    --page: #080b0f; --surface: #0f141a; --raised: #141b23; --border: #222d39;
+    --accent: #7cc7ff; --violet: #a78bfa; --success: #6fd3a2; --warning: #f2c36b;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0 56px; background: #05070a; color: var(--text);
+    font-family: var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  .board { width: 900px; margin: 0 auto; padding: 48px 0 8px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .88px; text-transform: uppercase; }
+  h1 { margin: 0 0 10px; font-size: 30px; font-weight: 600; letter-spacing: -.3px; }
+  .lede { margin: 0 0 36px; max-width: 640px; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+
+  .crop {
+    position: relative; display: flex; justify-content: center; height: 170px;
+    margin-bottom: 46px; overflow: hidden;
+    border: 1px solid #1a232d; border-radius: 12px;
+    background:
+      radial-gradient(680px 220px at 38% -18%, #1e3247 0%, #101a24 46%, #0a0f14 100%),
+      linear-gradient(160deg, #121a23, #080c11 70%);
+  }
+  .crop[data-tall] { height: 640px; }
+
+  .edge { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #2c3a49; }
+
+  .caption { position: absolute; right: 14px; bottom: 12px; color: #56636f; font-family: var(--mono); font-size: 10px; letter-spacing: .3px; }
+
+  /* trilho de 4 px */
+  .gutter {
+    position: absolute; top: 0; left: 50%; width: 460px; height: 4px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(90deg, #7cc7ff38 0 6px, #7cc7ff00 6px 12px);
+  }
+  .gutter-label {
+    position: absolute; top: 12px; right: 16px;
+    color: #7cc7ff; font-family: var(--mono); font-size: 10px; white-space: nowrap;
+  }
+
+  .bar {
+    position: relative;
+    display: flex; align-items: center; gap: 10px;
+    width: 460px; height: 56px; padding: 0 14px;
+    overflow: hidden; background: var(--raised);
+    border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 14px 36px #000000a6;
+  }
+  .bar.floating { margin-top: 20px; }
+  .bar.docked {
+    margin-top: 4px; border-radius: 0 0 14px 14px; border-top-color: #2b3846;
+    box-shadow: 0 14px 34px #000000b3;
+  }
+  .chip { flex: none; width: 24px; height: 24px; border-radius: 8px; background: linear-gradient(145deg, #9ad7ff, var(--violet)); box-shadow: 0 0 0 1px #ffffff26 inset, 0 4px 14px #7cc7ff4d; }
+  .title-block { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+  .title { overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+  .meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--text-2); font-size: 12px; line-height: 1.2; }
+  .meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--accent); }
+  .dot.halo { box-shadow: 0 0 0 3px #7cc7ff26, 0 0 10px 2px #7cc7ff59; }
+  .timer { flex: none; font-family: var(--mono); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .2px; line-height: 1; }
+  .chevron { flex: none; color: var(--text-2); }
+  .progress { position: absolute; bottom: 0; left: 0; width: 62%; height: 2px; background: linear-gradient(90deg, #7cc7ff00, var(--accent)); }
+
+  /* expandido encostado */
+  .widget {
+    width: 460px; margin-top: 4px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-top-color: #2b3846;
+    border-radius: 0 0 14px 14px; box-shadow: 0 18px 44px #000000b3;
+  }
+  .widget .bar { margin: 0; border: 0; border-radius: 0; box-shadow: none; width: auto; }
+  .widget .bar::after { content: ''; position: absolute; bottom: 0; left: 0; width: 62%; height: 2px; background: linear-gradient(90deg, #7cc7ff00, var(--accent)); }
+  .tabs { display: flex; gap: 20px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); }
+  .tab { position: relative; padding-bottom: 10px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .tab[data-active] { color: var(--text); }
+  .tab[data-active]::after { content: ''; position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--accent); }
+  .body { display: flex; height: 441px; }
+  .list { flex: 1; min-width: 0; padding: 14px 0; border-right: 1px solid var(--border); }
+  .label { display: block; margin: 0 16px 10px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .88px; text-transform: uppercase; }
+  .row { position: relative; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 16px; }
+  .row + .row { border-top: 1px solid #1a232d; }
+  .row[data-focus] { background: #7cc7ff12; }
+  .row[data-focus]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--accent); }
+  .row .dot { background: var(--muted); }
+  .row[data-focus] .dot { background: var(--accent); box-shadow: 0 0 0 3px #7cc7ff29; }
+  .row[data-done] .dot { background: var(--success); }
+  .row-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+  .row-title { overflow: hidden; font-size: 13px; font-weight: 500; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+  .row-meta { overflow: hidden; color: var(--muted); font-size: 11px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+  .row-total { flex: none; color: var(--text-2); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ctx { display: flex; flex: none; flex-direction: column; gap: 8px; width: 176px; padding: 14px 16px; }
+  .ctx-title { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 1.25; }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .stat dt { color: var(--muted); font-size: 11px; }
+  .stat dd { margin: 0; color: var(--text); font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .stat-block { margin: 0; padding: 10px 0 0; border-top: 1px solid var(--border); }
+  .conn { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 11px; }
+  .conn .dot { background: var(--success); }
+  .dock { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 14px; border-top: 1px solid var(--border); background: var(--raised); }
+  .dock-group { display: flex; align-items: center; gap: 18px; }
+  .dock-icon { color: var(--text-2); display: flex; }
+  .dock-pill { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--text); color: #0b0f14; }
+
+  h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+  h2 small { margin-left: 10px; color: var(--muted); font-size: 11px; font-weight: 400; }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin: 0; padding: 0; list-style: none; }
+  .notes li { display: flex; gap: 10px; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+  .notes b { color: var(--text); font-weight: 600; }
+  .tag { flex: none; width: 18px; height: 18px; border-radius: 999px; font-family: var(--mono); font-size: 9px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .tag.pro { background: #6fd3a21f; color: var(--success); }
+  .tag.con { background: #f2c36b1f; color: var(--warning); }
+  .foot { margin: 40px 0 0; color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · variação</p>
+  <h1>Barra encostada no topo</h1>
+  <p class="lede">
+    Mesmo componente, mesma largura, mesmo raio inferior. Muda de onde ele nasce: da borda da tela
+    em vez de flutuar 20 px abaixo dela.
+  </p>
+
+  <h2>Hoje — flutuante <small>topOffset 20 · raio 14 nos quatro cantos · sombra 360°</small></h2>
+  <div class="crop">
+    <span class="edge"></span>
+    <div class="bar floating">
+      <span class="chip"></span>
+      <div class="title-block">
+        <span class="title">Wireframe do painel de foco</span>
+        <span class="meta"><span class="dot halo"></span><span>Em foco · 3 de 7 · 42 min</span></span>
+      </div>
+      <span class="timer">24:56</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="progress"></span>
+    </div>
+    <span class="caption">flutuante · 460 × 56 · ocupa 76 px da tela</span>
+  </div>
+
+  <h2>Encostada <small>topOffset 4 · raio 0 0 14 14 · sombra só para baixo</small></h2>
+  <div class="crop">
+    <span class="edge"></span>
+    <span class="gutter"></span>
+    <span class="gutter-label">4 px de folga</span>
+    <div class="bar docked">
+      <span class="chip"></span>
+      <div class="title-block">
+        <span class="title">Wireframe do painel de foco</span>
+        <span class="meta"><span class="dot halo"></span><span>Em foco · 3 de 7 · 42 min</span></span>
+      </div>
+      <span class="timer">24:56</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="progress"></span>
+    </div>
+    <span class="caption">encostada · ocupa 60 px da tela</span>
+  </div>
+
+  <h2>Encostada + expandida <small>a superfície cresce como uma gaveta da borda</small></h2>
+  <div class="crop" data-tall>
+    <span class="edge"></span>
+    <span class="gutter"></span>
+    <div class="widget">
+      <div class="bar">
+        <span class="chip"></span>
+        <div class="title-block">
+          <span class="title">Wireframe do painel de foco</span>
+          <span class="meta"><span class="dot halo"></span><span>Em foco · 3 de 7 · 42 min</span></span>
+        </div>
+        <span class="timer">24:56</span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <div class="tabs">
+        <span class="tab" data-active>Tasks</span>
+        <span class="tab">Detalhes</span>
+      </div>
+      <div class="body">
+        <div class="list">
+          <span class="label">Tasks · 4 de 7</span>
+          <div class="row" data-focus>
+            <span class="dot"></span>
+            <div class="row-text">
+              <span class="row-title">Wireframe do painel de foco</span>
+              <span class="row-meta">In Progress · 42 min</span>
+            </div>
+            <span class="row-total">00:42:18</span>
+          </div>
+          <div class="row">
+            <span class="dot"></span>
+            <div class="row-text">
+              <span class="row-title">Revisar contrato de IPC do bridge</span>
+              <span class="row-meta">In Progress · 12 min</span>
+            </div>
+            <span class="row-total">00:12:04</span>
+          </div>
+          <div class="row" data-done>
+            <span class="dot"></span>
+            <div class="row-text">
+              <span class="row-title">Testes do focus engine</span>
+              <span class="row-meta">Done · 1 h 08</span>
+            </div>
+            <span class="row-total">01:08:33</span>
+          </div>
+          <div class="row">
+            <span class="dot"></span>
+            <div class="row-text">
+              <span class="row-title">Documentar decisão de cor</span>
+              <span class="row-meta">To Do · —</span>
+            </div>
+            <span class="row-total">00:00</span>
+          </div>
+        </div>
+        <div class="ctx">
+          <span class="label">Em foco</span>
+          <p class="ctx-title">Wireframe do painel de foco</p>
+          <dl class="stat-block">
+            <div class="stat"><dt>Sessão</dt><dd>24:56</dd></div>
+            <div class="stat"><dt>Total hoje</dt><dd>01:12:40</dd></div>
+            <div class="stat"><dt>Meta</dt><dd>02:00</dd></div>
+          </dl>
+          <div class="conn"><span class="dot"></span><span>Conectado</span></div>
+        </div>
+      </div>
+      <div class="dock">
+        <div class="dock-group">
+          <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></span>
+          <span class="dock-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
+          <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+        </div>
+        <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg></span>
+      </div>
+    </div>
+    <span class="caption">460 × 588 · topOffset 4</span>
+  </div>
+
+  <ul class="notes">
+    <li><span class="tag pro">+</span><span><b>Alvo infinito.</b> Encostada na borda, o ponteiro não precisa acertar 56 px: acerta uma borda. Mirar fica mais fácil que hoje.</span></li>
+    <li><span class="tag pro">+</span><span><b>Devolve 20 px.</b> A pegada vertical cai de 76 para 60 px. A barra incomoda menos o conteúdo embaixo.</span></li>
+    <li><span class="tag pro">+</span><span><b>Para de parecer notificação.</b> Card solto com quatro cantos redondos lê como toast; topo reto lê como chrome do sistema.</span></li>
+    <li><span class="tag pro">+</span><span><b>A gaveta ganha sentido.</b> Expandir a partir da borda é o gesto do <i>image 6</i>, sem imitar notch.</span></li>
+    <li><span class="tag con">−</span><span><b>O gesto de maximizar.</b> Arrastar janela para o topo nasce exatamente em y=0. Por isso os 4 px de folga.</span></li>
+    <li><span class="tag con">−</span><span><b>Fullscreen.</b> Em vídeo/jogo em tela cheia, a barra colada cobre a primeira faixa. Precisa de auto-ocultar.</span></li>
+  </ul>
+
+  <p class="foot">Medidas em px CSS · mesma paleta e raios de src/renderer/shared/styles/tokens.css</p>
+
+</div>
+</body>
+</html>

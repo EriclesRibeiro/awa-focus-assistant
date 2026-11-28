@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — Reestruturação da barra</title>
+<style>
+  :root {
+    --page: #080b0f;
+    --surface: #0f141a;
+    --raised: #141b23;
+    --border: #222d39;
+    --warning-bg: #1e1a12;
+    --warning-border: #5a4520;
+    --accent: #7cc7ff;
+    --violet: #a78bfa;
+    --success: #6fd3a2;
+    --warning: #f2c36b;
+    --danger: #ff8e8e;
+    --text: #f4f7fa;
+    --text-2: #a7b2be;
+    --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0 44px;
+    background: #05070a;
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .board {
+    width: 984px;
+    margin: 0 auto;
+    padding: 52px 0 12px;
+  }
+
+  .board-head { margin-bottom: 56px; }
+
+  .eyebrow {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+  }
+
+  .lede {
+    margin: 0 0 24px;
+    max-width: 620px;
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .states {
+    display: grid;
+    grid-template-columns: 460px 460px;
+    gap: 56px 64px;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 52px; }
+
+  figure { margin: 0; position: relative; width: 460px; }
+
+  figcaption {
+    margin-top: 26px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+  }
+
+  figcaption b {
+    margin-right: 8px;
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  /* ---------- barra ---------- */
+
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 460px;
+    height: 56px;
+    padding: 0 14px;
+    overflow: hidden;
+    background: var(--raised);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .chip {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #9ad7ff, var(--violet));
+    box-shadow: 0 0 0 1px #ffffff26 inset, 0 4px 14px #7cc7ff4d;
+  }
+
+  .title-block { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+
+  .title {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .meta span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+
+  .dot.halo { box-shadow: 0 0 0 3px #7cc7ff26, 0 0 10px 2px #7cc7ff59; }
+
+  .timer {
+    flex: none;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
+    line-height: 1;
+  }
+
+  .chevron { flex: none; color: var(--text-2); }
+
+  .progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 62%;
+    height: 2px;
+    background: linear-gradient(90deg, #7cc7ff00, var(--accent));
+  }
+
+  /* ---------- aviso ---------- */
+
+  .bar.warn {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+  }
+
+  .bar.warn .title { color: #f7efde; font-size: 12px; font-weight: 500; }
+
+  .bar.warn .icon-warn { flex: none; color: var(--warning); }
+
+  .bar.warn .action {
+    flex: none;
+    color: var(--warning);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .bar.warn .timer { color: var(--muted); font-size: 18px; }
+
+  .bar.warn .progress { background: linear-gradient(90deg, #f2c36b00, var(--warning)); }
+
+  /* ---------- expandido ---------- */
+
+  .widget {
+    width: 460px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px #00000099;
+  }
+
+  .widget .bar {
+    width: auto;
+    background: var(--raised);
+    border: 0;
+    border-radius: 0;
+  }
+
+  .widget .bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 62%;
+    height: 2px;
+    background: linear-gradient(90deg, #7cc7ff00, var(--accent));
+  }
+
+  .tabs {
+    display: flex;
+    gap: 20px;
+    padding: 12px 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    position: relative;
+    padding-bottom: 10px;
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .tab[data-active] { color: var(--text); }
+
+  .tab[data-active]::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .body { display: flex; height: 441px; }
+
+  .list {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .label {
+    display: block;
+    margin: 0 16px 10px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.88px;
+    text-transform: uppercase;
+  }
+
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .row + .row { border-top: 1px solid #1a232d; }
+
+  .row[data-focus] { background: #7cc7ff12; }
+
+  .row[data-focus]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .row .dot { background: var(--muted); }
+  .row[data-focus] .dot { background: var(--accent); box-shadow: 0 0 0 3px #7cc7ff29; }
+  .row[data-done] .dot { background: var(--success); }
+
+  .row-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+
+  .row-title {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .row-meta {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .row-total {
+    flex: none;
+    color: var(--text-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ctx {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 176px;
+    padding: 14px 16px;
+  }
+
+  .ctx-title {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+  .stat dt { color: var(--muted); font-size: 11px; }
+  .stat dd {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-block {
+    margin: 0;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .conn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: 11px;
+  }
+
+  .conn .dot { background: var(--success); }
+
+  .dock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 14px;
+    border-top: 1px solid var(--border);
+    background: var(--raised);
+  }
+
+  .dock-group { display: flex; align-items: center; gap: 18px; }
+
+  .dock-icon { color: var(--text-2); display: flex; }
+
+  .dock-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #0b0f14;
+  }
+
+  /* ---------- legenda ---------- */
+
+  .legend {
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .legend h2 {
+    margin: 0 0 14px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .legend ol { margin: 0; padding: 0; list-style: none; }
+
+  .legend li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .legend li + li { border-top: 1px solid #1a232d; }
+
+  .badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    border-radius: 999px;
+    background: #7cc7ff1f;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+  }
+
+  .mark {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #7cc7ff4d;
+    border-radius: 999px;
+    background: #0b0f14ee;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .foot {
+    margin-top: 56px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="board-head">
+    <p class="eyebrow">AWA · proposta de reestruturação</p>
+    <h1>Uma superfície, um número</h1>
+    <p class="lede">
+      A barra e o painel viram um corpo só. O tempo deixa de competir com o título e passa a ser o
+      elemento principal da superfície. Cor indica estado — nunca decoração.
+    </p>
+    <ul class="chips">
+      <li>timer herói</li>
+      <li>superfície única</li>
+      <li>progresso contínuo</li>
+      <li>halo de estado</li>
+      <li>aviso como estado</li>
+      <li>dock no rodapé</li>
+    </ul>
+  </header>
+
+  <div class="states">
+
+    <div class="col">
+
+      <!-- 01 -->
+      <figure>
+        <div class="bar">
+          <span class="chip"></span>
+          <div class="title-block">
+            <span class="title">Wireframe do painel de foco</span>
+            <span class="meta">
+              <span class="dot halo"></span>
+              <span>Em foco · 3 de 7 · 42 min</span>
+            </span>
+          </div>
+          <span class="timer">24:56</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="progress"></span>
+        </div>
+        <span class="mark" style="top:-9px; left:352px;">1</span>
+        <span class="mark" style="bottom:6px; right:-9px;">3</span>
+        <span class="mark" style="top:-9px; left:150px;">4</span>
+        <figcaption><b>01</b> Repouso · 460 × 56 · raio 14 · hairline #222D39</figcaption>
+      </figure>
+
+      <!-- 03 -->
+      <figure>
+        <div class="bar warn">
+          <svg class="icon-warn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 21H2L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>
+          <div class="title-block">
+            <span class="title">Sem conexão com o Azure DevOps — usando dados locais</span>
+          </div>
+          <span class="action">Tentar novamente</span>
+          <span class="timer">24:56</span>
+          <span class="progress"></span>
+        </div>
+        <span class="mark" style="top:-9px; left:16px;">5</span>
+        <figcaption><b>03</b> Aviso como estado · sem card de 56 px dentro do painel</figcaption>
+      </figure>
+
+      <!-- legenda -->
+      <div class="legend">
+        <h2>Elementos adotados</h2>
+        <ol>
+          <li><span class="badge">1</span><span><b>Timer herói</b> — mono tabular 22 px, o dobro do título; resolve foco sem competir com ele.</span></li>
+          <li><span class="badge">2</span><span><b>Superfície única</b> — header e corpo sem gap nem borda entre eles; raio 14 nas pontas.</span></li>
+          <li><span class="badge">3</span><span><b>Progresso contínuo</b> — 2 px na base, largura = fração decorrida, cor = tom do estado.</span></li>
+          <li><span class="badge">4</span><span><b>Halo de estado</b> — dot de 8 px com halo de 3 px só quando há foco ativo.</span></li>
+          <li><span class="badge">5</span><span><b>Aviso como estado</b> — a barra muda de fundo, uma linha truncada e uma ação.</span></li>
+          <li><span class="badge">6</span><span><b>Dock no rodapé</b> — ícones saem da barra; sobra largura para o timer.</span></li>
+        </ol>
+      </div>
+
+    </div>
+
+    <div class="col">
+
+      <!-- 02 -->
+      <figure>
+        <div class="widget">
+          <div class="bar">
+            <span class="chip"></span>
+            <div class="title-block">
+              <span class="title">Wireframe do painel de foco</span>
+              <span class="meta">
+                <span class="dot halo"></span>
+                <span>Em foco · 3 de 7 · 42 min</span>
+              </span>
+            </div>
+            <span class="timer">24:56</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <div class="tabs">
+            <span class="tab" data-active>Tasks</span>
+            <span class="tab">Detalhes</span>
+          </div>
+
+          <div class="body">
+            <div class="list">
+              <span class="label">Tasks · 4 de 7</span>
+
+              <div class="row" data-focus>
+                <span class="dot"></span>
+                <div class="row-text">
+                  <span class="row-title">Wireframe do painel de foco</span>
+                  <span class="row-meta">In Progress · 42 min</span>
+                </div>
+                <span class="row-total">00:42:18</span>
+              </div>
+
+              <div class="row">
+                <span class="dot"></span>
+                <div class="row-text">
+                  <span class="row-title">Revisar contrato de IPC do bridge</span>
+                  <span class="row-meta">In Progress · 12 min</span>
+                </div>
+                <span class="row-total">00:12:04</span>
+              </div>
+
+              <div class="row" data-done>
+                <span class="dot"></span>
+                <div class="row-text">
+                  <span class="row-title">Testes do focus engine</span>
+                  <span class="row-meta">Done · 1 h 08</span>
+                </div>
+                <span class="row-total">01:08:33</span>
+              </div>
+
+              <div class="row">
+                <span class="dot"></span>
+                <div class="row-text">
+                  <span class="row-title">Documentar decisão de cor</span>
+                  <span class="row-meta">To Do · —</span>
+                </div>
+                <span class="row-total">00:00</span>
+              </div>
+            </div>
+
+            <div class="ctx">
+              <span class="label">Em foco</span>
+              <p class="ctx-title">Wireframe do painel de foco</p>
+              <dl class="stat-block">
+                <div class="stat"><dt>Sessão</dt><dd>24:56</dd></div>
+                <div class="stat"><dt>Total hoje</dt><dd>01:12:40</dd></div>
+                <div class="stat"><dt>Meta</dt><dd>02:00</dd></div>
+              </dl>
+              <div class="conn"><span class="dot"></span><span>Conectado</span></div>
+            </div>
+          </div>
+
+          <div class="dock">
+            <div class="dock-group">
+              <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></span>
+              <span class="dock-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg></span>
+              <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            </div>
+            <span class="dock-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg></span>
+          </div>
+        </div>
+
+        <span class="mark" style="top:26px; right:-9px;">2</span>
+        <span class="mark" style="bottom:62px; right:-9px;">6</span>
+        <figcaption><b>02</b> Expandido · 460 × 584 · header e corpo contínuos</figcaption>
+      </figure>
+
+    </div>
+
+  </div>
+
+  <p class="foot">
+    Medidas em px CSS · paleta e raios de src/renderer/shared/styles/tokens.css ·
+    números em Inter / JetBrains Mono tabular
+  </p>
+
+</div>
+</body>
+</html>

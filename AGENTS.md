@@ -12,7 +12,8 @@ Guia de entrada para agentes de código. Leia antes de editar.
 6. O LLD do componente em que você vai trabalhar.
 7. [`docs/project/harness.md`](docs/project/harness.md) — toolchain, testes, CI e packaging.
 8. [`docs/project/workflow.md`](docs/project/workflow.md) — branches, commits, DoD, release e Figma.
-9. [`docs/design-new/README.md`](docs/design-new/README.md) — design V1 aprovado.
+9. [`docs/design-v0.1.0/README.md`](docs/design-v0.1.0/README.md) — design V1 aprovado.
+10. [`docs/design-v0.2.0/README.md`](docs/design-v0.2.0/README.md) — reestruturação visual V2 (conceito, ainda não implementada).
 
 ## Estado atual
 
@@ -22,7 +23,8 @@ Guia de entrada para agentes de código. Leia antes de editar.
 - A fase 3 está implementada e testada: **Window & Shortcut Manager** e **Bar UI/Settings UI** integrados ao bootstrap. O checklist de release foi concluído em 22/11/2026 com ressalvas registradas: 1 monitor a 100%, soak de 8 h/1 monitor e matriz física de 2/3 monitores não executada.
 - A versão **v0.1.0** foi publicada em 22/11/2026 como instalador NSIS x64, sem assinatura e sem auto-update.
 - O design aprovado está na página `AWA — New Concept` do Figma.
-- A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-new/assets/brand`](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
+- A **V2 visual** está especificada em [`docs/design-v0.2.0`](docs/design-v0.2.0/README.md) (sinal mínimo na borda, interação por clique, âncora configurável). É conceito: nada da V2 foi implementado.
+- A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-v0.1.0/assets/brand`](docs/design-v0.1.0/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
 
 ## Comandos
 

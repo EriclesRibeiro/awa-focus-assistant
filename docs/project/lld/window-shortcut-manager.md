@@ -959,7 +959,7 @@ Nenhuma é segredo. O atalho efetivo é configuração do usuário; o default é
 
 - O default `CommandOrControl+Alt+A` foi escolhido no LLD; se colidir com a IDE do usuário, o Settings permite trocar. O aviso de conflito é explícito.
 - Desktops virtuais do Windows não são fixados pelo Electron; testar e documentar como limitação da v1.
-- O ícone da bandeja (`resources/tray.ico`) é gerado a partir de `docs/design-new/assets/brand/awa-logo-tray-icon.svg`; o fallback `tray.png` cobre o desenvolvimento.
+- O ícone da bandeja (`resources/tray.ico`) é gerado a partir de `docs/design-v0.1.0/assets/brand/awa-logo-tray-icon.svg`; o fallback `tray.png` cobre o desenvolvimento.
 - O tema é dark-only, conforme o design aprovado para a V1; tema claro fica para uma versão futura.
 - O comportamento em tela cheia exclusiva/UAC é limitação conhecida do Windows, não um bug do app.
 

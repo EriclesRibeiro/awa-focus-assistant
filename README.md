@@ -13,14 +13,14 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 - [Harness do projeto](docs/project/harness.md)
 - [Workflow — branches, commits, DoD e release](docs/project/workflow.md)
 - [AGENTS — guia para agentes](AGENTS.md)
-- [Design V1 — novo conceito](docs/design-new/README.md)
-- [Plugin local do Figma](docs/design-new/plugin/README.md)
+- [Design V1 — novo conceito](docs/design-v0.1.0/README.md)
+- [Plugin local do Figma](docs/design-v0.1.0/plugin/README.md)
 
 ## Estado
 
 - **v0.1.0 publicado em 22/11/2026** — instalador NSIS x64 por usuário, sem assinatura e sem auto-update: [release](https://github.com/EriclesRibeiro/awa-focus-assistant/releases/tag/v0.1.0).
 - LLD das fases 1–3 concluído; design V1 aprovado.
-- Marca **AWA 03 — Uma de muitas** documentada em [docs/design-new/assets/brand](docs/design-new/assets/brand/README.md) e aplicada aos ícones de app e bandeja.
+- Marca **AWA 03 — Uma de muitas** documentada em [docs/design-v0.1.0/assets/brand](docs/design-v0.1.0/assets/brand/README.md) e aplicada aos ícones de app e bandeja.
 - Harness etapas 1–3 concluídas localmente: walking skeleton (barra, Settings, IPC de saúde, build e NSIS), test harness com CI e packaging com keyring/ícones.
 - Fase 1 do LLD concluída: **Focus & Timer + Persistence** implementados, testados e ligados ao bootstrap.
 - Fase 2 concluída: **Secret Store, Logger, Gateway e IPC Bridge** implementados e ligados ao bootstrap.

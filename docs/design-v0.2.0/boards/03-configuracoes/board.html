@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AWA — tela: configurações</title>
+<style>
+  :root {
+    --page: #06070a; --surface: #0f141a; --raised: #141b23; --border: #222d39; --control: #1b2430;
+    --ice: #7cc7ff; --amber: #f2c36b; --teal: #4fd1c5; --danger: #ff8e8e;
+    --text: #f4f7fa; --text-2: #a7b2be; --muted: #6e7b88;
+    --sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0 40px; background: var(--page); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .board { width: 1072px; margin: 0 auto; padding: 42px 0 10px; }
+
+  .eyebrow { margin: 0 0 12px; color: var(--teal); font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
+  h1 { margin: 0 0 10px; font-size: 30px; font-weight: 600; letter-spacing: -.5px; }
+  .lede { margin: 0 0 34px; max-width: 780px; color: var(--text-2); font-size: 13px; line-height: 1.65; }
+
+  .pair { display: grid; grid-template-columns: 520px 520px; gap: 32px; align-items: start; }
+  .cap { margin: 14px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+  .cap b { color: var(--text-2); font-weight: 600; }
+
+  .win { width: 520px; height: 600px; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 22px 54px #000000b3; }
+  .hdr { display: flex; align-items: center; justify-content: space-between; padding: 17px 20px 13px; }
+  .hdr h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .x { display: flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 6px; color: var(--text-2); background: #ffffff0a; }
+
+  .tabs { display: flex; gap: 22px; padding: 0 20px; border-bottom: 1px solid var(--border); }
+  .tab { position: relative; padding: 0 0 10px; color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .tab[data-on] { color: var(--text); }
+  .tab[data-on]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ice); }
+
+  .content { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 18px 20px; overflow: hidden; }
+  .group { display: block; margin: 0 0 9px; color: var(--muted); font-size: 9.5px; font-weight: 600; letter-spacing: .9px; text-transform: uppercase; }
+
+  .row { display: flex; align-items: center; gap: 14px; }
+  .row > div { flex: 1; min-width: 0; }
+  .row b { display: block; font-size: 12px; font-weight: 600; }
+  .row p { margin: 3px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.45; }
+
+  .field { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; background: #0b1016; border: 1px solid var(--border); border-radius: 8px; }
+  .field span { font-family: var(--mono); font-size: 11px; color: var(--text); }
+  .field em { margin-left: auto; font-style: normal; color: var(--ice); font-size: 10.5px; font-weight: 600; }
+  .hintline { margin: 7px 0 0; color: var(--muted); font-size: 10px; }
+
+  .toggle { position: relative; flex: none; width: 34px; height: 19px; border-radius: 999px; background: var(--control); border: 1px solid var(--border); }
+  .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--muted); }
+  .toggle[data-on] { background: #1d3b52; border-color: #2f5f7f; }
+  .toggle[data-on]::after { left: auto; right: 2px; background: var(--ice); }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 11px 6px 9px;
+    background: #0b1016; border: 1px solid var(--border); border-radius: 10px; color: var(--text-2); font-size: 10.5px; font-weight: 500; }
+  .tile[data-sel] { border-color: #2f5f7f; background: #10222f; color: var(--text); }
+  .tile[data-warn] { opacity: .72; }
+  .tilehint { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+  .tilehint b { color: var(--amber); font-weight: 600; }
+
+  .actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .btn { padding: 7px 13px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+  .btn.ghost { color: var(--text-2); }
+  .btn.primary { background: var(--ice); color: #07131c; }
+  .foot { display: flex; align-items: center; gap: 8px; padding: 11px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; }
+  .foot i { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .foot em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 9.5px; }
+
+  .footnote { margin: 30px 0 4px; color: var(--muted); font-size: 10.5px; line-height: 1.6; max-width: 1000px; }
+  .footnote b { color: var(--text-2); }
+  .dash { margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <p class="eyebrow">AWA · design V2 · tela 03</p>
+  <h1>Configurações</h1>
+  <p class="lede">
+    A única tela nova da V2 é um bloco em Preferências. Conexão e automação ficam como estão: a
+    reestruturação mexe em presença, não em fluxo de trabalho.
+  </p>
+
+  <div class="pair">
+
+    <!-- conexão -->
+    <div>
+      <div class="win">
+        <div class="hdr"><h2>Configurações</h2><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span></div>
+        <div class="tabs"><span class="tab" data-on>Conexão</span><span class="tab">Preferências</span></div>
+
+        <div class="content">
+          <div>
+            <span class="group">Escopo</span>
+            <div class="row">
+              <div>
+                <b>Contoso · AWA</b>
+                <p>Organização e projeto de onde as tasks vêm.</p>
+              </div>
+              <span class="btn ghost">Alterar</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="group">Token de acesso</span>
+            <div class="field">
+              <span>••••••••••••••••</span>
+              <em>Substituir</em>
+            </div>
+            <p class="hintline">Guardado no Windows Credential Manager. Nunca sai do processo principal.</p>
+          </div>
+
+          <div class="dash"></div>
+
+          <div class="actions">
+            <span class="btn ghost">Testar conexão</span>
+            <span class="btn primary">Salvar</span>
+          </div>
+        </div>
+
+        <div class="foot"><i></i> Conectado · atualizado há 2 min <em>AWA 0.2.0 · Windows</em></div>
+      </div>
+      <p class="cap"><b>Conexão.</b> Inalterada. O PAT continua mascarado e o botão de substituir continua sendo o único caminho para trocá-lo.</p>
+    </div>
+
+    <!-- preferências -->
+    <div>
+      <div class="win">
+        <div class="hdr"><h2>Configurações</h2><span class="x"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></span></div>
+        <div class="tabs"><span class="tab">Conexão</span><span class="tab" data-on>Preferências</span></div>
+
+        <div class="content">
+          <div>
+            <span class="group">Automação</span>
+            <div class="row">
+              <div>
+                <b>Mover para Em andamento ao fixar</b>
+                <p>A transição é feita uma vez, sem reverter.</p>
+              </div>
+              <span class="toggle" data-on></span>
+            </div>
+          </div>
+
+          <div>
+            <span class="group">Atalho global</span>
+            <div class="field"><span>Ctrl + Alt + A</span><em>Gravar</em></div>
+          </div>
+
+          <div>
+            <span class="group">Posição da barra</span>
+            <div class="tiles">
+              <div class="tile">
+                <svg width="42" height="28" viewBox="0 0 42 28" fill="none">
+                  <rect x="0.5" y="0.5" width="41" height="27" rx="4" fill="#0d1319" stroke="#33414f"/>
+                  <rect x="15" y="1" width="12" height="4" rx="1" fill="#f2c36b"/>
+                </svg>
+                Topo
+              </div>
+              <div class="tile" data-sel>
+                <svg width="42" height="28" viewBox="0 0 42 28" fill="none">
+                  <rect x="0.5" y="0.5" width="41" height="27" rx="4" fill="#0d1319" stroke="#2f5f7f"/>
+                  <rect x="1" y="10" width="4" height="8" rx="1" fill="#f2c36b"/>
+                </svg>
+                Esquerda
+              </div>
+              <div class="tile" data-warn>
+                <svg width="42" height="28" viewBox="0 0 42 28" fill="none">
+                  <rect x="0.5" y="0.5" width="41" height="27" rx="4" fill="#0d1319" stroke="#33414f"/>
+                  <rect x="37" y="10" width="4" height="8" rx="1" fill="#f2c36b" opacity=".55"/>
+                  <rect x="39" y="2" width="2" height="24" fill="#ff8e8e" opacity=".35"/>
+                </svg>
+                Direita
+              </div>
+            </div>
+            <p class="tilehint">Na esquerda pode cobrir a activity bar do editor. Na direita encosta no <b>scrollbar</b>.</p>
+          </div>
+
+          <div class="dash"></div>
+
+          <div class="actions">
+            <span class="btn ghost">Redefinir</span>
+            <span class="btn primary">Salvar preferências</span>
+          </div>
+        </div>
+
+        <div class="foot"><i></i> Conectado · atualizado há 2 min <em>AWA 0.2.0 · Windows</em></div>
+      </div>
+      <p class="cap"><b>Preferências.</b> Único bloco novo: posição da barra, no mesmo ciclo de salvar do atalho. Sem aba nova, sem reinício.</p>
+    </div>
+
+  </div>
+
+  <p class="footnote">
+    <b>Fora desta tela:</b> âncora por monitor, tamanho do painel e tema claro ficaram de fora da V2. Se
+    entrarem depois, entram como blocos aqui — a tela já tem o padrão de grupo + linha + ação.
+  </p>
+  <p class="footnote">
+    <b>Validação de espaço:</b> com quatro blocos, o conteúdo continua cabendo em 520×600 sem rolagem; o
+    botão de salvar fica no mesmo lugar de hoje.
+  </p>
+
+</div>
+</body>
+</html>
