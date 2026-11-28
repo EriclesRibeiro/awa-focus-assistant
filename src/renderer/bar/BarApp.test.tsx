@@ -126,6 +126,40 @@ describe('BarApp', () => {
     expect(container.querySelector('[data-swap="true"]')).not.toBeNull();
   });
 
+  it('plays the lane swap when the task changes from the panel', async () => {
+    const fake = createFakeAwa();
+    const { container } = renderBar(fake);
+    await screen.findByRole('button', { name: /AWA —/ });
+
+    setHeight(584);
+    fireEvent(window, new Event('resize'));
+    await screen.findByRole('tab', { name: 'Tasks' });
+
+    act(() => {
+      fake.emitSnapshot(
+        createFocusSnapshot({
+          revision: 6,
+          focus: {
+            workItemId: 4822,
+            sessionId: 'session-4822',
+            startedAtUtc: '2026-11-20T12:00:00.000Z',
+            elapsedMs: 0,
+            totalMs: 0,
+            suspended: false,
+          },
+        }),
+      );
+    });
+    expect(container.querySelector('[data-swap="true"]')).toBeNull();
+
+    setHeight(56);
+    fireEvent(window, new Event('resize'));
+
+    await waitFor(() => {
+      expect(container.querySelector('[data-swap="true"]')).not.toBeNull();
+    });
+  });
+
   it('toggles pause from the panel header', async () => {
     const fake = createFakeAwa();
     renderBar(fake, 584);

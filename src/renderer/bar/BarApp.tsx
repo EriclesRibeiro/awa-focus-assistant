@@ -41,6 +41,10 @@ export function BarApp({ store }: { store?: BarStore }) {
   const [warningBusyId, setWarningBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [pauseBusy, setPauseBusy] = useState(false);
+  const [swapping, setSwapping] = useState(false);
+  // Última task que o sinal chegou a mostrar. Vive no BarApp porque o sinal é desmontado quando o
+  // painel abre — trocar de task pelo painel precisa animar quando o sinal volta.
+  const lastShownTask = useRef<number | null>(null);
   const restoreBarFocus = useRef(false);
 
   const focusedTask = focus
@@ -107,6 +111,26 @@ export function BarApp({ store }: { store?: BarStore }) {
     };
   }, [expanded, collapse]);
 
+  const switchKey = focus?.workItemId ?? null;
+
+  useEffect(() => {
+    if (expanded) {
+      return;
+    }
+    const previous = lastShownTask.current;
+    lastShownTask.current = switchKey;
+    if (typeof previous !== 'number' || typeof switchKey !== 'number' || previous === switchKey) {
+      return;
+    }
+    setSwapping(true);
+    const timer = window.setTimeout(() => {
+      setSwapping(false);
+    }, 420);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [expanded, switchKey]);
+
   const toggleExpanded = useCallback(() => {
     void bar.setMode(expanded ? 'signal' : 'panel');
   }, [bar, expanded]);
@@ -118,7 +142,6 @@ export function BarApp({ store }: { store?: BarStore }) {
       setPauseBusy(false);
     });
   }, [bar, focus?.suspended]);
-
   const openSettings = useCallback(() => {
     void bar.openSettings();
   }, [bar]);
@@ -219,7 +242,7 @@ export function BarApp({ store }: { store?: BarStore }) {
           bead={bead}
           expanded={expanded}
           loading={snapshot.status === 'loading'}
-          taskKey={focus?.workItemId ?? null}
+          swapping={swapping}
           label={signalLabel}
           onToggleExpanded={toggleExpanded}
         />

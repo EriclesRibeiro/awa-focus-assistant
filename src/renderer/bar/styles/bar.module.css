@@ -973,3 +973,15 @@
     animation: none;
   }
 }
+
+/* Topo explícito: vence a regra de retrato e deixa claro qual lado é reto. */
+.shell[data-anchor='top'] .signal {
+  border-top: 0;
+  border-bottom: 1px solid #232c37;
+  border-radius: 0 0 10px 10px;
+}
+
+.shell[data-anchor='top'] .panel {
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}

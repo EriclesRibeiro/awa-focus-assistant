@@ -1,16 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
 import styles from '../styles/bar.module.css';
 
 export type BeadState = 'focus' | 'paused' | 'done' | 'danger' | 'idle';
-
-const SWAP_MS = 420;
 
 export interface SignalBarProps {
   bead: BeadState;
   expanded: boolean;
   loading: boolean;
-  /** Identidade da task em foco; a troca dispara a animação de trilha. */
-  taskKey: number | null;
+  /** Um pulso de troca de trilha, disparado pelo BarApp quando a task muda. */
+  swapping: boolean;
   /** Nome acessível completo: o sinal não mostra texto. */
   label: string;
   onToggleExpanded: () => void;
@@ -20,29 +17,10 @@ export function SignalBar({
   bead,
   expanded,
   loading,
-  taskKey,
+  swapping,
   label,
   onToggleExpanded,
 }: SignalBarProps) {
-  const [swapping, setSwapping] = useState(false);
-  const previousTask = useRef<number | null | undefined>(undefined);
-
-  useEffect(() => {
-    const previous = previousTask.current;
-    previousTask.current = taskKey;
-    // Só anima quando havia uma task antes e ela mudou: restaurar sessão no boot não é troca.
-    if (typeof previous !== 'number' || typeof taskKey !== 'number' || previous === taskKey) {
-      return;
-    }
-    setSwapping(true);
-    const timer = window.setTimeout(() => {
-      setSwapping(false);
-    }, SWAP_MS);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [taskKey]);
-
   return (
     <button
       type="button"
