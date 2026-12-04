@@ -2,7 +2,7 @@
 
 Aplicação desktop Windows para manter **uma** task do Azure DevOps em foco, com timer acumulado e transição automática para “Em andamento”. O objetivo é responder “qual é a minha task agora?” sem abrir o navegador.
 
-Este repositório contém a documentação de produto, arquitetura, design, o plugin local do conceito V1, o harness e a implementação da versão **v0.1.0**.
+Este repositório contém a documentação de produto, arquitetura, design, o plugin local do conceito V1, o harness e a implementação da **v0.1.0** (publicada) e da **v0.2.0** (em `main`, ainda não publicada).
 
 ## Documentação
 
@@ -13,7 +13,8 @@ Este repositório contém a documentação de produto, arquitetura, design, o pl
 - [Harness do projeto](docs/project/harness.md)
 - [Workflow — branches, commits, DoD e release](docs/project/workflow.md)
 - [AGENTS — guia para agentes](AGENTS.md)
-- [Design V1 — novo conceito](docs/design-v0.1.0/README.md)
+- [Design V1 — conceito publicado](docs/design-v0.1.0/README.md)
+- [Design V2 — reestruturação da barra](docs/design-v0.2.0/README.md)
 - [Plugin local do Figma](docs/design-v0.1.0/plugin/README.md)
 
 ## Estado
