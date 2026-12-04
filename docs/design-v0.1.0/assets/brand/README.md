@@ -1,6 +1,10 @@
 # Identidade visual — AWA
 
 > **Status:** marca escolhida — **03 / Uma de muitas**. Aplicada aos ícones de `resources/app.ico` e `resources/tray.ico` em 21/11/2026. O soak de 8 h usou o pacote anterior; os ícones embutidos no executável/instalador passam a valer no próximo `pnpm package`. Mudanças de asset não reiniciam um processo em teste.
+>
+> **Substituída a partir da v0.2.0:** a marca em desenvolvimento é a **constelação**, documentada em
+> [`docs/design-v0.2.0/assets/brand`](../../../design-v0.2.0/assets/brand/README.md). Este documento
+> descreve o design publicado na v0.1.0 e permanece como registro.
 
 ## A ideia
 

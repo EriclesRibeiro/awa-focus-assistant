@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="222" viewBox="80 142 352 222" fill="none" role="img" aria-labelledby="awa-mark-light-title awa-mark-light-desc">
+  <title id="awa-mark-light-title">Símbolo AWA — constelação, para fundos claros</title>
+  <desc id="awa-mark-light-desc">Seis pontos em deriva na diagonal: cinco em azul profundo apagado e um aceso em âmbar.</desc>
+  <circle cx="99" cy="351" r="12" fill="#2F5F7F" opacity=".38"/>
+  <circle cx="143" cy="293" r="15" fill="#2F5F7F" opacity=".55"/>
+  <circle cx="191" cy="325" r="10" fill="#2F5F7F" opacity=".34"/>
+  <circle cx="229" cy="259" r="17" fill="#2F5F7F" opacity=".70"/>
+  <circle cx="285" cy="289" r="11" fill="#2F5F7F" opacity=".39"/>
+  <circle cx="325" cy="227" r="10" fill="#2F5F7F" opacity=".31"/>
+  <circle cx="383" cy="191" r="42" fill="#F2C36B"/>
+</svg>

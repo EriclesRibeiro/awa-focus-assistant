@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-labelledby="awa-tray-title awa-tray-desc">
+  <title id="awa-tray-title">Ícone de bandeja do AWA</title>
+  <desc id="awa-tray-desc">Três pontos em deriva para a bandeja do Windows, sem fundo. Usa cinza médio nos pontos apagados para funcionar em barra clara e escura.</desc>
+  <circle cx="6.2" cy="16.2" r="1.9" fill="#9DAAB8" opacity=".55"/>
+  <circle cx="10.8" cy="11.4" r="2.5" fill="#9DAAB8" opacity=".80"/>
+  <circle cx="16.8" cy="7.4" r="3.7" fill="#F2C36B"/>
+</svg>
