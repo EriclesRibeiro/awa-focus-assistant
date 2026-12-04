@@ -1,11 +1,13 @@
 # AWA — Reestruturação visual V2
 
-> **Status:** conceito aprovado para implementação por fatias. Não implementado.
-> **Data:** 27/11/2026 · rev. 28/11/2026 · **Base:** v0.1.0 (design V1 em [`docs/design-v0.1.0`](../design-v0.1.0/README.md)).
+> **Status:** implementado em `main` desde 02/12/2026; **não publicado**. A v0.1.0 continua sendo o
+> instalador vigente até o release da v0.2.0.
+> **Data:** 27/11/2026 · rev. 04/12/2026 · **Base:** v0.1.0 (design V1 em [`docs/design-v0.1.0`](../design-v0.1.0/README.md)).
 >
-> Esta pasta é a fonte de verdade da V2. A V1 continua valendo para o app publicado até que cada fatia
-> da seção 8 seja entregue. As três telas definitivas estão em [`boards/`](boards/); o caminho explorado
-> até chegar nelas está em [`archive/`](archive/).
+> Esta pasta é a fonte de verdade da V2, e a V2 **já está no código**: F1 a F6b entregues e F7 parcial
+> (cascata como revelação por recorte; burst e piscada descartados com registro na seção 8). O que falta
+> é dogfood e release, não implementação. As três telas definitivas estão em [`boards/`](boards/); o
+> caminho explorado até chegar nelas está em [`archive/`](archive/).
 >
 > **Pasta:** `docs/design-v0.2.0` é o design da versão em desenvolvimento. `docs/design-v0.1.0` permanece
 > como design publicado — regra em [`workflow.md`](../project/workflow.md) §7.
@@ -13,6 +15,9 @@
 ---
 
 ## 1. Resumo
+
+> O parágrafo abaixo descreve o **antes**: o produto como estava na v0.1.0. A V2 já substituiu esse
+> desenho no código; o texto permanece como registro do problema que motivou a mudança.
 
 A V2 não redesenha o produto: redesenha a **presença** dele na tela. Hoje a barra é um card de 460×56
 flutuando 20 px abaixo do topo, com título e contador disputando atenção, e uma janela que captura
@@ -139,7 +144,8 @@ Três telas definitivas. O resto é histórico em [`archive/`](archive/).
 
 ## 8. Fatiamento em features
 
-Cada fatia é um item de trabalho independente, na ordem abaixo. Nenhuma entrega visual antes de F3.
+Cada fatia é um item de trabalho independente, na ordem abaixo. O estado de entrega está logo depois da
+tabela.
 
 | # | Fatia | Objetivo | Toca | Aceite | Risco |
 | --- | --- | --- | --- | --- | --- |
@@ -150,6 +156,22 @@ Cada fatia é um item de trabalho independente, na ordem abaixo. Nenhuma entrega
 | F5 | Superfície única | painel contínuo, contador 22 px, halo, pausa, banner; lista em largura total e detalhes em aba própria | `bar.module.css`, `compact-bar.tsx`, `expanded-panel.tsx`, `task-details.tsx` | sem mudança de contrato; screenshots antes/depois | baixo |
 | F6 | Âncora + Preferências | campo `barAnchor`, validação, persistência, seletor | `shared/contracts/settings.ts`, `main/persistence/*`, `renderer/settings/*` | migração de schema; teste de persistência; troca sem reiniciar | médio |
 | F7 | Personagem (parcial) | Cascata de troca de task como wipe + pop; burst de conclusão e piscada ociosa descartados | `renderer/bar/components/signal-bar.tsx`, CSS | animação one-shot de 420 ms; `prefers-reduced-motion` desliga; sem loop contínuo | baixo |
+
+**Entrega em 02/12/2026:**
+
+| Fatia | Estado |
+| --- | --- |
+| F1 geometria | ✅ PR #2 |
+| F2a contrato de modo | ✅ PR #3 |
+| F2b visibilidade por sessão | ✅ PR #4 |
+| F3 sinal | ✅ PR #5 |
+| F4 hit-test | ✅ fechada por geometria (PR #6): a janela é a forma, não há área transparente |
+| F5 painel | ✅ PR #7 |
+| F6a âncora de janela | ✅ PR #8 |
+| F6b âncora em Preferências | ✅ PR #9 |
+| F7 personagem | ⚠️ parcial — revelação por recorte; burst e piscada descartados |
+
+O que falta não é implementação: é **dogfood** e **release da v0.2.0**.
 
 **Dependências:** F1 → F2 → F3; F4 depende de F1 (precisa saber a forma); F5 posterior a F3; F6
 independente de F4; F7 só depois do dogfood de F3–F6.
