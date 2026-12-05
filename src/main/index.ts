@@ -316,7 +316,9 @@ function startApp(): void {
   void app
     .whenReady()
     .then(async () => {
-      app.setAppUserModelId(APP_ID);
+      // Em dev, um AppUserModelID proprio evita que a barra de tarefas agrupe a janela com a
+      // instalacao publicada e herde o icone dela pelo cache do shell.
+      app.setAppUserModelId(app.isPackaged ? APP_ID : `${APP_ID}.dev`);
       Menu.setApplicationMenu(null);
       installAppSecurity(app);
       applySessionSecurity(session.fromPartition(uiPartition()));
