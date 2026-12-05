@@ -6,6 +6,7 @@ const PATHS = {
   rendererDir: 'out/renderer',
   devRendererUrl: 'http://localhost:5173',
   trayIconPath: 'resources/tray.ico',
+  appIconPath: 'resources/app.ico',
   partition: 'awa-ui',
 };
 
@@ -33,6 +34,7 @@ describe('resolveWindowConfig', () => {
       startupShowTimeoutMs: 3000,
       shutdownTimeoutMs: 2000,
       trayIconPath: 'resources/tray.ico',
+      appIconPath: 'resources/app.ico',
       preloadPath: 'out/preload/index.js',
       rendererDir: 'out/renderer',
       devRendererUrl: null,
@@ -56,6 +58,7 @@ describe('resolveWindowConfig', () => {
         AWA_STARTUP_SHOW_TIMEOUT_MS: '1000',
         AWA_SHUTDOWN_TIMEOUT_MS: '1500',
         AWA_TRAY_ICON: 'custom.ico',
+        AWA_APP_ICON: 'custom-app.ico',
         AWA_UI_PARTITION: 'awa-test',
       },
       PATHS,
@@ -81,6 +84,7 @@ describe('resolveWindowConfig', () => {
       startupShowTimeoutMs: 1000,
       shutdownTimeoutMs: 1500,
       trayIconPath: 'custom.ico',
+      appIconPath: 'custom-app.ico',
       devRendererUrl: 'http://localhost:5173',
       partition: 'awa-test',
     });
@@ -101,6 +105,7 @@ describe('resolveWindowConfig', () => {
         AWA_SHUTDOWN_TIMEOUT_MS: '1',
         AWA_DEFAULT_SHORTCUT: '   ',
         AWA_TRAY_ICON: '  ',
+        AWA_APP_ICON: '  ',
         AWA_UI_PARTITION: '',
       },
       { ...PATHS, devRendererUrl: null },
@@ -125,6 +130,7 @@ describe('resolveWindowConfig', () => {
       startupShowTimeoutMs: 3000,
       shutdownTimeoutMs: 2000,
       trayIconPath: 'resources/tray.ico',
+      appIconPath: 'resources/app.ico',
       partition: 'awa-ui',
     });
   });

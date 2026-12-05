@@ -27,6 +27,7 @@ win:
 nsis:
   installerIcon: resources/app.ico
   uninstallerIcon: resources/app.ico
+  include: resources/installer.nsh
   oneClick: false
   perMachine: false
   allowToChangeInstallationDirectory: true

@@ -6,6 +6,7 @@ export interface WindowConfigPaths {
   rendererDir: string;
   devRendererUrl: string | null;
   trayIconPath: string;
+  appIconPath: string;
   partition: string;
 }
 
@@ -19,6 +20,7 @@ export interface WindowConfig {
   startupShowTimeoutMs: number;
   shutdownTimeoutMs: number;
   trayIconPath: string;
+  appIconPath: string;
   preloadPath: string;
   rendererDir: string;
   devRendererUrl: string | null;
@@ -49,6 +51,7 @@ export function resolveWindowConfig(
     startupShowTimeoutMs: readInt(env, 'AWA_STARTUP_SHOW_TIMEOUT_MS', 3000, 0),
     shutdownTimeoutMs: readInt(env, 'AWA_SHUTDOWN_TIMEOUT_MS', 2000, 100),
     trayIconPath: readString(env, 'AWA_TRAY_ICON', paths.trayIconPath),
+    appIconPath: readString(env, 'AWA_APP_ICON', paths.appIconPath),
     preloadPath: paths.preloadPath,
     rendererDir: paths.rendererDir,
     devRendererUrl: paths.devRendererUrl,

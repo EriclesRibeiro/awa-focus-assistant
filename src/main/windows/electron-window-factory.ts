@@ -10,6 +10,7 @@ export interface ElectronWindowFactoryOptions {
   devRendererUrl: string | null;
   partition: string;
   alwaysOnTopLevel: string;
+  appIconPath: string;
 }
 
 export class ElectronWindowFactory implements WindowFactory {
@@ -20,6 +21,7 @@ export class ElectronWindowFactory implements WindowFactory {
     const window = new BrowserWindow({
       ...toRect(bounds),
       title: 'AWA',
+      icon: this.options.appIconPath,
       frame: false,
       transparent: true,
       resizable: false,
@@ -42,6 +44,7 @@ export class ElectronWindowFactory implements WindowFactory {
       height,
       useContentSize: true,
       title: 'AWA — Settings',
+      icon: this.options.appIconPath,
       frame: false,
       resizable: false,
       minimizable: false,
