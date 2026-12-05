@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="awa-app-icon-small-title awa-app-icon-small-desc">
+  <title id="awa-app-icon-small-title">Ícone do AWA — versão de três pontos</title>
+  <desc id="awa-app-icon-small-desc">Versão ótica para 48 px e abaixo: tile escuro arredondado com três pontos, o maior em âmbar.</desc>
+  <defs>
+    <linearGradient id="awa-v2-icon-small-bg" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B2430"/>
+      <stop offset="1" stop-color="#0B1016"/>
+    </linearGradient>
+    <linearGradient id="awa-v2-icon-small-edge" x1="256" y1="32" x2="256" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A7B2BE" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#A7B2BE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="448" height="448" rx="112" fill="url(#awa-v2-icon-small-bg)"/>
+  <rect x="32.75" y="32.75" width="446.5" height="446.5" rx="111.25" stroke="url(#awa-v2-icon-small-edge)" stroke-width="1.5"/>
+  <g transform="translate(32 32) scale(.875)">
+    <circle cx="126" cy="368" r="38" fill="#7CC7FF" opacity=".55"/>
+    <circle cx="222" cy="264" r="52" fill="#7CC7FF" opacity=".80"/>
+    <circle cx="346" cy="184" r="78" fill="#F2C36B"/>
+  </g>
+</svg>

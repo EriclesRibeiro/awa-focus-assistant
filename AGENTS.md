@@ -24,7 +24,7 @@ Guia de entrada para agentes de código. Leia antes de editar.
 - A versão **v0.1.0** foi publicada em 22/11/2026 como instalador NSIS x64, sem assinatura e sem auto-update.
 - O design aprovado está na página `AWA — New Concept` do Figma.
 - A **V2 visual** está implementada em `main` e especificada em [`docs/design-v0.2.0`](docs/design-v0.2.0/README.md) (sinal mínimo na borda, interação por clique, âncora configurável, pausa e revelação do painel). **Ainda não foi publicada**: v0.1.0 continua sendo o instalador vigente.
-- A marca **AWA 03 — Uma de muitas** está documentada em [`docs/design-v0.1.0/assets/brand`](docs/design-v0.1.0/assets/brand/README.md) e aplicada aos ícones de app/bandeja. Mudanças de asset não reiniciam o processo em teste.
+- A marca da **v0.1.0** é a **AWA 03 — Uma de muitas**, documentada em [`docs/design-v0.1.0/assets/brand`](docs/design-v0.1.0/assets/brand/README.md). A marca da **V2** é a **constelação**, em [`docs/design-v0.2.0/assets/brand`](docs/design-v0.2.0/assets/brand/README.md), já aplicada a `resources/app.ico` e `resources/tray.ico`. Mudanças de asset não reiniciam o processo em teste.
 
 ## Comandos
 

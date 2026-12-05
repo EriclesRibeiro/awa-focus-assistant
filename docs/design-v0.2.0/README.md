@@ -224,6 +224,10 @@ de UX, se o time quiser rastreabilidade.
 | [`02-estados`](boards/02-estados/board.png) | os seis estados e a matriz de decisão |
 | [`03-configuracoes`](boards/03-configuracoes/board.png) | Conexão e Preferências |
 
+**Marca** em [`assets/brand/`](assets/brand/README.md) — a constelação, com duas densidades óticas (seis
+pontos a partir de 64 px, três até 48 px), o tile do app e o glifo da bandeja. Prancha em
+[`assets/brand/board.png`](assets/brand/board.png).
+
 **Histórico** em [`archive/`](archive/) — oito boards de exploração, mantidos como registro do caminho,
 não como referência de implementação:
 
