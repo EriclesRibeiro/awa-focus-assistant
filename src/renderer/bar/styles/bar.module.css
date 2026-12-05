@@ -1319,7 +1319,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel {
+  /* As regras de âncora lateral têm especificidade maior que `.panel` e continuam valendo com
+     movimento reduzido; sem repeti-las aqui, o painel fica preso no recorte de 28 px. */
+  .panel,
+  .shell[data-anchor='left'] .panel,
+  .shell[data-anchor='right'] .panel {
     clip-path: none;
     animation: none;
   }
