@@ -15,16 +15,16 @@
 
 <p align="center">
   <a href="https://github.com/EriclesRibeiro/awa-focus-assistant/releases/tag/v0.1.0">
-    <img src="https://img.shields.io/badge/v0.1.0-publicado-F2C36B?style=flat-square&labelColor=0F141A" alt="v0.1.0 publicado">
+    <img src="https://img.shields.io/badge/v0.1.0-publicado-F2C36B?style=flat&labelColor=0F141A" alt="v0.1.0 publicado">
   </a>
   <a href="https://github.com/EriclesRibeiro/awa-focus-assistant/tree/main">
-    <img src="https://img.shields.io/badge/v0.2.0-em%20main-7CC7FF?style=flat-square&labelColor=0F141A" alt="v0.2.0 em main">
+    <img src="https://img.shields.io/badge/v0.2.0-em%20main-7CC7FF?style=flat&labelColor=0F141A" alt="v0.2.0 em main">
   </a>
   <a href="https://github.com/EriclesRibeiro/awa-focus-assistant/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/EriclesRibeiro/awa-focus-assistant/ci.yml?style=flat-square&label=CI&labelColor=0F141A" alt="CI">
+    <img src="https://img.shields.io/github/actions/workflow/status/EriclesRibeiro/awa-focus-assistant/ci.yml?style=flat&label=CI&labelColor=0F141A" alt="CI">
   </a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0F141A?style=flat-square&logo=windows11&logoColor=7CC7FF" alt="Windows 10 e 11">
-  <img src="https://img.shields.io/badge/Electron-45-0F141A?style=flat-square&logo=electron&logoColor=7CC7FF" alt="Electron 45">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0F141A?style=flat&logo=windows11&logoColor=7CC7FF" alt="Windows 10 e 11">
+  <img src="https://img.shields.io/badge/Electron-45-0F141A?style=flat&logo=electron&logoColor=7CC7FF" alt="Electron 45">
 </p>
 
 ---
