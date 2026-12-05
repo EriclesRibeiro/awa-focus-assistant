@@ -29,7 +29,8 @@ export function createWindowManager(options: CreateWindowManagerOptions): Window
     preloadPath: join(__dirname, '../preload/index.js'),
     rendererDir: join(__dirname, '../renderer'),
     devRendererUrl,
-    trayIconPath: resolveTrayIconPath(),
+    trayIconPath: resolveResourcePath('tray.ico'),
+    appIconPath: resolveResourcePath('app.ico'),
     partition: 'awa-ui',
   });
 
@@ -39,6 +40,7 @@ export function createWindowManager(options: CreateWindowManagerOptions): Window
     devRendererUrl: config.devRendererUrl,
     partition: config.partition,
     alwaysOnTopLevel: config.alwaysOnTopLevel,
+    appIconPath: config.appIconPath,
   });
 
   const manager = new WindowManager({
@@ -63,11 +65,11 @@ export function createWindowManager(options: CreateWindowManagerOptions): Window
   return { manager, config };
 }
 
-function resolveTrayIconPath(): string {
+function resolveResourcePath(name: string): string {
   if (app.isPackaged) {
-    return join(process.resourcesPath, 'tray.ico');
+    return join(process.resourcesPath, name);
   }
-  return join(app.getAppPath(), 'resources', 'tray.ico');
+  return join(app.getAppPath(), 'resources', name);
 }
 
 function normalizeUrl(value: string | null): string | null {
