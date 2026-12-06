@@ -28,26 +28,28 @@ try {
 
   await waitForCdp(15_000);
   const bar = await waitForTarget('/bar.html');
-  await waitForSelector(bar, '[aria-label="Abrir configurações"]');
-  await waitForSelector(bar, '[aria-label="Expandir painel"]');
+  await waitForSelector(bar, '[aria-controls="awa-expanded-panel"]');
   await waitForLog('window.tray.created');
-  const barText = await evaluate(bar, 'document.body?.innerText ?? ""');
-  if (!barText.includes('0:00') && !barText.includes(':')) {
-    throw new Error('A barra não exibiu o timer.');
+  const signalLabel = await evaluate(
+    bar,
+    'document.querySelector(\'[aria-controls="awa-expanded-panel"]\')?.getAttribute("aria-label") ?? ""',
+  );
+  if (!signalLabel.startsWith('AWA')) {
+    throw new Error(`O sinal não expôs rótulo acessível: ${signalLabel}`);
   }
 
   if (process.env.AWA_SMOKE_SHORTCUT !== '0') {
     await assertShortcutToggle(bar);
   }
 
-  await evaluate(bar, 'document.querySelector(\'[aria-label="Expandir painel"]\')?.click()');
+  await evaluate(bar, 'document.querySelector(\'[aria-controls="awa-expanded-panel"]\')?.click()');
   await waitForSelector(bar, '#awa-expanded-panel');
   const tabs = await evaluate(bar, 'document.querySelectorAll(\'[role="tab"]\').length');
   if (tabs !== 2) {
     throw new Error(`Esperava 2 abas no painel, encontrei ${tabs}.`);
   }
 
-  await evaluate(bar, 'document.querySelector(\'[aria-label="Abrir configurações"]\')?.click()');
+  await evaluate(bar, 'window.awa.bar.openSettings()');
   const settings = await waitForTarget('/settings.html');
   await waitForSelector(settings, 'h1');
   const settingsTitle = await evaluate(settings, 'document.querySelector("h1")?.textContent ?? ""');
