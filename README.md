@@ -21,6 +21,12 @@
   <img src="https://img.shields.io/badge/Electron-45-0F141A?style=flat&logo=electron&logoColor=7CC7FF" alt="Electron 45">
 </p>
 
+<p align="center">
+  <sub><strong>Estudo de engenharia de software assistida por IA.</strong> Documentação, código e testes foram
+  produzidos com agentes, sob revisão humana. O método — inclusive o que deu errado — está em
+  <a href="docs/project/method.md">docs/project/method.md</a>.</sub>
+</p>
+
 ---
 
 ## 🎯 O problema
@@ -142,6 +148,7 @@ O detalhe está no [HLD](docs/project/hld.md) e nos [LLDs por componente](docs/p
 | 🎨 [Design V2](docs/design-v0.2.0/README.md) | a interface atual: sinal, painel e estados |
 | 🖼️ [Design V1](docs/design-v0.1.0/README.md) | o design publicado na v0.1.0 |
 | ✒️ [Marca](docs/design-v0.2.0/assets/brand/README.md) | símbolo, ícones e regras de uso |
+| 🧭 [Método](docs/project/method.md) | como o projeto foi construído com agentes de código |
 | 🤖 [AGENTS](AGENTS.md) | guia de entrada para agentes de código |
 
 ## ✅ Qualidade
@@ -158,7 +165,10 @@ O pacote é verificado por `pnpm package`, que falha se faltar recurso, ícone o
 
 ## 📄 Licença
 
-Projeto privado, `UNLICENSED`. O código não é distribuído sob licença aberta.
+Projeto pessoal. O `package.json` marca `UNLICENSED`: o código está público para leitura e estudo, mas não
+é distribuído sob licença aberta e não há permissão implícita de reuso.
+
+Este projeto não tem vínculo com a Microsoft. *Azure* e *Azure DevOps* são marcas da Microsoft.
 
 ---
 
